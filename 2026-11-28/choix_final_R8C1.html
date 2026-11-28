@@ -466,6 +466,15 @@ function repFiche(P,E){E=E||[];CRM_H='';
   lg+='<div class="crml crmu"><span class="crmlt cu">🔢 Note 12 <small>('+n12.length+')</small></span><span class="crmn pt">'
     +(n12.length?n12.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
     +'</span></div><div class="crlgu">Note 12 = les 12 premiers du classement par la Note, du meilleur au moins bon (écartés retirés). Rouge = information seulement, le cheval reste dans la ligne.</div>';
+  var nPt=P.length+E.length,n13=ncmNotes(P).slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
+  var GR13=[['Base',6,'c','🎯'],['1ere',4,'t','⭐'],['Couvrir',5,'c','💥']],g13=GR13.map(function(g){
+    var G=n13.filter(function(o){return o.groupe===g[0];}),k=g[2]==='c'?'chM':'tev';
+    var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[2]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
+    return av.concat(G.filter(function(o){return av.indexOf(o)<0;})).slice(0,g[1]).map(function(o){return o.num;});});
+  var t13=g13[0].length+g13[1].length+g13[2].length,c13=t13;[2,1,0].forEach(function(i){while(c13>12&&g13[i].length){g13[i].pop();c13--;}});
+  lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+(nPt>=13?c13:0)+')</small></span><span class="crmn pt">'
+    +(nPt>=13&&c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join(''):'<span class="z">— (moins de 13 partants)</span>')
+    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note, puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 5 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés. Courses de 13 partants et plus.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
