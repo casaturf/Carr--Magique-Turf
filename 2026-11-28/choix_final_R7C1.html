@@ -462,6 +462,10 @@ function repFiche(P,E){E=E||[];CRM_H='';
     +(c4.length||xU.length?c4.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('')
       +xU.map(function(n){return '<span class="crmb sx'+rg(n)+'" title="Sélection Carré Magique Turf, absent des 4 premiers">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
     +'</span></div><div class="crlgu">Anneau bleu = cheval de la Sélection Carré Magique Turf absent des 4 premiers, ajouté pour compléter. Rouge = à garder seulement pour compléter.</div>';
+  var n12=ncmNotes(P).slice(0,12).map(function(t){return t.o.num;});
+  lg+='<div class="crml crmu"><span class="crmlt cu">🔢 Note 12 <small>('+n12.length+')</small></span><span class="crmn pt">'
+    +(n12.length?n12.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
+    +'</span></div><div class="crlgu">Note 12 = les 12 premiers du classement par la Note, du meilleur au moins bon (écartés retirés). Rouge = information seulement, le cheval reste dans la ligne.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
