@@ -423,11 +423,35 @@ function clsHtml(P,E){
       +(PT.length?'<div class="nck ncp" style="border-color:#00B4D8;background:#0D1B2A"><div class="nct" style="color:#00B4D8">📎 PARTICIPANTS</div><table><tr><th title="Cocher pour écarter">✓ N°</th><th>Cheval</th><th>Jockey</th><th>Entraîneur</th><th>Musique</th><th>Cote PMU</th><th>Sorec</th><th>Total évol</th></tr>'
         +ptK.map(function(p){return ligP(p,0);}).join('')+ptX.map(function(p){return ligP(p,1);}).join('')+'</table></div>':'')
       +'</div>'+(nEX?'<div class="crlgu">Orange barré = écarté (passé à droite / en bas, le suivant le remplace ; tête de base écartée = remplacée par le cheval suivant du classement). Les pages Numéros Clés et Participants ne changent pas.</div>':'')+'</div><div class="crsep"></div>';}
+  h+=detN13(P,E)+'<div class="crsep"></div>';
   C.forEach(function(c){var a=P.filter(function(o){return !c[3]||c[3](o);}).sort(cmpF(c[1],c[2],rk));
     var b=c[3]?[]:E.slice().sort(cmpF(c[1],c[2],rk0));
     h+='<div class="crml"><span class="crmlt cc">'+c[0]+(c[3]?' <small>('+a.length+')</small>':'')+'</span><span class="crmn pt">'
       +(a.length||b.length?a.map(function(o){return '<span class="crmb">'+o.num+'</span>';}).join('')+b.map(function(o){return '<span class="crmb ec" title="écarté">'+o.num+'</span>';}).join(''):'<span class="z">—</span>')+'</span></div>';});
   return h+'<div class="crlg2">Évolutions : la cote qui baisse le plus d\'abord · Mouvement : Consensus baisse, Divergence, sans mouvement, Consensus hausse · Record : meilleur temps d\'abord · Veille : rang de la veille · 90 jours : victoires puis places · Dern. place : le moins de courses depuis la dernière place d\'abord · Hippodrome : meilleur taux de places sur cet hippodrome · Jockey / Entraîneur : meilleur taux de victoires. Sans donnée = en fin de ligne ; orange barré = écarté.</div></div></details>';}
+function detN13(P,E){var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
+  var t='<div class="ncl"><div class="crmlt cc">🧩 Note 13 par groupe <span class="z" style="font-weight:normal;font-size:12px">— 13 premiers de la Note (tous les partants s\'il y en a moins de 13) · 🎯 Base 6 par chance moyenne · ⭐ 1ère chance 4 par total évol · 💥 À couvrir 5 par chance moyenne · au-delà de 12, derniers de À couvrir retirés</span></div>';
+  var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span class="crmb" style="'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
+  var n13=ncmNotes(P).slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
+  var hors=ncmNotes(P).slice(13).map(function(t){return t.o.num;});
+  t+='<div class="crml"><span class="crmlt">📊 '+(nPt>=13?'13 de la Note':'Note ('+P.length+' partants)')+'</span><span class="crmn pt">'+n13.map(function(o){return bl(o.num);}).join('')+(hors.length?'<span class="z" style="font-size:12px;align-self:center">hors 13 : '+hors.join(' - ')+'</span>':'')+'</span></div>';
+  var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère chance',4,'t'],['Couvrir','💥 À couvrir',5,'c']],keep=[],blocs='';
+  GR.forEach(function(g){var G=n13.filter(function(o){return o.groupe===g[0];}),k=g[3]==='c'?'chM':'tev';
+    var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[3]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
+    var ord=av.concat(G.filter(function(o){return av.indexOf(o)<0;})),kp=ord.slice(0,g[2]).map(function(o){return o.num;});keep.push(kp);
+    blocs+='<div style="flex:1 1 200px;border:1px solid #2c4a6e;border-radius:10px;padding:6px 8px;background:#0d1b2a"><div style="font-weight:bold;font-size:13px;margin-bottom:4px">'+g[1]+' <span class="z" style="font-weight:normal;font-size:11px">· '+g[2]+' par '+(g[3]==='c'?'chance moy.':'total évol')+' ('+G.length+(nPt>=13?' dans les 13':'')+')</span></div>'
+      +(ord.length?ord.map(function(o){var v=o[k],ok=kp.indexOf(o.num)>=0;
+        return '<div style="display:flex;align-items:center;gap:8px;padding:2px 0" class="crmn pt">'+bl(o.num,ok?'background:#00c853;color:#fff':'background:#3a4352;color:#9aa4b2')
+          +'<span style="font-size:13px;color:#9fb3c8">'+(v==null||v!==v?'—':(g[3]==='c'?(100*v).toFixed(1)+' %':(v>0?'+':'')+v.toFixed(1)))+(ok?' ✓':'')+'</span></div>';}).join(''):'<span class="z">—</span>')+'</div>';});
+  t+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">'+blocs+'</div>';
+  var fin=keep[0].concat(keep[1],keep[2]),cut=[],c=fin.length,kk=keep.map(function(L){return L.slice();});
+  [2,1,0].forEach(function(i){while(c>12&&kk[i].length){cut.unshift(kk[i].pop());c--;}});
+  var fin12=kk[0].concat(kk[1],kk[2]);
+  t+='<div class="crml" style="background:#1d2a12;border:1px solid #33691e;border-radius:10px;padding:6px 8px"><span class="crmlt">🧩 Liste finale ('+fin12.length+')</span><span class="crmn pt">'+fin12.map(function(n){return bl(n);}).join('')
+    +(cut.length?'<span class="z" style="font-size:12px;align-self:center">retirés (au-delà de 12) : '+cut.join(' - ')+'</span>':'')+'</span></div>';
+  if(AR.length){var ab=AR.filter(function(n){return fin12.indexOf(n)<0;});
+    t+='<div class="z" style="font-size:12px;margin-top:4px">Anneau or = dans les 5 premiers de l\'arrivée · absents de la liste : '+(ab.length?ab.join(' - '):'aucun')+'</div>';}
+  return t+'</div>';}
 function repFiche(P,E){E=E||[];CRM_H='';
   var FV=D.fiche||[],ok={};P.forEach(function(o){ok[String(o.num)]=1;});
   var A=FV.filter(function(x){return ok[String(x.n)];});
@@ -477,9 +501,9 @@ function repFiche(P,E){E=E||[];CRM_H='';
     var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[2]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
     return av.concat(G.filter(function(o){return av.indexOf(o)<0;})).slice(0,g[1]).map(function(o){return o.num;});});
   var t13=g13[0].length+g13[1].length+g13[2].length,c13=t13;[2,1,0].forEach(function(i){while(c13>12&&g13[i].length){g13[i].pop();c13--;}});
-  lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+(nPt>=13?c13:0)+')</small></span><span class="crmn pt">'
-    +(nPt>=13&&c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join(''):'<span class="z">— (moins de 13 partants)</span>')
-    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note, puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 5 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés. Courses de 13 partants et plus.</div>';
+  lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+c13+')</small></span><span class="crmn pt">'
+    +(c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join(''):'<span class="z">—</span>')
+    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 5 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
