@@ -437,10 +437,14 @@ function detBPF(P,E){var B=D.bpf,F=D.bpfp;if(!F&&(!B||!B.h))return '';var pres={
     if(!tetes.length)return t+'<div class="z">— tête de base absente</div></div>';
     t0=tetes[0];seq=[t0].concat(B.h[String(t0)].filter(function(n){return pres[n]&&n!==t0;}));info='<span style="color:#ffb74d">provisoire · en attente du post Télégram</span> · base '+t0;}
   var pick=function(L){return L.map(function(p){return seq[p-1];}).filter(function(n){return n;});};
-  var dans={};seq.forEach(function(n){dans[n]=1;});var abs=P.map(function(o){return o.num;}).filter(function(n){return !dans[n];}).sort(function(a,b){return a-b;});
+  var dans={};seq.forEach(function(n){dans[n]=1;});var abs=P.map(function(o){return o.num;}).filter(function(n){return !dans[n]&&!(F&&(F.np||[]).indexOf(n)>=0);}).sort(function(a,b){return a-b;});
   var lg=function(lab,L){return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="min-width:128px;font-size:13px;color:#cfd8dc">'+lab+'</span>'+(L.length?L.map(bl).join(''):'<span class="z">—</span>')+'</div>';};
   t+='<div style="font-size:13px;color:#cfd8dc;margin-bottom:4px">Nombre de partants : <b>'+(P.length+E.length)+'</b> · '+info+'</div>'
     +lg('Têtes (A et B)',pick([1,2,3,4]))+lg('BASE A, 2e ligne',pick([7,8]))+lg('BASE B, 2e ligne',pick([11,12,13]))+lg('BASE B, 3e ligne',pick([5,6,9,10]))
+    +(function(){var npl={};(F&&F.np||[]).forEach(function(n){npl[n]=1;});(D.chevaux||[]).forEach(function(c){if(!pres[c.num]&&!ecs[c.num])npl[c.num]=1;});
+      var L=Object.keys(npl).map(Number).sort(function(a,b){return a-b;});
+      return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="min-width:128px;font-size:13px;color:#ffb74d">Non-partants</span>'
+        +(L.length?L.map(function(n){return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;font-size:15px;font-weight:bold;background:#3a4352;color:#9aa4b2;text-decoration:line-through">'+n+'</span>';}).join(''):'<span class="z">aucun</span>')+'</div>';})()
     +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0"><span style="min-width:128px;font-size:13px;color:#ff8a80">Absents</span>'+(abs.length?abs.map(function(n){return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;font-size:15px;font-weight:bold;background:#3a4352;color:#cfd8dc">'+n+'</span>';}).join(''):'<span class="z">aucun</span>')+'</div>';
   if(!F&&!B.vip)t+='<div style="font-size:11.5px;color:#ffb74d;margin-top:3px">Points VIP pas encore disponibles : ordre de la page Numéros clés.</div>';
   return t+'</div>';}
