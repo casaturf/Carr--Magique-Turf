@@ -478,9 +478,12 @@ function detN13(P,E){var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
         return '<div style="display:flex;align-items:center;gap:7px;padding:2px 0">'+bl(o.num,ok?'background:#00c853;color:#fff':(cp?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#3a4352;color:#9aa4b2'))
           +'<span style="font-size:13px;color:#9fb3c8">'+(v==null||v!==v?'—':(g[3]==='c'?(100*v).toFixed(1)+'%':(v>0?'+':'')+v.toFixed(1)))+(ok?' ✓':(cp?' ✂ coupe 12':''))+'</span></div>';}).join(''):'<span class="z" style="font-size:13px">—</span>')+'</div>';});
   t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px">'+cols+'</div>';
-  var fin=kk[0].concat(kk[1],kk[2]);
-  t+='<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+fin.length+')'+(cut.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+cut.join('-')+'</span>':'')+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+fin.map(function(n){return bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px');}).join('')+'</div>';
+  var fin=kk[0].concat(kk[1],kk[2]),rep=n13.slice(0,4).map(function(o){return o.num;}).filter(function(n){return fin.indexOf(n)<0;});
+  t+='<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+(fin.length+rep.length)+')'+(cut.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+cut.join('-')+'</span>':'')+'</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n){return bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px');}).join('')
+      +rep.map(function(n){return '<span style="font-size:12px;color:#80deea">↺</span>'+bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px;background:#80deea;color:#0b1f24');}).join('')+'</div>'
+      +(rep.length?'<div style="font-size:12px;color:#80deea;margin-top:4px">↺ repêché (Note) : '+rep.join('-')+' — dans le top 4 de la Note mais hors des groupes</div>':'');
+  fin=fin.concat(rep);
   if(AR.length){var ab=AR.filter(function(n){return fin.indexOf(n)<0;});t+='<div style="font-size:12px;color:#9fb3c8;margin-top:5px">Anneau or = arrivée · absents : '+(ab.length?ab.join('-'):'aucun')+'</div>';}
   return t+'</div></div>';}
 function repFiche(P,E){E=E||[];CRM_H='';
@@ -532,9 +535,10 @@ function repFiche(P,E){E=E||[];CRM_H='';
     var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[2]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
     return av.concat(G.filter(function(o){return av.indexOf(o)<0;})).slice(0,g[1]).map(function(o){return o.num;});});
   var t13=g13[0].length+g13[1].length+g13[2].length,c13=t13;[2,1,0].forEach(function(i){while(c13>12&&g13[i].length){g13[i].pop();c13--;}});
+  var f13=g13[0].concat(g13[1],g13[2]),r13=n13.slice(0,4).map(function(o){return o.num;}).filter(function(n){return f13.indexOf(n)<0;});c13+=r13.length;
   lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+c13+')</small></span><span class="crmn pt">'
-    +(c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join(''):'<span class="z">—</span>')
-    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 6 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés.</div>';
+    +(c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join('')+(r13.length?'<span class="z" style="font-size:12px">↺</span>'+r13.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):''):'<span class="z">—</span>')
+    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 6 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés ; ↺ = cheval du top 4 de la Note repêché s\'il n\'est pas dans les groupes.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
