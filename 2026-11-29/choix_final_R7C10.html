@@ -510,19 +510,21 @@ function detBPF(P,E){var B=D.bpf,F=D.bpfp;if(!F&&(!B||!B.h))return '';var pres={
     +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0"><span style="min-width:128px;font-size:13px;color:#ff8a80">Absents</span>'+(abs.length?abs.map(function(n){return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;font-size:15px;font-weight:bold;background:#3a4352;color:#cfd8dc">'+n+'</span>';}).join(''):'<span class="z">aucun</span>')+'</div>';
   if(!F&&!B.vip)t+='<div style="font-size:11.5px;color:#ffb74d;margin-top:3px">Points VIP pas encore disponibles : ordre de la page Numéros clés.</div>';
   return t+'</div>';}
-function detNoteC(P,E){var T=ncmNotes(P),AR=(D.arrivee||[]).slice(0,5),T0={};if(!T.length)return '';ncmNotes(P.concat(E)).forEach(function(t){T0[t.o.num]=t;});
-  var ev=function(x){if(x==null)return'';var q=Math.round(x*100);if(!q)return' <span class="z" style="font-size:10.5px">0%</span>';return q<0?' <span class="b" style="font-size:10.5px">▼'+(-q)+'%</span>':' <span class="h" style="font-size:10.5px">▲'+q+'%</span>';};
-  var co=function(c,e){return '<td class="m" style="padding:3px 2px">'+(c==null?'<span class="z">—</span>':'<b>'+fc(c)+'</b>')+'</td>';};
-  var nm=function(x){x=String(x||'');return x.length>12?x.slice(0,11)+'…':x;};
-  var lig=function(o,t,ex){var n=t&&t.note!=null?f1(t.note):'—',or=AR.indexOf(o.num)>=0;
+function detNoteC(P,E){var T=ncmNotes(P),AR=(D.arrivee||[]),T0={};if(!T.length)return '';ncmNotes(P.concat(E)).forEach(function(t){T0[t.o.num]=t;});
+  var ev=function(x){if(x==null)return'';var q=Math.round(x*100);if(!q)return' <span class="z">0%</span>';return q<0?' <span class="b">▼'+(-q)+'%</span>':' <span class="h">▲'+q+'%</span>';};
+  var co=function(c,e){return '<td class="m">'+(c==null?'<span class="z">—</span>':'<b>'+fc(c)+'</b>'+ev(e))+'</td>';};
+  var mvC=function(o){return o.mv==='CB'?'<span class="lab cb">Cons. ↓</span>':o.mv==='CH'?'<span class="lab chs">Cons. ↑</span>':o.mv==='DV'?'<span class="lab dv">Div.</span>':'';};
+  var lig=function(o,t,ex){var n=t&&t.note!=null?f1(t.note):'—',pl=AR.indexOf(o.num),or=pl>=0&&pl<5;
     return '<tr'+(ex?' class="ex"':'')+'><td class="m" style="'+(ex?'':'background:'+ncmCoul(t&&t.note)+';color:#fff;')+'font-weight:bold">'+n+'</td>'
-      +'<td class="m"><span style="display:inline-block;min-width:20px;'+(or?'border-radius:10px;box-shadow:0 0 0 2px #ffb300;':'')+'">'+o.num+'</span></td><td title="'+esc(o.nom)+'" style="padding:3px 3px">'+esc(nm(o.nom))+'</td>'
-      +co(o.cp,o.ep)+co(o.cs,o.es)+'<td class="m">'+ftev(o.tev)+'</td><td class="m">'+(o.outs?'🔥':'')+'</td><td class="m">'+recT(o)+'</td><td class="m">'+ten(o)+'</td></tr>';};
-  return '<style>.ncpc td,.ncpc th{padding:3px 2px!important;font-size:11px!important}.ncpc td .lab,.ncpc td span{font-size:11px}</style><div class="nck ncp ncpc" style="border-color:#ffd54f;flex:1 1 380px;max-width:100%;box-sizing:border-box;overflow-x:auto;font-size:11.5px"><div class="nct" style="color:#ffd54f">⭐ NOTE CARRÉ MAGIQUE TURF</div><table>'
-    +'<tr><th>Note</th><th>N°</th><th>Cheval</th><th>PMU</th><th>Sorec</th><th>Évol</th><th>🔥</th><th>Record</th><th>Musique</th></tr>'
+      +'<td class="m" style="white-space:nowrap"><span style="display:inline-block;'+(or?'border-radius:10px;box-shadow:0 0 0 2px #ffb300;padding:0 3px;':'')+'">'+cb(o)+'</span></td><td title="'+esc(o.nom)+'">'+esc(String(o.nom||'').length>15?String(o.nom).slice(0,14)+'…':o.nom)+'</td>'
+      +co(o.cp,o.ep)+co(o.cs,o.es)+'<td class="m">'+ftev(o.tev)+'</td><td class="m">'+mvC(o)+'</td><td class="m">'+(o.outs?'🔥':'')+'</td><td class="m">'+(o.star?'⭐':'')+'</td><td class="m">'+recT(o)+'</td><td class="m">'+ten(o)+'</td><td class="m">'+vtag(o)+'</td>'
+      +'<td class="m" style="color:#4fc3f7;font-weight:bold">'+(pl<0?'':pl===0?'1er':(pl+1)+'e')+'</td></tr>';};
+  return '<style>.ncpc td,.ncpc th{padding:3px 2px!important;font-size:11px!important}.ncpc td span{font-size:10.5px}.ncpc .lab{font-size:9.5px!important;padding:1px 4px!important;white-space:nowrap}.ncpc tr.ex td{text-decoration:line-through;color:#ffb74d}.ncg>.ncp{align-self:stretch}</style>'
+    +'<div class="nck ncp ncpc" style="border-color:#ffd54f;flex:1 1 560px;max-width:100%;box-sizing:border-box;overflow-x:auto"><div class="nct" style="color:#ffd54f">⭐ NOTE CARRÉ MAGIQUE TURF</div><table style="width:100%">'
+    +'<tr><th>Note</th><th>✓ N°</th><th>Cheval</th><th>PMU</th><th>Sorec</th><th>Évol</th><th>Mvt</th><th>🔥</th><th>⭐</th><th>⏱</th><th>Musique</th><th>Veille</th><th>Arr.</th></tr>'
     +T.map(function(t){return lig(t.o,t,0);}).join('')
     +E.slice().sort(function(a,b){return a.num-b.num;}).map(function(o){return lig(o,T0[o.num],1);}).join('')
-    +'</table><div style="font-size:11px;color:#9fb3c8;margin-top:4px">Du meilleur au moins bon · Évol = total évol · 🔥 = outsider · anneau or = arrivée · barré = écarté</div></div>';}
+    +'</table><div style="font-size:11px;color:#9fb3c8;margin-top:4px">Du meilleur au moins bon · Évol = total évol · Mvt = mouvement (Cons. ↓ consensus baisse, Cons. ↑ consensus hausse, Div. divergence) · 🔥 outsider · ⭐ crack · ⏱ record · case = écarter (comme partout sur la page) · anneau or = 5 premiers de l\'arrivée · barré = écarté (note sans écart)</div></div>';}
 function detN13(P,E){var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
   var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;background:#ffd54f;color:#1a1a1a;'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var NT=ncmNotes(P),n13=NT.slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
