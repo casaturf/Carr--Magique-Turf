@@ -490,7 +490,7 @@ function clsHtml(P,E){
     var b=c[3]?[]:E.slice().sort(cmpF(c[1],c[2],rk0));
     h+='<div class="crml"><span class="crmlt cc">'+c[0]+(c[3]?' <small>('+a.length+')</small>':'')+'</span><span class="crmn pt">'
       +(a.length||b.length?a.map(function(o){return '<span class="crmb">'+o.num+'</span>';}).join('')+b.map(function(o){return '<span class="crmb ec" title="écarté">'+o.num+'</span>';}).join(''):'<span class="z">—</span>')+'</span></div>';});
-  return h+'<div class="crlg2">Évolutions : la cote qui baisse le plus d\'abord · Mouvement : Consensus baisse, Divergence, sans mouvement, Consensus hausse · Record : meilleur temps d\'abord · Veille : rang de la veille · 90 jours : victoires puis places · Dern. place : le moins de courses depuis la dernière place d\'abord · Hippodrome : meilleur taux de places sur cet hippodrome · Jockey / Entraîneur : meilleur taux de victoires. Sans donnée = en fin de ligne ; orange barré = écarté.</div></div></details>';}
+  return h+'<div class="crlg2">Évolutions : la cote qui baisse le plus d\'abord · Mouvement : Consensus baisse, Divergence, sans mouvement, Consensus hausse · Record : meilleur temps d\'abord · Veille : rang de la veille · 90 jours : victoires puis places · Dern. place : le moins de courses depuis la dernière place d\'abord · Hippodrome : meilleur taux de places sur cet hippodrome · Jockey / Entraîneur : meilleur taux de victoires. Sans donnée = en fin de ligne ; orange barré = écarté.</div></div></details>'+pcHtml(P,E);}
 function detBPF(P,E){var B=D.bpf,F=D.bpfp;if(!F&&(!B||!B.h))return '';var pres={},ecs={},AR=(D.arrivee||[]).slice(0,5);P.forEach(function(o){pres[o.num]=1;});E.forEach(function(o){ecs[o.num]=1;});
   var bl=function(n){var o=AR.indexOf(n)>=0,x=!pres[n];return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;'+(x?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#ffd54f;color:#1a1a1a')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var t='<div class="nck" style="border-color:#7e57c2;background:#160f26;flex:0 1 330px;max-width:100%;box-sizing:border-box"><div class="nct" style="color:#b39ddb;font-size:14px">🔢 BASES POSITION FIXE</div>',seq,t0,info;
@@ -530,7 +530,52 @@ function detNoteC(P,E){var T=ncmNotes(P),AR=(D.arrivee||[]),T0={};if(!T.length)r
     +T.map(function(t){return lig(t.o,t,0);}).join('')
     +E.slice().sort(function(a,b){return a.num-b.num;}).map(function(o){return lig(o,T0[o.num],1);}).join('')
     +'</table><div style="font-size:11px;color:#9fb3c8;margin-top:4px">Du meilleur au moins bon · Évol = total évol · Mvt = mouvement (Cons. ↓ consensus baisse, Cons. ↑ consensus hausse, Div. divergence) · 🔥 outsider · ⭐ crack · ⏱ record · case = écarter (comme partout sur la page) · anneau or = 5 premiers de l\'arrivée · barré = écarté (note sans écart)</div></div>';}
-function detN13(P,E){var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
+var PC_OPEN=false;
+function pcCalc(P){var R={},n=P.length,vr=function(o){return o.vr;},hh=function(o){return o.h||{};};
+  function rk(f,desc){var V=P.filter(function(o){var v=f(o);return v!=null&&v===v;}),m={};V.forEach(function(o){var v=f(o);m[o.num]=1+V.filter(function(x){var w=f(x);return desc?w>v:w<v;}).length;});return {m:m,n:V.length};}
+  var rM=rk(function(o){return o.score;},true),rR=rk(function(o){return o.rec||null;},false),rV=rk(vr,false),
+      rD=rk(function(o){var h=hh(o);return h.nb?(h.dp==null?9999:h.dp):null;},false);
+  P.forEach(function(o){var p=[],c=[],t=o.tev,h=hh(o),num=o.num;
+    if(t!=null&&t>=-5&&t<0)p.push('Évol −5 à 0');
+    if((h.p90||0)>=1)p.push('Liste Forme');
+    if(o.mv==='CB')p.push('Cons. baisse');
+    if(o.star)p.push('Crack ⭐');
+    if(rM.m[num]&&rM.m[num]<=3)p.push('Musique top 3');
+    if(rR.m[num]&&rR.m[num]<=3)p.push('Record top 3');
+    if(rV.m[num]&&rV.m[num]<=3)p.push('Veille top 3');
+    if(o.outs)p.push('Outsider 🔥');
+    if((h.v90||0)>=1)p.push('Victoire 90 j');
+    if(rD.m[num]&&rD.m[num]<=3)p.push('Dern. place top 3');
+    if(t!=null&&t>23)c.push('Évol > +23');
+    if(t!=null&&t>5&&(o.groupe==='1ere'||o.groupe==='Couvrir'))c.push('Évol > +5');
+    if(o.mv==='CH')c.push('Cons. hausse');
+    if(rM.m[num]&&rM.n>=6&&rM.m[num]>rM.n-3)c.push('Musique 3 derniers');
+    if(rR.m[num]&&rR.n>=6&&rR.m[num]>rR.n-3)c.push('Record 3 derniers');
+    if(rV.m[num]&&rV.n>=6&&rV.m[num]>rV.n-3)c.push('Veille 3 derniers');
+    if((h.c90||0)>=3&&(h.v90||0)+(h.p90||0)===0)c.push('90 j sans place');
+    R[num]={p:p,c:c,s:p.length-c.length};});
+  return R;}
+function pcBadge(R,num){var x=R[num];if(!x)return '';var col=x.s>=3?'#00e676':(x.s<=-2?'#ff5252':'#cfd8dc');
+  return ' <span title="✅ '+esc(x.p.join(' · ')||'—')+'&#10;❌ '+esc(x.c.join(' · ')||'—')+'" style="font-size:11.5px;border-radius:6px;padding:1px 5px;background:#1b2a30;color:'+col+';white-space:nowrap;cursor:help">✅'+x.p.length+' ❌'+x.c.length+'</span>';}
+function pcHtml(P,E){var R=pcCalc(P),AR=(D.arrivee||[]),GN=[['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']];
+  var tg=function(t,bg,fg){return '<span style="display:inline-block;margin:1px 2px;padding:1px 6px;border-radius:9px;font-size:11px;background:'+bg+';color:'+fg+'">'+esc(t)+'</span>';};
+  var h='<details class="crcls" id="PCD"'+(PC_OPEN?' open':'')+' style="border-color:#66bb6a;background:#0f1a14"><summary style="color:#a5d6a7">✅❌ Pour / Contre par groupe <span>(score = ✅ − ❌, du meilleur au moins bon)</span></summary><div style="padding:4px 12px 10px">';
+  GN.forEach(function(g){var G=P.filter(function(o){return o.groupe===g[0];}).sort(function(a,b){return (R[b.num].s-R[a.num].s)||(R[b.num].p.length-R[a.num].p.length)||a.num-b.num;});
+    var X=E.filter(function(o){return o.groupe===g[0];});
+    h+='<div style="margin-top:10px;font-weight:bold;color:#e6e6e6;font-size:14px">'+g[1]+' <span style="font-weight:normal;color:#9fb3c8;font-size:12px">— trié par score</span></div>';
+    if(!G.length&&!X.length){h+='<div class="z">—</div>';return;}
+    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px"><tr style="background:#13294b;color:#4fc3f7"><th style="padding:4px">N°</th><th style="text-align:left">Cheval</th><th>✅</th><th>❌</th><th>Score</th><th style="text-align:left">Pour</th><th style="text-align:left">Contre</th><th>Arr.</th></tr>';
+    G.forEach(function(o){var x=R[o.num],col=x.s>=3?'#00e676':(x.s<=-2?'#ff5252':'#e6e6e6'),pl=AR.indexOf(o.num),ring=(pl>=0&&pl<5)?'box-shadow:0 0 0 2px #ffb300;':'';
+      h+='<tr style="border-bottom:1px solid rgba(255,255,255,.07)"><td style="text-align:center;padding:4px"><span style="display:inline-block;min-width:22px;border-radius:11px;font-weight:bold;'+ring+'">'+o.num+'</span></td>'
+        +'<td style="white-space:nowrap;text-align:left">'+esc(o.nom)+'</td><td style="text-align:center;color:#00e676;font-weight:bold">'+x.p.length+'</td><td style="text-align:center;color:#ff5252;font-weight:bold">'+x.c.length+'</td>'
+        +'<td style="text-align:center;font-weight:bold;color:'+col+'">'+(x.s>0?'+':'')+x.s+'</td>'
+        +'<td style="text-align:left">'+(x.p.map(function(t){return tg(t,'#123d26','#a5f3c4');}).join('')||'<span class="z">—</span>')+'</td>'
+        +'<td style="text-align:left">'+(x.c.map(function(t){return tg(t,'#4a1418','#ffb3b3');}).join('')||'<span class="z">—</span>')+'</td>'
+        +'<td style="text-align:center;color:#4fc3f7;font-weight:bold">'+(pl<0?'':pl===0?'1er':(pl+1)+'e')+'</td></tr>';});
+    X.forEach(function(o){h+='<tr style="color:#ffb74d;text-decoration:line-through"><td style="text-align:center;padding:4px">'+o.num+'</td><td style="text-align:left">'+esc(o.nom)+' (écarté)</td><td colspan="6"></td></tr>';});
+    h+='</table></div>';});
+  return h+'<div style="font-size:11.5px;color:#9fb3c8;margin-top:8px">✅ Pour : Évol −5 à 0 · Liste Forme (placé sur 90 j) · Consensus baisse · Crack ⭐ · Musique / Record / Veille top 3 · Outsider 🔥 · Victoire 90 j · Dern. place top 3 — ❌ Contre : Évol > +23 · Évol > +5 (1ère chance / À couvrir) · Consensus hausse · Musique / Record / Veille 3 derniers · 90 j sans place (3 courses ou +). Score <span style="color:#00e676">vert</span> = +3 ou plus · <span style="color:#ff5252">rouge</span> = −2 ou moins · anneau or = arrivée · orange barré = écarté.</div></div></details>';}
+function detN13(P,E){var PCR=pcCalc(P);var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
   var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;background:#ffd54f;color:#1a1a1a;'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var NT=ncmNotes(P),n13=NT.slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
   var hors=NT.slice(13).map(function(t){return t.o.num;});
@@ -548,14 +593,19 @@ function detN13(P,E){var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
       +(ord.length?ord.map(function(o){var v=o[k],ok=kk[gi].indexOf(o.num)>=0,cp=cut.indexOf(o.num)>=0;
         return '<div style="display:flex;align-items:center;gap:7px;padding:2px 0">'+bl(o.num,ok?'background:#00c853;color:#fff':(cp?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#3a4352;color:#9aa4b2'))
           +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+(function(){var c=o.chM,e=o.tev,cs=(c==null||c!==c)?'—':(100*c).toFixed(1)+'%',es=(e==null||e!==e)?'—':(e>0?'+':'')+e.toFixed(1);
-          return (g[3]==='c'?'<b style="color:#cfd8dc">'+cs+'</b> · '+es:cs+' · <b style="color:#cfd8dc">'+es+'</b>');})()+(ok?' ✓':(cp?' ✂ coupe 12':''))+'</span></div>';}).join(''):'<span class="z" style="font-size:13px">—</span>')+'</div>';});
+          return (g[3]==='c'?'<b style="color:#cfd8dc">'+cs+'</b> · '+es:cs+' · <b style="color:#cfd8dc">'+es+'</b>');})()+(ok?' ✓':(cp?' ✂ coupe 12':''))+'</span>'+pcBadge(PCR,o.num)+'</div>';}).join(''):'<span class="z" style="font-size:13px">—</span>')+'</div>';});
   t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px">'+cols+'</div>';
   var fin=kk[0].concat(kk[1],kk[2]),rep=n13.slice(0,4).map(function(o){return o.num;}).filter(function(n){return fin.indexOf(n)<0;});
-  t+='<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+(fin.length+rep.length)+')'+(cut.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+cut.join('-')+'</span>':'')+'</div>'
+  t+='<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+(fin.length+rep.length+P.filter(function(o){return fin.indexOf(o.num)<0&&rep.indexOf(o.num)<0&&PCR[o.num]&&PCR[o.num].s>=3;}).length)+')'+(cut.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+cut.join('-')+'</span>':'')+'</div>'
     +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n){return bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px');}).join('')
       +rep.map(function(n){return '<span style="font-size:12px;color:#80deea">↺</span>'+bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px;background:#80deea;color:#0b1f24');}).join('')+'</div>'
       +(rep.length?'<div style="font-size:12px;color:#80deea;margin-top:4px">↺ repêché (Note) : '+rep.join('-')+' — dans le top 4 de la Note mais hors des groupes</div>':'');
   fin=fin.concat(rep);
+  var repC=P.map(function(o){return o.num;}).filter(function(n){return fin.indexOf(n)<0&&PCR[n]&&PCR[n].s>=3;});
+  if(repC.length){
+    t+='<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px">'+repC.map(function(n){return '<span style="font-size:12px;color:#b9f6ca">↺</span>'+bl(n,'min-width:34px;height:34px;border-radius:17px;font-size:16px;background:#b9f6ca;color:#0b1f24');}).join('')+'</div>'
+      +'<div style="font-size:12px;color:#b9f6ca;margin-top:4px">↺ repêché (compteur ≥ +3) : '+repC.join('-')+' — hors liste mais score ✅−❌ de +3 ou plus</div>';}
+  fin=fin.concat(repC);
   if(AR.length){var ab=AR.filter(function(n){return fin.indexOf(n)<0;});t+='<div style="font-size:12px;color:#9fb3c8;margin-top:5px">Anneau or = arrivée · absents : '+(ab.length?ab.join('-'):'aucun')+'</div>';}
   return t+'</div></div>';}
 function repFiche(P,E){E=E||[];CRM_H='';
@@ -607,10 +657,10 @@ function repFiche(P,E){E=E||[];CRM_H='';
     var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[2]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
     return av.concat(G.filter(function(o){return av.indexOf(o)<0;})).slice(0,g[1]).map(function(o){return o.num;});});
   var t13=g13[0].length+g13[1].length+g13[2].length,c13=t13;[2,1,0].forEach(function(i){while(c13>12&&g13[i].length){g13[i].pop();c13--;}});
-  var f13=g13[0].concat(g13[1],g13[2]),r13=n13.slice(0,4).map(function(o){return o.num;}).filter(function(n){return f13.indexOf(n)<0;});c13+=r13.length;
+  var f13=g13[0].concat(g13[1],g13[2]),r13=n13.slice(0,4).map(function(o){return o.num;}).filter(function(n){return f13.indexOf(n)<0;});c13+=r13.length;var PCR2=pcCalc(P),r13c=P.map(function(o){return o.num;}).filter(function(n){return f13.indexOf(n)<0&&r13.indexOf(n)<0&&PCR2[n]&&PCR2[n].s>=3;});r13=r13.concat(r13c);c13+=r13c.length;
   lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+c13+')</small></span><span class="crmn pt">'
     +(c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join('')+(r13.length?'<span class="z" style="font-size:12px">↺</span>'+r13.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):''):'<span class="z">—</span>')
-    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 6 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés ; ↺ = cheval du top 4 de la Note repêché s\'il n\'est pas dans les groupes.</div>';
+    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 6 meilleurs par chance moyenne ; au-delà de 12, les derniers de À couvrir sont retirés ; ↺ = cheval repêché hors groupes : top 4 de la Note, ou compteur ✅−❌ de +3 ou plus.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
@@ -761,7 +811,7 @@ function afficher(){if(D.verrou)return;
   r+=repFiche(P,E);
   if(ordreT){var nt=(COLS_T.filter(function(c){return c[0]===TRI.k;})[0]||['',''])[1];r+='<li>↕️ <b>Ordre du tri global</b> ('+esc(nt)+(TRI.d<0?' ▼':' ▲')+') : '+ordreT.join(' - ')+'</li>';}
   r+='</ul>';
-  document.getElementById('REP').innerHTML=r;var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});}afficherNote(P,E);
+  document.getElementById('REP').innerHTML=r;var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
   if(!(D.veille&&D.veille.ordre&&D.veille.ordre.length)){VE.innerHTML='<div class="note" style="padding:0 14px">Pas de prono veille pour cette course (partants pas encore publiés par le PMU ou course hors programme).</div>';}
   else{var byN={};R.L.forEach(function(o){byN[String(o.num)]=o;});
