@@ -615,7 +615,7 @@ function pcHtml(P,E){var R=pcCalc(P),AR=(D.arrivee||[]),GN=[['Base','🎯 Base']
     h+='</table></div>';});
   return h+'<div style="font-size:11.5px;color:#9fb3c8;margin-top:8px">✅ Pour : Évol −5 à 0 · Liste Forme (placé sur 90 j) · Consensus baisse · Crack ⭐ · Musique / Record / Veille top 3 · Outsider 🔥 · Victoire 90 j · Dern. place top 3 — ❌ Contre : Évol > +23 · Évol > +5 (1ère chance / À couvrir) · Consensus hausse · Musique / Record / Veille 3 derniers · 90 j sans place (3 courses ou +). Score <span style="color:#00e676">vert</span> = +3 ou plus · <span style="color:#ff5252">rouge</span> = −2 ou moins · anneau or = arrivée · orange barré = écarté.</div></div></details>';}
 function n13Calc(P){var PCR=pcCalc(P),NT=ncmNotes(P),n13=NT.slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
-  var GR=[['Base',6,'c'],['1ere',4,'t'],['Couvrir',6,'c']],ords=[],keep=[];
+  var GR=[['Base',6,'c'],['1ere',6,'c'],['Couvrir',6,'c']],ords=[],keep=[];
   GR.forEach(function(g){var G=n13.filter(function(o){return o.groupe===g[0];}),k=g[2]==='c'?'chM':'tev';
     var av=G.filter(function(o){return o[k]!=null&&o[k]===o[k];}).sort(function(a,b){return (g[2]==='c'?b[k]-a[k]:a[k]-b[k])||(p13[a.num]-p13[b.num]);});
     var ord=av.concat(G.filter(function(o){return av.indexOf(o)<0;}));ords.push(ord);keep.push(ord.slice(0,g[1]).map(function(o){return o.num;}));});
@@ -637,7 +637,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
     +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">'+n13.map(function(o){return bl(o.num);}).join('')+'</div>';
   var chev=function(o,mode){var c=o.chM,e=o.tev,cs=(c==null||c!==c)?'—':(100*c).toFixed(1)+'%',es=(e==null||e!==e)?'—':(e>0?'+':'')+e.toFixed(1);
     return mode==='t'?cs+' · <b style="color:#cfd8dc">'+es+'</b>':'<b style="color:#cfd8dc">'+cs+'</b> · '+es;};
-  var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère',4,'t'],['Couvrir','💥 Couvrir',6,'c']],cols='';
+  var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère',6,'c'],['Couvrir','💥 Couvrir',6,'c']],cols='';
   GR.forEach(function(g,gi){var ord=ords[gi];
     cols+='<div style="flex:1 1 140px;min-width:130px"><div style="font-size:13px;font-weight:bold;color:#e6e6e6;margin-bottom:4px">'+g[1]+' <span style="font-weight:normal;color:#9fb3c8">'+g[2]+' · '+(g[3]==='c'?'chance':'évol')+'</span></div>'
       +(ord.length?ord.map(function(o){var ok=kk[gi].indexOf(o.num)>=0,cp=cut.indexOf(o.num)>=0;
@@ -707,10 +707,10 @@ function repFiche(P,E){E=E||[];CRM_H='';
   lg+='<div class="crml crmu"><span class="crmlt cu">🔢 Note 12 <small>('+n12.length+')</small></span><span class="crmn pt">'
     +(n12.length?n12.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
     +'</span></div><div class="crlgu">Note 12 = les 12 premiers du classement par la Note, du meilleur au moins bon (écartés retirés). Rouge = information seulement, le cheval reste dans la ligne.</div>';
-  var Q13=n13Calc(P),GR13=[['Base',6,'c','🎯'],['1ere',4,'t','⭐'],['Couvrir',6,'c','💥']],g13=Q13.kk,c13=Q13.tot,r13=Q13.rep.concat(Q13.repC),s13=Q13.sgK;
+  var Q13=n13Calc(P),GR13=[['Base',6,'c','🎯'],['1ere',6,'c','⭐'],['Couvrir',6,'c','💥']],g13=Q13.kk,c13=Q13.tot,r13=Q13.rep.concat(Q13.repC),s13=Q13.sgK;
   lg+='<div class="crml crmu"><span class="crmlt cu">🧩 Note 13 par groupe <small>('+c13+')</small></span><span class="crmn pt">'
     +(c13?g13.map(function(L,i){return L.length?'<span class="z" style="font-size:12px">'+GR13[i][3]+'</span>'+L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'';}).join('')+(r13.length?'<span class="z" style="font-size:12px">↺</span>'+r13.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'')+(s13.length?'<span class="z" style="font-size:12px">❔</span>'+s13.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):''):'<span class="z">—</span>')
-    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 4 meilleurs par total évol · 💥 À couvrir : 6 meilleurs par chance moyenne ; ↺ = cheval repêché hors groupes : top 4 de la Note, ou compteur ✅−❌ de +3 ou plus ; ❔ = cheval de la Note 13 sans groupe. Au-delà de 12 : d\'abord le sans groupe le moins bien noté, puis le dernier de À couvrir sont retirés.</div>';
+    +'</span></div><div class="crlgu">Note 13 par groupe = les 13 premiers de la Note (tous les partants s\'il y en a moins de 13), puis 🎯 Base : 6 meilleurs par chance moyenne · ⭐ 1ère chance : 6 meilleurs par chance moyenne · 💥 À couvrir : 6 meilleurs par chance moyenne ; ↺ = cheval repêché hors groupes : top 4 de la Note, ou compteur ✅−❌ de +3 ou plus ; ❔ = cheval de la Note 13 sans groupe. Au-delà de 12 : d\'abord le sans groupe le moins bien noté, puis le dernier de À couvrir sont retirés.</div>';
   var tousO=P.concat(E),gs='',pris={},vus={},T3={};
   [['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir']].forEach(function(g){
     var set={};tousO.forEach(function(o){if(o.groupe===g[0])set[String(o.num)]=1;});
