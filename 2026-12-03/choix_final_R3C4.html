@@ -496,6 +496,15 @@ function pcCalc(P){var R={},n=P.length,vr=function(o){return o.vr;},hh=function(
   return R;}
 function pcBadge(R,num){var x=R[num];if(!x)return '';var col=x.s>=3?'#00e676':(x.s<=-2?'#ff5252':'#cfd8dc');
   return ' <span title="✅ '+esc(x.p.join(' · ')||'—')+'&#10;❌ '+esc(x.c.join(' · ')||'—')+'" style="font-size:11.5px;border-radius:6px;padding:1px 5px;background:#1b2a30;color:'+col+';white-space:nowrap;cursor:help">✅'+x.p.length+' ❌'+x.c.length+'</span>';}
+function pcEcart(P,e){/* score pour/contre d'un cheval ecarte, calcule comme s'il etait encore dans le champ (les autres ne changent pas) */
+  var nS=P.filter(function(o){return o.cs!=null;}).length,faible=!nS||nS<P.length*0.5,c=Object.assign({},e);
+  var sp=M('pmu')&&c.ep!=null&&Math.abs(c.ep)>=SEUIL?Math.sign(c.ep):0,ss=M('sorec')&&!faible&&c.es!=null&&Math.abs(c.es)>=SEUIL?Math.sign(c.es):0,
+      sz=M('zeturf')&&c.ez!=null&&Math.abs(c.ez)>=SEUIL?Math.sign(c.ez):0,ng=[sp,ss,sz].filter(function(x){return x<0;}).length,ps=[sp,ss,sz].filter(function(x){return x>0;}).length;
+  c.mv=(ng&&ps)?'DV':(ng>=2?'CB':(ps>=2?'CH':''));
+  c.outs=c.cp!=null&&c.cp>=10&&((M('pmu')&&c.ep!=null&&c.ep<=-0.15)||(M('sorec')&&!faible&&c.es!=null&&c.es<=-0.15)||(M('zeturf')&&c.ez!=null&&c.ez<=-0.15));
+  var rg=function(k,desc){if(c[k]==null)return null;return 1+P.filter(function(x){return x[k]!=null&&(desc?x[k]>c[k]:x[k]<c[k]);}).length;};
+  var a=rg('crack',true),b=rg('jr',false),d=rg('er',false);c.star=!c.np&&((a&&a<=3)||(b&&b<=3)||(d&&d<=3));
+  return pcCalc(P.concat([c]))[c.num];}
 function pcHtml(P,E){var R=pcCalc(P),AR=(D.arrivee||[]),GN=[['Base','🎯 Base'],['1ere','⭐ 1ère chance'],['Couvrir','💥 À couvrir'],['SG','❔ Sans groupe']],inG=function(o,g){return g==='SG'?(o.groupe!=='Base'&&o.groupe!=='1ere'&&o.groupe!=='Couvrir'):o.groupe===g;};
   var tg=function(t,bg,fg){return '<span style="display:inline-block;margin:1px 2px;padding:1px 6px;border-radius:9px;font-size:11px;background:'+bg+';color:'+fg+'">'+esc(t)+'</span>';};
   var h='<details class="crcls" id="PCD"'+(PC_OPEN?' open':'')+' style="border-color:#66bb6a;background:#0f1a14"><summary style="color:#a5d6a7">✅❌ Pour / Contre par groupe <span>(score = ✅ − ❌, du meilleur au moins bon)</span></summary><div style="padding:4px 12px 10px">';
@@ -512,7 +521,13 @@ function pcHtml(P,E){var R=pcCalc(P),AR=(D.arrivee||[]),GN=[['Base','🎯 Base']
         +'<td style="text-align:left">'+(x.p.map(function(t){return tg(t,'#123d26','#a5f3c4');}).join('')||'<span class="z">—</span>')+'</td>'
         +'<td style="text-align:left">'+(x.c.map(function(t){return tg(t,'#4a1418','#ffb3b3');}).join('')||'<span class="z">—</span>')+'</td>'
         +'<td style="text-align:center;color:#4fc3f7;font-weight:bold">'+(pl<0?'':pl===0?'1er':(pl+1)+'e')+'</td></tr>';});
-    X.forEach(function(o){h+='<tr style="color:#ffb74d;text-decoration:line-through"><td style="text-align:center;padding:4px">'+o.num+'</td><td style="text-align:left">'+esc(o.nom)+' (écarté)</td><td colspan="6"></td></tr>';});
+    X.map(function(o){return {o:o,x:pcEcart(P,o)};}).sort(function(a,b){return (b.x.s-a.x.s)||(b.x.p.length-a.x.p.length)||a.o.num-b.o.num;}).forEach(function(y){var o=y.o,x=y.x,col=x.s>=3?'#00e676':(x.s<=-2?'#ff5252':'#e6e6e6'),pl=AR.indexOf(o.num),ring=(pl>=0&&pl<5)?'box-shadow:0 0 0 2px #ffb300;':'';
+      h+='<tr style="border-bottom:1px solid rgba(255,255,255,.07);opacity:.62;background:rgba(255,152,0,.07)"><td style="text-align:center;padding:4px"><span style="display:inline-block;min-width:22px;border-radius:11px;font-weight:bold;color:#ffb74d;text-decoration:line-through;'+ring+'">'+o.num+'</span></td>'
+        +'<td style="white-space:nowrap;text-align:left;color:#ffb74d"><s>'+esc(o.nom)+'</s> <span style="font-size:11px">(écarté)</span></td><td style="text-align:center;color:#00e676;font-weight:bold">'+x.p.length+'</td><td style="text-align:center;color:#ff5252;font-weight:bold">'+x.c.length+'</td>'
+        +'<td style="text-align:center;font-weight:bold;color:'+col+'">'+(x.s>0?'+':'')+x.s+'</td>'
+        +'<td style="text-align:left">'+(x.p.map(function(t){return tg(t,'#123d26','#a5f3c4');}).join('')||'<span class="z">—</span>')+'</td>'
+        +'<td style="text-align:left">'+(x.c.map(function(t){return tg(t,'#4a1418','#ffb3b3');}).join('')||'<span class="z">—</span>')+'</td>'
+        +'<td style="text-align:center;color:#4fc3f7;font-weight:bold">'+(pl<0?'':pl===0?'1er':(pl+1)+'e')+'</td></tr>';});
     h+='</table></div>';});
   return h+'<div style="font-size:11.5px;color:#9fb3c8;margin-top:8px">✅ Pour : Évol −5 à 0 · Liste Forme (placé sur 90 j) · Consensus baisse · Crack ⭐ · Musique / Record / Veille top 3 · Outsider 🔥 · Victoire 90 j · Dern. place top 3 — ❌ Contre : Évol > +23 · Évol > +5 (1ère chance / À couvrir) · Consensus hausse · Musique / Record / Veille 3 derniers · 90 j sans place (3 courses ou +). Score <span style="color:#00e676">vert</span> = +3 ou plus · <span style="color:#ff5252">rouge</span> = −2 ou moins · anneau or = arrivée · orange barré = écarté.</div></div></details>';}
 function n13Calc(P){var PCR=pcCalc(P),NT=ncmNotes(P),n13=NT.slice(0,13).map(function(t){return t.o;}),p13={};n13.forEach(function(o,i){p13[o.num]=i;});
