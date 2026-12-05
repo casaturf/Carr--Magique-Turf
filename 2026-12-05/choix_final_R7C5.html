@@ -416,7 +416,7 @@ function clsHtml(P,E){
     var ligP=function(p,ex){var o=null;P.concat(E).forEach(function(y){if(y.num===p[0])o=y;});return '<tr'+(ex?' class="ex"':'')+'><td class="m" style="white-space:nowrap">'+(o&&!o.np?'<input type="checkbox" class="cbe" title="Écarter" data-n="'+p[0]+'"'+(ex?' checked':'')+'> ':'')+p[0]+'</td><td>'+esc(p[1])+'</td><td>'+esc(p[2])+'</td><td>'+esc(p[3])+'</td><td class="mu">'+esc(p[4])+'</td>'
       +'<td class="m">'+(o?fc(o.cp):'—')+'</td><td class="m" style="color:#FFD700">'+(o?fc(o.cs):'—')+'</td><td class="m">'+(o?ftev(o.tev):'—')+'</td></tr>';};
     h+='<div class="ncl"><div class="crmlt cc">'+(D.nc?'🔑 Numéros clés':'📎 Participants')+'</div><div class="ncg">'+tbN(0,NC.ba,'🔵 BASE A','#1565C0','#0D47A1','#90CAF9')+tbN(1,NC.bb,'🟡 BASE B','#F9A825','#1A1A2E','#F9A825')
-      +(NC.cc&&NC.cc.length?'<div class="nck" style="border-color:#555;background:#1A1A2E"><div class="nct" style="color:#aaa">📋 CLASSEMENT COMPLET</div><table class="cc">'
+      +(NC.cc&&NC.cc.length?'<div class="nck" style="border-color:#555;background:#1A1A2E;padding:8px 5px;min-width:0" title="Classement complet"><div class="nct" style="color:#aaa;text-align:center;line-height:1.25">📋<br><span style="font-size:10px">Class.</span></div><table class="cc">'
         +ccK.map(function(n){return '<tr><td class="m">'+n+'</td></tr>';}).join('')+ccX.map(function(n){return '<tr class="ex"><td class="m">'+n+'</td></tr>';}).join('')+'</table></div>':'')
       +detN13(P,E)+detBPF(P,E)
       +(PT.length?'<div class="nck ncp" style="border-color:#00B4D8;background:#0D1B2A"><div class="nct" style="color:#00B4D8">📎 PARTICIPANTS</div><table><tr><th title="Cocher pour écarter">✓ N°</th><th>Cheval</th><th>Jockey</th><th>Entraîneur</th><th>Musique</th><th>Cote PMU</th><th>Sorec</th><th>Total évol</th></tr>'
@@ -460,7 +460,7 @@ var clsHtml0=clsHtml;clsHtml=function(P,E){var h=clsHtml0(P,E),AR=(D.arrivee||[]
   return h.replace(/<span class="crmb([^"]*)"([^>]*)>(\d+)<\/span>/g,function(m,c,a,n){return AR.indexOf(+n)>=0?'<span class="crmb'+c+' ar5"'+a+'>'+n+'</span>':m;});};
 function detBPF(P,E){var B=D.bpf,F=D.bpfp;if(!F&&(!B||!B.h))return '';var pres={},ecs={},AR=(D.arrivee||[]).slice(0,5);P.forEach(function(o){pres[o.num]=1;});E.forEach(function(o){ecs[o.num]=1;});
   var bl=function(n){var o=AR.indexOf(n)>=0,x=!pres[n];return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;'+(x?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#ffd54f;color:#1a1a1a')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
-  var t='<div class="nck" style="border-color:#7e57c2;background:#160f26;flex:0 1 330px;max-width:100%;box-sizing:border-box"><div class="nct" style="color:#b39ddb;font-size:14px">🔢 BASES POSITION FIXE</div>',seq,t0,info;
+  var t='<div class="nck" style="border-color:#7e57c2;background:#160f26;flex:0 1 330px;max-width:100%;box-sizing:border-box;align-self:stretch"><div class="nct" style="color:#b39ddb;font-size:14px">🔢 BASES POSITION FIXE</div>',seq,t0,info;
   if(F){seq=F.seq.slice();t0=F.base;info='post Télégram '+String(F.heure||'').slice(0,5)+' · base '+t0;}
   else{var tetes=Object.keys(B.h).map(Number).filter(function(x){return pres[x];}).sort(function(a,b){return a-b;});
     if(!tetes.length)return t+'<div class="z">— tête de base absente</div></div>';
@@ -576,9 +576,9 @@ function n13Calc(P){var PCR=pcCalc(P),NT=ncmNotes(P),n13=NT.slice(0,13).map(func
 function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
   var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;background:#ffd54f;color:#1a1a1a;'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var n13=Q.n13,hors=Q.hors,kk=Q.kk,cut=Q.cut,ords=Q.ords;
-  var t='<div class="nck" style="border-color:#26a69a;background:#0b1f24;flex:1 1 360px;max-width:100%;box-sizing:border-box"><div class="nct" style="color:#4dd0c4;font-size:14px">🧩 NOTE 13 PAR GROUPE</div>'
+  var t='<div class="nck" style="border-color:#26a69a;background:#0b1f24;flex:1 1 360px;max-width:100%;box-sizing:border-box;align-self:stretch;display:flex;flex-direction:column"><div class="nct" style="color:#4dd0c4;font-size:14px">🧩 NOTE 13 PAR GROUPE</div>'
     +'<div style="font-size:12.5px;color:#9fb3c8;margin-bottom:4px">'+(nPt>=13?'13 de la Note':'Note ('+P.length+' partants)')+(hors.length?' · hors : '+hors.join('-'):'')+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">'+n13.map(function(o){return bl(o.num);}).join('')+'</div>';
+    +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">'+n13.map(function(o,i){return (i&&i%4===0?'<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>':'')+bl(o.num);}).join('')+'</div>';
   var chev=function(o,mode){var c=o.chM,e=o.tev,cs=(c==null||c!==c)?'—':(100*c).toFixed(1)+'%',es=(e==null||e!==e)?'—':(e>0?'+':'')+e.toFixed(1);
     return mode==='t'?cs+' · <b style="color:#cfd8dc">'+es+'</b>':'<b style="color:#cfd8dc">'+cs+'</b> · '+es;};
   var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère',6,'c'],['Couvrir','💥 Couvrir',6,'c']],cols='';
@@ -599,11 +599,11 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
         return '<div style="display:flex;align-items:center;gap:7px;padding:2px 0">'+bl(o.num,ok?'background:#ab47bc;color:#fff':(rp?'background:#80deea;color:#0b1f24':(cp?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#3a4352;color:#9aa4b2')))
           +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,'c')+(ok?' ✓':(rp?' ↺':(cp?' ✂ coupe 12':'')))+'</span>'+pcBadge(PCR,o.num)+'</div>';}).join('')
       +hS.map(function(o){return hRow(o,'c');}).join('')+'</div>';}
-  t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px">'+cols+'</div>';
+  t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px;margin-bottom:8px">'+cols+'</div>';
   var fin=Q.fin,rep=Q.rep,repC=Q.repC,sgK=Q.sgK,ret=cut.concat(Q.sgCut);
   var big='min-width:34px;height:34px;border-radius:17px;font-size:16px';
-  t+='<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+Q.tot+')'+(ret.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+ret.join('-')+'</span>':'')+(hors.length?' <span style="font-weight:normal;color:#9fb3c8">· hors 13 : '+hors.join('-')+'</span>':'')+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n){return bl(n,big);}).join('')
+  t+='<div style="margin-top:auto;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+Q.tot+')'+(ret.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+ret.join('-')+'</span>':'')+(hors.length?' <span style="font-weight:normal;color:#9fb3c8">· hors 13 : '+hors.join('-')+'</span>':'')+'</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n,i){return (i&&i%4===0?'<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>':'')+bl(n,big);}).join('')
       +rep.map(function(n){return '<span style="font-size:12px;color:#80deea">↺</span>'+bl(n,big+';background:#80deea;color:#0b1f24');}).join('')+'</div>'
       +(rep.length?'<div style="font-size:12px;color:#80deea;margin-top:4px">↺ repêché (Note) : '+rep.join('-')+' — dans le top 4 de la Note mais hors des groupes</div>':'');
   if(repC.length){
@@ -614,7 +614,19 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
       +'<div style="font-size:12px;color:#e1bee7;margin-top:4px">❔ sans groupe : '+sgK.join('-')+' — dans la Note 13 sans Base, 1ère chance ni À couvrir</div>';}
   var tout=fin.concat(rep,repC,sgK);
   if(AR.length){var ab=AR.filter(function(n){return tout.indexOf(n)<0;});t+='<div style="font-size:12px;color:#9fb3c8;margin-top:5px">Anneau or = arrivée · absents : '+(ab.length?ab.join('-'):'aucun')+'</div>';}
-  return t+'</div></div>';}
+  var LN=n13.map(function(o){return o.num;}),LF=fin.concat(rep,repC,sgK),pN={},pL={};
+  LN.forEach(function(n,i){pN[n]=Math.floor(i/4);});LF.forEach(function(n,i){pL[n]=Math.floor(i/4);});
+  var com=function(n){return pN[n]!=null&&pN[n]===pL[n];},mon=function(n){return pN[n]!=null&&pL[n]<pN[n];};
+  var N4=LN.slice(0,4),ord=function(ok){var L=LF.filter(function(n){return ok(n)||N4.indexOf(n)>=0;});return L.concat(N4.filter(function(n){return L.indexOf(n)<0;}));};
+  var CC=ord(function(n){return (com(n)&&pL[n]===0)||mon(n);}),CB=ord(function(n){return com(n)||mon(n);});
+  var tx=function(L,gr){return L.length?L.map(function(n){var a=AR.indexOf(n)>=0,b=gr&&CC.indexOf(n)>=0;return '<span style="color:'+(a?'#ffb300':'#e0f7fa')+';font-weight:'+(b||a?'bold':'normal')+(b?';text-decoration:underline':'')+'">'+n+'</span>';}).join(' - '):'<span class="z">—</span>';};
+  var CRh='<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#0d2533;border:1px dashed #4fc3f7;font-size:14px;line-height:1.7">'
+    +'<div><span style="color:#4fc3f7;font-weight:bold;font-size:13px">🎯 Combinaison réduite — bases :</span> '+tx(CC,0)+'</div>'
+    +'<div><span style="color:#4fc3f7;font-weight:bold;font-size:13px">🎯 Combinaison réduite — champ :</span> '+tx(CB,1)+'</div>'
+    +'<div style="font-size:11.5px;color:#9fb3c8;line-height:1.4;margin-top:2px">Paquets de 4 : commun = même paquet dans la Note et la Liste finale, montant = paquet plus haut dans la Liste. '
+    +'Les deux lignes gardent toujours le 1er paquet de la Note. Bases = communs du 1er paquet + montants · Champ = tous les communs + montants (souligné = aussi dans les bases) · ordre de la Liste finale · orange = arrivée. '
+    +'Test France 13 partants et + (24/11–05/12) : bases ≈ 7 chevaux, gagnant dedans 81 %, Trio 38 % · champ ≈ 11 chevaux, gagnant 95 %, Trio 79 %, Quinté 47 %.</div></div>';
+  return t+'</div>'+CRh+'</div>';}
 function repFiche(P,E){E=E||[];CRM_H='';
   var FV=D.fiche||[],ok={};P.forEach(function(o){ok[String(o.num)]=1;});
   var A=FV.filter(function(x){return ok[String(x.n)];});
