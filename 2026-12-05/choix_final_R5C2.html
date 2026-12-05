@@ -583,7 +583,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
   var n13=Q.n13,hors=Q.hors,kk=Q.kk,cut=Q.cut,ords=Q.ords;
   var t='<div class="nck" style="border-color:#26a69a;background:#0b1f24;flex:1 1 360px;max-width:100%;box-sizing:border-box;align-self:stretch;display:flex;flex-direction:column"><div class="nct" style="color:#4dd0c4;font-size:14px">🧩 NOTE 13 PAR GROUPE</div>'
     +'<div style="font-size:12.5px;color:#9fb3c8;margin-bottom:4px">'+(nPt>=13?'13 de la Note':'Note ('+P.length+' partants)')+(hors.length?' · hors : '+hors.join('-'):'')+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">'+n13.map(function(o){return bl(o.num);}).join('')+'</div>';
+    +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">'+n13.map(function(o,i){return (i&&i%4===0?'<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>':'')+bl(o.num);}).join('')+'</div>';
   var chev=function(o,mode){var c=o.chM,e=o.tev,cs=(c==null||c!==c)?'—':(100*c).toFixed(1)+'%',es=(e==null||e!==e)?'—':(e>0?'+':'')+e.toFixed(1);
     return mode==='t'?cs+' · <b style="color:#cfd8dc">'+es+'</b>':'<b style="color:#cfd8dc">'+cs+'</b> · '+es;};
   var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère',6,'c'],['Couvrir','💥 Couvrir',6,'c']],cols='';
@@ -608,7 +608,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
   var fin=Q.fin,rep=Q.rep,repC=Q.repC,sgK=Q.sgK,ret=cut.concat(Q.sgCut);
   var big='min-width:34px;height:34px;border-radius:17px;font-size:16px';
   t+='<div style="margin-top:auto;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+Q.tot+')'+(ret.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+ret.join('-')+'</span>':'')+(hors.length?' <span style="font-weight:normal;color:#9fb3c8">· hors 13 : '+hors.join('-')+'</span>':'')+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n){return bl(n,big);}).join('')
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+fin.map(function(n,i){return (i&&i%4===0?'<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>':'')+bl(n,big);}).join('')
       +rep.map(function(n){return '<span style="font-size:12px;color:#80deea">↺</span>'+bl(n,big+';background:#80deea;color:#0b1f24');}).join('')+'</div>'
       +(rep.length?'<div style="font-size:12px;color:#80deea;margin-top:4px">↺ repêché (Note) : '+rep.join('-')+' — dans le top 4 de la Note mais hors des groupes</div>':'');
   if(repC.length){
