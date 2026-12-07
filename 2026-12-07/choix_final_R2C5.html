@@ -681,6 +681,13 @@ function repFiche(P,E){E=E||[];CRM_H='';
     +(c4.length||xU.length?c4.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('')
       +xU.map(function(n){return '<span class="crmb sx'+rg(n)+'" title="Sélection Carré Magique Turf, absent des 4 premiers">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
     +'</span></div><div class="crlgu">Anneau bleu = cheval de la Sélection Carré Magique Turf absent des 4 premiers, ajouté pour compléter. Rouge = à garder seulement pour compléter.</div>';
+  var f7c=c4.slice(0,7),f7s=selU.slice(0,7),fb1=f7c.filter(function(n){return f7s.indexOf(n)>=0;}),fb2=f7c.filter(function(n){return f7s.indexOf(n)<0;}),fb3=f7s.filter(function(n){return f7c.indexOf(n)<0;});
+  var fsep='<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>';
+  var fbl=function(L){return L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('');};
+  lg+='<div class="crml crmu"><span class="crmlt cu">🔀 Fusion 7 + 7 <small>('+(fb1.length+fb2.length+fb3.length)+')</small></span><span class="crmn">'
+    +(fb1.length||fb2.length||fb3.length?fbl(fb1)+(fb2.length?fsep+fbl(fb2):'')+(fb3.length?fsep+fbl(fb3):''):'<span class="z">—</span>')
+    +'</span></div><div class="crlgu">Fusion 7 + 7 = 7 premiers des « 4 premiers » + 7 premiers de la Sélection Carré Magique Turf : dans les deux │ 4 premiers seulement │ Sélection seulement. '
+    +'Test France 13 partants et + (24/11–07/12) : 9,7 chevaux, gagnant dedans 88 %, Quinté complet 26 % · 1er bloc (≈ 4 chevaux) : Trio complet 12 % (24 % sur les courses Quinté, 16 % sur les Quarté/Multi).</div>';
   var n12=ncmNotes(P).slice(0,12).map(function(t){return t.o.num;});
   lg+='<div class="crml crmu"><span class="crmlt cu">🔢 Note 12 <small>('+n12.length+')</small></span><span class="crmn pt">'
     +(n12.length?n12.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
