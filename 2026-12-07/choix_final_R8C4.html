@@ -526,6 +526,16 @@ function pcSE(){/* 06/12 : pour/contre calcule SANS ecart (tous les partants), c
   var sv=EC,A;EC={};try{A=lignes().P;}finally{EC=sv;}return pcCalc(A);}
 function pcBadge(R,num){var x=R[num];if(!x)return '';var col=x.s>=3?'#00e676':(x.s<=-2?'#ff5252':'#cfd8dc');
   return ' <span title="✅ '+esc(x.p.join(' · ')||'—')+'&#10;❌ '+esc(x.c.join(' · ')||'—')+'" style="font-size:11.5px;border-radius:6px;padding:1px 5px;background:#1b2a30;color:'+col+';white-space:nowrap;cursor:help">✅'+x.p.length+' ❌'+x.c.length+'</span>';}
+function psPast(R,o){/* 08/12 : pastille seuils par groupe (backtest France 13+), calculee sans ecarts */
+  var x=R[o.num],c=o.chM,e=o.tev,g=o.groupe;if(!x||c==null||c!==c)return '';var hv=e!=null&&e===e,ro=[],vr=0;
+  if(c<0.02)ro.push('chance < 2 %');if(hv&&e>=23)ro.push('total évol ≥ +23');
+  if(g==='Base'){if(x.c.length>=3)ro.push('❌ ≥ 3');if(hv&&e>=10&&e<23)ro.push('total évol ≥ +10');if(!x.p.length)ro.push('✅ 0');vr=c>=0.12;}
+  else if(g==='1ere'){if(x.s<=-2)ro.push('score ≤ −2');if(x.c.length>=4)ro.push('❌ ≥ 4');vr=c>=0.10&&x.s>=2;}
+  else if(g==='Couvrir'){if(x.c.length>=4)ro.push('❌ ≥ 4');vr=c>=0.06&&(!hv||e<10);}
+  else return '';
+  if(ro.length)return ' <span title="signe d\'élimination : '+esc(ro.join(' · '))+'" style="display:inline-block;width:11px;height:11px;border-radius:6px;background:#ff5252;flex:none;cursor:help"></span>';
+  if(vr)return ' <span title="à garder (seuil du groupe)" style="display:inline-block;width:11px;height:11px;border-radius:6px;background:#00e676;flex:none;cursor:help"></span>';
+  return '';}
 function pcEcart(P,e){/* score pour/contre d'un cheval ecarte, calcule comme s'il etait encore dans le champ (les autres ne changent pas) */
   var nS=P.filter(function(o){return o.cs!=null;}).length,faible=!nS||nS<P.length*0.5,c=Object.assign({},e);
   var sp=M('pmu')&&c.ep!=null&&Math.abs(c.ep)>=SEUIL?Math.sign(c.ep):0,ss=M('sorec')&&!faible&&c.es!=null&&Math.abs(c.es)>=SEUIL?Math.sign(c.es):0,
@@ -586,13 +596,13 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
   var GR=[['Base','🎯 Base',6,'c'],['1ere','⭐ 1ère',6,'c'],['Couvrir','💥 Couvrir',6,'c']],cols='';
   var HO=[];hors.forEach(function(n){for(var i=0;i<P.length;i++)if(P[i].num===n){HO.push(P[i]);break;}});
   var hRow=function(o,m){return '<div style="display:flex;align-items:center;gap:7px;padding:2px 0">'+bl(o.num,'background:#3a4352;color:#9aa4b2;text-decoration:line-through')
-    +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,m)+' <span style="background:#37474f;color:#ffd54f;border-radius:4px;padding:0 4px;font-size:11px">hors 13</span></span>'+pcBadge(PCR,o.num)+'</div>';};
+    +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,m)+' <span style="background:#37474f;color:#ffd54f;border-radius:4px;padding:0 4px;font-size:11px">hors 13</span></span>'+pcBadge(PCR,o.num)+psPast(PCR,o)+'</div>';};
   var hG=function(g){return HO.filter(function(o){return g?o.groupe===g:(o.groupe!=='Base'&&o.groupe!=='1ere'&&o.groupe!=='Couvrir');});};
   GR.forEach(function(g,gi){var ord=ords[gi],hh=hG(g[0]);
     cols+='<div style="flex:1 1 140px;min-width:130px"><div style="font-size:13px;font-weight:bold;color:#e6e6e6;margin-bottom:4px">'+g[1]+' <span style="font-weight:normal;color:#9fb3c8">'+g[2]+' · '+(g[3]==='c'?'chance':'évol')+'</span></div>'
       +(ord.length?ord.map(function(o){var ok=kk[gi].indexOf(o.num)>=0,cp=cut.indexOf(o.num)>=0;
         return '<div style="display:flex;align-items:center;gap:7px;padding:2px 0">'+bl(o.num,ok?'background:#00c853;color:#fff':(cp?'background:#3a4352;color:#9aa4b2;text-decoration:line-through':'background:#3a4352;color:#9aa4b2'))
-          +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,g[3])+(ok?' ✓':(cp?' ✂ coupe 12':''))+'</span>'+pcBadge(PCR,o.num)+'</div>';}).join(''):(hh.length?'':'<span class="z" style="font-size:13px">—</span>'))
+          +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,g[3])+(ok?' ✓':(cp?' ✂ coupe 12':''))+'</span>'+pcBadge(PCR,o.num)+psPast(PCR,o)+'</div>';}).join(''):(hh.length?'':'<span class="z" style="font-size:13px">—</span>'))
       +hh.map(function(o){return hRow(o,g[3]);}).join('')+'</div>';});
   var hS=hG(null);
   if(Q.sgO.length||hS.length){
@@ -602,6 +612,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
           +'<span style="font-size:12.5px;color:#9fb3c8;white-space:nowrap">'+chev(o,'c')+(ok?' ✓':(rp?' ↺':(cp?' ✂ coupe 12':'')))+'</span>'+pcBadge(PCR,o.num)+'</div>';}).join('')
       +hS.map(function(o){return hRow(o,'c');}).join('')+'</div>';}
   t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px;margin-bottom:8px">'+cols+'</div>';
+  t+='<div style="font-size:11.5px;color:#9fb3c8;margin:-4px 0 8px;line-height:1.5"><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#00e676"></span> à garder : Base chance ≥ 12 % · 1ère chance ≥ 10 % et score ≥ +2 · Couvrir chance ≥ 6 % et total évol &lt; +10 &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#ff5252"></span> signe d\'élimination : chance &lt; 2 % · total évol ≥ +23 · ❌ ≥ 3 (Base) ou ≥ 4 (1ère, Couvrir) · 1ère : score ≤ −2 · Base : total évol ≥ +10 ou ✅ 0 · calculé sans écarts</div>';
   var fin=Q.fin,rep=Q.rep,repC=Q.repC,sgK=Q.sgK,ret=cut.concat(Q.sgCut);
   var big='min-width:34px;height:34px;border-radius:17px;font-size:16px';
   t+='<div style="margin-top:auto;padding:7px 8px;border-radius:8px;background:#1d2a12;border:1px solid #33691e"><div style="font-size:13px;font-weight:bold;color:#ffd54f;margin-bottom:5px">🧩 Liste finale ('+Q.tot+')'+(ret.length?' <span style="font-weight:normal;color:#9fb3c8">· retirés : '+ret.join('-')+'</span>':'')+(hors.length?' <span style="font-weight:normal;color:#9fb3c8">· hors 13 : '+hors.join('-')+'</span>':'')+'</div>'
@@ -628,13 +639,20 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
   var hsh=HS.length?' <span style="margin-left:8px;padding:1px 8px;border:1px solid #3a4a55;border-radius:6px;background:#132a36;font-size:13px;color:#90a4ae;white-space:nowrap">hors sélection : '+HS.map(function(n){var a=AR.indexOf(n)>=0,x=!!EC[n],r=!!R8[n];
       if(r&&!x)return '<span title="repêché : complète le champ à 12, dans l\'ordre de la chance moyenne" style="background:#00c853;color:#002b12;border-radius:4px;padding:0 5px;font-weight:bold'+(a?';box-shadow:0 0 0 2px #ffb300':'')+'">↺ '+n+'</span>';
       return '<span style="color:'+(x?'#ffb74d':(a?'#ffb300':'#90a4ae'))+';font-weight:'+(a?'bold':'normal')+(x?';text-decoration:line-through':'')+'">'+(r?'↺ ':'')+n+'</span>';}).join(' - ')+'</span>':'';
+  var TV={};P.forEach(function(o){TV[o.num]=o.tev;});
+  var CC2=CB.concat(HS.filter(function(n){return R8[n];})),okC=function(n){var v=TV[n];return v!=null&&v===v&&v<23;};
+  var CCk=CC2.filter(okC),CCr=CC2.filter(function(n){return !okC(n);});
+  var ccH='<div style="background:#16303a;border-radius:6px;padding:1px 8px;margin:2px -8px"><span style="color:#ffd54f;font-weight:bold;font-size:13px">📏 Champ court (champ ∩ Sélection) <small>('+CCk.length+')</small> :</span> '
+    +(CCk.length?CCk.map(function(n){var a=AR.indexOf(n)>=0;return '<span style="color:'+(a?'#ffb300':'#e0f7fa')+';font-weight:'+(a?'bold':'normal')+'">'+n+'</span>';}).join(' - '):'<span class="z">—</span>')
+    +' <span style="font-size:12px;color:#90a4ae;margin-left:6px">retirés (total évol ≥ +23) : '+(CCr.length?CCr.map(function(n){var a=AR.indexOf(n)>=0;return '<span style="color:'+(a?'#ffb300':'#90a4ae')+'">'+n+'</span>';}).join(' - '):'aucun')+'</span></div>';
   var CM=LN.filter(com),cmh=CM.length?CM.map(function(n,i){var a=AR.indexOf(n)>=0;return (i&&pN[n]!==pN[CM[i-1]]?'<span style="color:#4dd0c4"> │ </span>':(i?' - ':''))+'<span style="color:'+(a?'#ffb300':'#e0f7fa')+';font-weight:'+(a?'bold':'normal')+'">'+n+'</span>';}).join(''):'<span class="z">—</span>';
   var CRh='<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#0d2533;border:1px dashed #4fc3f7;font-size:14px;line-height:1.7">'
     +'<div><span style="color:#4dd0c4;font-weight:bold;font-size:13px">🔗 Communs (même paquet Note / Liste) :</span> '+cmh+'</div>'
     +'<div><span style="color:#4fc3f7;font-weight:bold;font-size:13px">🎯 Combinaison réduite — bases :</span> '+tx(CC,0)+'</div>'
     +'<div><span style="color:#4fc3f7;font-weight:bold;font-size:13px">🎯 Combinaison réduite — champ :</span> '+tx(CB,1)+hsh+'</div>'
+    +ccH
     +'<div style="font-size:11.5px;color:#9fb3c8;line-height:1.4;margin-top:2px">Paquets de 4 : commun = même paquet dans la Note et la Liste finale, montant = paquet plus haut dans la Liste. '
-    +'Communs = ordre de la Note, │ = changement de paquet. Hors sélection = partants absents du champ, du meilleur au moins bon de la Note (sans écarts), écartés en orange barré. <span style="background:#00c853;color:#002b12;border-radius:3px;padding:0 4px">↺</span> repêché = hors sélection qui complète le champ jusqu\'à 12 chevaux, dans l\'ordre de la chance moyenne (Top 12, sans écarts ; tes écartés ne sont jamais repêchés) · test France 13 partants et + : Quinté complet 47 % → 68 % (Liste finale 66 %), Trio 79 % → 89 %. Les deux lignes de combinaison gardent toujours le 1er paquet de la Note. Bases = communs du 1er paquet + montants · Champ = tous les communs + montants (souligné = aussi dans les bases) · ordre de la Liste finale · orange = arrivée. '
+    +'Champ court = chevaux du champ (repêchés compris) dont le total évol est inférieur à +23, dans l\'ordre du champ · test France 13 partants et + : ≈ 10 chevaux, Quinté complet 50 %, Trio 77 % (vérification 01/12–07/12). Communs = ordre de la Note, │ = changement de paquet. Hors sélection = partants absents du champ, du meilleur au moins bon de la Note (sans écarts), écartés en orange barré. <span style="background:#00c853;color:#002b12;border-radius:3px;padding:0 4px">↺</span> repêché = hors sélection qui complète le champ jusqu\'à 12 chevaux, dans l\'ordre de la chance moyenne (Top 12, sans écarts ; tes écartés ne sont jamais repêchés) · test France 13 partants et + : Quinté complet 47 % → 68 % (Liste finale 66 %), Trio 79 % → 89 %. Les deux lignes de combinaison gardent toujours le 1er paquet de la Note. Bases = communs du 1er paquet + montants · Champ = tous les communs + montants (souligné = aussi dans les bases) · ordre de la Liste finale · orange = arrivée. '
     +'Test France 13 partants et + (24/11–05/12) : bases ≈ 7 chevaux, gagnant dedans 81 %, Trio 38 % · champ ≈ 11 chevaux, gagnant 95 %, Trio 79 %, Quinté 47 %.</div></div>';
   return t+'</div>'+CRh+'</div>';}
 function repFiche(P,E){E=E||[];CRM_H='';
