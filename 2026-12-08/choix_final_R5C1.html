@@ -485,6 +485,13 @@ function detBPF(P,E){var B=D.bpf,F=D.bpfp;if(!F&&(!B||!B.h))return '';var pres={
     var G=TO.filter(function(o){return o.groupe===g[0];}),k=g[2];
     G.sort(function(a,b){var va=a[k],vb=b[k],na=(va==null||va!==va),nb=(vb==null||vb!==vb);if(na!==nb)return na?1:-1;if(na)return a.num-b.num;return g[3]*(va-vb)||a.num-b.num;});
     return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="min-width:128px;font-size:13px;color:#cfd8dc">'+g[1]+'</span>'+(G.length?G.map(function(o){return bl(o.num);}).join(''):'<span class="z">—</span>')+'</div>';}).join('')+'</div>';
+  try{var QQ=n13Calc(P),LFp=QQ.fin.concat(QQ.rep,QQ.repC,QQ.sgK).slice(0,12);if(LFp.length){/* 09/12 : Liste finale coupee pairs / impairs (ordre de la Liste) */
+    var cpi=function(par,lab,bg,col){var L=[];LFp.forEach(function(n,i){if(n%2===par)L.push([n,i+1]);});
+      return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px;border-radius:8px;background:'+bg+'"><div style="font-size:12.5px;font-weight:bold;color:'+col+'">'+lab+' ('+L.length+')</div>'
+        +(L.length?L.map(function(x){return '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#9fb3c8;min-width:16px;text-align:right">'+x[1]+'</span>'+bl(x[0])+'</div>';}).join(''):'<span class="z">—</span>')+'</div>';};
+    t+='<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.15)"><div style="font-size:13px;font-weight:bold;color:#ce93d8;margin-bottom:5px">🔢 Liste finale · pairs / impairs</div>'
+      +'<div style="display:flex;gap:8px">'+cpi(0,'Pairs','#14223a','#80deea')+cpi(1,'Impairs','#2a1a33','#f48fb1')+'</div>'
+      +'<div style="font-size:11px;color:#9fb3c8;margin-top:4px">Ordre de la Liste finale (12) · petit chiffre = rang dans la Liste · anneau or = arrivée · suit les écarts comme la Liste</div></div>';}}catch(e){}
   if(!F&&!B.vip)t+='<div style="font-size:11.5px;color:#ffb74d;margin-top:3px">Points VIP pas encore disponibles : ordre de la page Numéros clés.</div>';
   return t+'</div>';}
 function detNoteC(P,E){var T=ncmNotes(P),AR=(D.arrivee||[]),T0={};if(!T.length)return '';ncmNotes(P.concat(E)).forEach(function(t){T0[t.o.num]=t;});
