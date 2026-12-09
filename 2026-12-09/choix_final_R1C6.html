@@ -761,8 +761,8 @@ function repFiche(P,E){E=E||[];CRM_H='';
   r+='<li>🚨 <b>Alertes</b> : '+ta+'</li>';
   r+='<li>📉 <b>Chute cote</b> : '+(ch.length?ch.join(' - '):'—')+'</li>';
   var tous={},ecs={};P.forEach(function(o){tous[String(o.num)]=1;});E.forEach(function(o){tous[String(o.num)]=1;ecs[String(o.num)]=1;});
-  function concl(set,nb){var B=FV.filter(function(x){return set[String(x.n)];}),vu={},cr=[];
-    [['meth',-1],['sig',-1],['vip',-1],['hist',-1],['clh',1],['spr',1]].forEach(function(k){
+  function concl(set,nb,ks){var B=FV.filter(function(x){return set[String(x.n)];}),vu={},cr=[];
+    (ks||[['meth',-1],['sig',-1],['vip',-1],['hist',-1],['clh',1],['spr',1]]).forEach(function(k){
       B.filter(function(x){return x[k[0]]!=null;}).sort(function(a,b){return (k[1]<0?b[k[0]]-a[k[0]]:a[k[0]]-b[k[0]])||c2(a,b);}).slice(0,nb)
        .forEach(function(x){if(!vu[x.n]){vu[x.n]=1;cr.push(x.n);}});});return cr;}
   var RG={};P.forEach(function(o){var t=(o.tev!=null&&o.tev===o.tev)?o.tev:null;
@@ -773,6 +773,16 @@ function repFiche(P,E){E=E||[];CRM_H='';
     lg+='<div class="crml"><span class="crmlt">'+nb+' premiers <small>('+c.length+')</small></span><span class="crmn'+(nb<4?' pt':'')+'">'
       +(c.length?c.map(function(n){cur[n]=1;var nv=nb>2&&!prec[n];return '<span class="crmb'+(nv?' nv':'')+rg(n)+'"'+(nv?' title="ajouté par rapport à la ligne du dessus"':'')+'>'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
       +'</span></div>';prec=cur;});
+  /* 09/12 : 5 et 6 premiers des 6 criteres + Methodes / Points VIP / Score Paires (5 et 6 premiers) */
+  var KMVP=[['meth',-1],['vip',-1],['spr',1]];
+  [[5,null,'5 premiers'],[6,null,'6 premiers'],[5,KMVP,'Méth + VIP + Paires 5'],[6,KMVP,'Méth + VIP + Paires 6']].forEach(function(q){
+    var c=concl(ok,q[0],q[1]);
+    lg+='<div class="crml"><span class="crmlt" style="color:#4fc3f7">'+q[2]+' <small>('+c.length+')</small></span><span class="crmn">'
+      +(c.length?c.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
+      +'</span></div>';});
+  lg+='<div class="crlgu">5 / 6 premiers = les 5 ou 6 premiers des 6 critères de la Fiche VIP, sans doublons. Méth + VIP + Paires = seulement Méthodes, Points VIP et Score Paires. '
+    +'Test 24/11–08/12, Trio complet dans la ligne : France 13 partants et + : 6 premiers 67 % (≈ 11 chevaux), Méth + VIP + Paires 6 : 51 % (≈ 9) contre 42 % pour les 4 premiers (≈ 9) · '
+    +'France 12 partants ou moins : 6 premiers 88 % (≈ 9), Méth + VIP + Paires 6 : 75 % (≈ 8) · Étranger : 6 premiers 74 % (≈ 9), Méth + VIP + Paires 6 : 72 % (≈ 8).</div>';
   var c4=concl(ok,4),rkU={};ncmNotes(P).forEach(function(t,i){rkU[t.o.num]=i;});
   var selU=P.filter(function(o){return o.tev!=null&&o.tev===o.tev&&o.tev<23;}).sort(function(a,b){return (a.tev-b.tev)||((rkU[a.num]==null?99:rkU[a.num])-(rkU[b.num]==null?99:rkU[b.num]));}).map(function(o){return o.num;});
   var xU=selU.filter(function(n){return c4.indexOf(n)<0;});
