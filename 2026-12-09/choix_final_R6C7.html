@@ -778,6 +778,17 @@ function repFiche(P,E){E=E||[];CRM_H='';
   lg+='<div class="crlgu">5 / 6 premiers = les 5 ou 6 premiers des 6 critères de la Fiche VIP, sans doublons. Méth + VIP + Paires = seulement Méthodes, Points VIP et Score Paires. '
     +'Test 24/11–08/12, Trio complet dans la ligne : France 13 partants et + : 6 premiers 67 % (≈ 11 chevaux), Méth + VIP + Paires 6 : 51 % (≈ 9) contre 42 % pour les 4 premiers (≈ 9) · '
     +'France 12 partants ou moins : 6 premiers 88 % (≈ 9), Méth + VIP + Paires 6 : 75 % (≈ 8) · Étranger : 6 premiers 74 % (≈ 9), Méth + VIP + Paires 6 : 72 % (≈ 8).</div>';
+  /* 09/12 : 6 premiers + 5 premiers de la colonne Class. des Numeros cles, et Class. 10 */
+  var CCn=((D.nc&&D.nc.cc)||[]).map(Number).filter(function(n,i,a){return n>0&&ok[String(n)]&&a.indexOf(n)===i;});
+  if(CCn.length){var c6c=concl(ok,6),k5c=CCn.slice(0,5).filter(function(n){return c6c.indexOf(n)<0;}),c10c=CCn.slice(0,10);
+    var pil=function(n,an){return '<span class="crmb'+rg(n)+'"'+(an?' style="box-shadow:0 0 0 3px #00c853 inset" title="ajouté par les 5 premiers de la colonne Class."':'')+'>'+n+sg(n)+'</span>';};
+    lg+='<div class="crml"><span class="crmlt" style="color:#69f0ae">6 premiers + Class. 5 <small>('+(c6c.length+k5c.length)+')</small></span><span class="crmn">'
+      +c6c.map(function(n){return pil(n,0);}).join('')+k5c.map(function(n){return pil(n,1);}).join('')+'</span></div>';
+    lg+='<div class="crml"><span class="crmlt" style="color:#69f0ae">Class. 10 <small>('+c10c.length+')</small></span><span class="crmn">'
+      +c10c.map(function(n){return pil(n,0);}).join('')+'</span></div>';
+    lg+='<div class="crlgu">Anneau vert = cheval ajouté par les 5 premiers de la colonne Class. des Numéros clés (absent des 6 premiers des critères). Class. 10 = les 10 premiers de la colonne Class. (écartés retirés). '
+      +'Test 24/11–08/12 : France 13 partants et + : 6 premiers + Class. 5 Trio 73 %, Quinté 50 % (≈ 12 chevaux) · Class. 10 Trio 65 %, Quinté 35 % (≈ 9) · '
+      +'France 12 partants ou moins : 6 premiers + Class. 5 Trio 93 %, Quinté 70 % (≈ 9) · Class. 10 Trio 89 %, Quinté 80 % (≈ 9).</div>';}
   var c4=concl(ok,4),rkU={};ncmNotes(P).forEach(function(t,i){rkU[t.o.num]=i;});
   var selU=P.filter(function(o){return o.tev!=null&&o.tev===o.tev&&o.tev<23;}).sort(function(a,b){return (a.tev-b.tev)||((rkU[a.num]==null?99:rkU[a.num])-(rkU[b.num]==null?99:rkU[b.num]));}).map(function(o){return o.num;});
   var xU=selU.filter(function(n){return c4.indexOf(n)<0;});
