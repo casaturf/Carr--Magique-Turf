@@ -797,10 +797,16 @@ function repFiche(P,E){E=E||[];CRM_H='';
   var c4=concl(ok,4),rkU={};ncmNotes(P).forEach(function(t,i){rkU[t.o.num]=i;});
   var selU=P.filter(function(o){return o.tev!=null&&o.tev===o.tev&&o.tev<23;}).sort(function(a,b){return (a.tev-b.tev)||((rkU[a.num]==null?99:rkU[a.num])-(rkU[b.num]==null?99:rkU[b.num]));}).map(function(o){return o.num;});
   var xU=selU.filter(function(n){return c4.indexOf(n)<0;});
+  /* 10/12 : bleus ranges dans l'ordre de la colonne Class. des Numeros cles (rang affiche) + pastille quand l'ordre Class. = ordre Selection */
+  var ccB=((D.nc&&D.nc.cc)||[]).map(Number).filter(function(n){return n>0;}),xC=xU,okC=false,haveC=false;
+  if(ccB.length&&xU.length){haveC=true;xC=ccB.filter(function(n){return xU.indexOf(n)>=0;}).filter(function(n,i,a){return a.indexOf(n)===i;});xC=xC.concat(xU.filter(function(n){return xC.indexOf(n)<0;}));okC=xU.length>=2&&xC.join('-')===xU.join('-');}
+  var bsep=xC.length&&c4.length?'<span style="display:inline-block;width:2px;height:24px;background:#29b6f6;opacity:.6;margin:0 4px;border-radius:1px;align-self:center"></span>':'';
+  var bchip=haveC&&xU.length>=2?(okC?'<span style="font-size:11.5px;border-radius:10px;padding:2px 9px;font-weight:bold;margin-left:6px;background:#1b5e20;color:#b9f6ca;border:1px solid #43a047;white-space:nowrap;align-self:center">✓ ordre Class. = Sélection</span>'
+    :'<span style="font-size:11.5px;border-radius:10px;padding:2px 9px;font-weight:bold;margin-left:6px;background:#263238;color:#b0bec5;border:1px solid #546e7a;white-space:nowrap;align-self:center">ordre Class. (≠ Sélection)</span>'):'';
   lg+='<div class="crml crmu"><span class="crmlt cu">➕ 4 premiers + Sélection <small>('+(c4.length+xU.length)+')</small></span><span class="crmn">'
-    +(c4.length||xU.length?c4.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('')
-      +xU.map(function(n){return '<span class="crmb sx'+rg(n)+'" title="Sélection Carré Magique Turf, absent des 4 premiers">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
-    +'</span></div><div class="crlgu">Anneau bleu = cheval de la Sélection Carré Magique Turf absent des 4 premiers, ajouté pour compléter. Rouge = à garder seulement pour compléter.</div>';
+    +(c4.length||xU.length?c4.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('')+bsep
+      +xC.map(function(n,i){return '<span class="crmb sx'+rg(n)+'" style="position:relative" title="Sélection Carré Magique Turf, absent des 4 premiers'+(haveC?' · '+(i+1)+(i?'e':'er')+' bleu dans l\'ordre Class.':'')+'">'+n+sg(n)+(haveC?'<span style="position:absolute;bottom:-6px;right:-5px;font-size:10px;line-height:13px;background:#0277bd;color:#fff;border-radius:7px;padding:0 4px;font-weight:bold">'+(i+1)+'</span>':'')+'</span>';}).join('')+bchip:'<span class="z">—</span>')
+    +'</span></div><div class="crlgu">Anneau bleu = cheval de la Sélection Carré Magique Turf absent des 4 premiers, ajouté pour compléter'+(haveC?', rangé dans l\'ordre de la colonne Class. des Numéros clés (petit chiffre = rang du bleu). ✓ = même ordre dans la Sélection et dans Class. : les 2 premiers bleus sont dans les 5 environ 4 fois sur 10 (France 13 partants et +)':'')+'. Rouge = à garder seulement pour compléter, jamais en base.</div>';
   var f7c=c4.slice(0,7),f7s=selU.slice(0,7),fb1=f7c.filter(function(n){return f7s.indexOf(n)>=0;}),fb2=f7c.filter(function(n){return f7s.indexOf(n)<0;}),fb3=f7s.filter(function(n){return f7c.indexOf(n)<0;});
   var fsep='<span style="display:inline-block;width:2px;height:24px;background:#4dd0c4;opacity:.55;margin:0 5px;border-radius:1px;align-self:center"></span>';
   var fbl=function(L){return L.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join('');};
