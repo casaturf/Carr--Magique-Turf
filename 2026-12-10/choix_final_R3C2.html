@@ -347,7 +347,7 @@ document.getElementById('cfcode').addEventListener('keydown',function(e){if(e.ke
   <div class="footer-copy">© 2026 Carré Magique Turf - Tous droits réservés</div>
 </footer>
 <script>
-var D={"date": "2026-12-10", "code": "R3C2", "chevaux": [], "infos": {"heure": "11:17", "discipline": "PLAT", "distance": "1600m", "allocation": "27400€", "partants": "9 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1, 2, 3, 4, 5, 6, 7, 8], "4": [1], "5": [1], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["S5", "🌍", "CONCEPTION (Chili)"], ["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": {"ba": {"t": 2, "l": [1, 7, 9, 6, 5, 8, 0, 4, 3, 0, 0]}, "bb": {"t": 1, "l": [7, 9, 6, 5, 8, 0, 4, 3, 0, 0]}, "cc": [2, 1, 7, 9, 6, 5, 8, 0, 4, 3, 0, 0, 0], "reco": {"t3": "2 - 1 - 7", "t5": "2 - 1 - 7 - 8 - 9", "t8": "2 - 1 - 7 - 8 - 9 - 4 - 6 - 3", "out": "5", "pie": ""}}, "bpf": {"h": {"2": [1, 7, 9, 6, 5, 8, 4, 3], "1": [7, 9, 6, 5, 8, 4, 3]}, "vip": false}, "bpfp": null, "pt": [[1, "MAID DREAM", "A.LEMAITRE", "A.SCHUTZ (S)", ""], [2, "NAMAARI", "PC.BOUDOT 🔥🔥🔥", "FH.GRAFFARD (S)", ""], [3, "PUCELA", "L.PLOMMEE", "M.BARATTI (S)", ""], [4, "DAYTONA LOVE", "P.BAZIRE", "MME V.HEAD", ""], [5, "PRINCESS WOODED", "A.MADAMET 🔥🔥🔥🔥", "M.DELCHER SANCHEZ", ""], [6, "VANAVALONA", "E.VERHESTRAETEN", "A.MURPHY (S)", ""], [7, "BLUE VELVET", "M.SEIDL", "M.PECHEUR", ""], [8, "MAS QUE NADA", "C.SOUMILLON 🔥", "X.BLANCHET (S)", ""], [9, "GOLDEN ZARAK", "S.PASQUIER 🔥", "HA.PANTALL (S)", ""]], "zone": "FRA", "verrou": true};
+var D={"date": "2026-12-10", "code": "R3C2", "chevaux": [], "infos": {"heure": "11:17", "discipline": "PLAT", "distance": "1600m", "allocation": "27400€", "partants": "9 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1, 2, 3, 4, 5, 6, 7, 8], "4": [1], "5": [1], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["S5", "🌍", "CONCEPTION (Chili)"], ["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": {"ba": {"t": 2, "l": [1, 8, 9, 6, 3, 7, 0, 4, 5, 0, 0]}, "bb": {"t": 1, "l": [8, 9, 6, 3, 7, 0, 4, 5, 0, 0]}, "cc": [2, 1, 8, 9, 6, 3, 7, 0, 4, 5, 0, 0, 0], "reco": {"t3": "2 - 1 - 8", "t5": "2 - 1 - 8 - 7 - 9", "t8": "2 - 1 - 8 - 7 - 9 - 4 - 6 - 5", "out": "3", "pie": ""}}, "bpf": {"h": {"2": [1, 8, 9, 6, 3, 7, 4, 5], "1": [8, 9, 6, 3, 7, 4, 5]}, "vip": false}, "bpfp": null, "pt": [[1, "MAID DREAM", "A.LEMAITRE", "A.SCHUTZ (S)", ""], [2, "NAMAARI", "PC.BOUDOT 🔥🔥🔥", "FH.GRAFFARD (S)", ""], [3, "PUCELA", "L.PLOMMEE", "M.BARATTI (S)", ""], [4, "DAYTONA LOVE", "P.BAZIRE", "MME V.HEAD", ""], [5, "PRINCESS WOODED", "A.MADAMET 🔥🔥🔥🔥", "M.DELCHER SANCHEZ", ""], [6, "VANAVALONA", "E.VERHESTRAETEN", "A.MURPHY (S)", ""], [7, "BLUE VELVET", "M.SEIDL", "M.PECHEUR", ""], [8, "MAS QUE NADA", "C.SOUMILLON 🔥", "X.BLANCHET (S)", ""], [9, "GOLDEN ZARAK", "S.PASQUIER 🔥", "HA.PANTALL (S)", ""]], "zone": "FRA", "verrou": true};
 var LIVE="https://cmt-live.casaturf007.workers.dev/live/",FIGE=30*60000,CLOTURE_AVANT=2*60000,SEUIL=0.05,timer=null,fini=false,partiA=null,pmu=null,sorec=null,zet=null,zetOk=null,ZURL="";
 function f1(x){return (Math.round(x*10)/10).toFixed(1);}
 function fc(x){if(x==null)return'—';var r=Math.round(x*100)/100;return r%1===0?String(r):(r>=100?r.toFixed(1):r.toFixed(2).replace(/0$/,''));}
@@ -675,6 +675,9 @@ function ferFront(P,E){/* 10/12 : ferrure a la frontiere - trot attele, France, 
   return r;}
 var RFB={/* 10/12 : bornes du reducteur a filtres (test_reducteur_filtres, choisies sur 2024-2025, verifiees ensuite) - [stat, min, max]
   stat 0 = nb des 3 premiers favoris · 1 = nb des 4 premiers · 2 = somme des rangs de favori · 3 = nb de numeros pairs · 4 = nb apres la cassure */
+  /* ticket flash (test_ticket_flash, verification) : [N, % Quinte, % 4 premiers] */
+  FL:{ATTELE13:[[10,'9,7','30,0'],[20,'15,0','40,7'],[50,'25,6','57,7']],MONTE13:[[10,'7,6','29,5'],[20,'13,6','41,1'],[50,'23,4','57,9']],
+      ATTELE12:[[10,'21,4','52,6'],[20,'33,1','67,3'],[50,'53,4','83,8']],MONTE12:[[10,'23,1','56,4'],[20,'36,2','72,6'],[50,'56,4','87,0']]},
   ATTELE13:{g:[[0,1,3],[1,1,4],[2,15,36],[3,1,4],[4,0,2]],gs:'70,4',gf:'64,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'45,6',bf:'42,5'},
   MONTE13:{g:[[0,1,3],[1,1,4],[2,15,37],[3,1,4],[4,0,2]],gs:'68,3',gf:'63,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'39,5',bf:'37,7'},
   ATTELE12:{g:[[0,1,3],[1,1,4],[2,15,33],[3,1,4],[4,0,1]],gs:'92,1',gf:'89,3'},
@@ -686,22 +689,37 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
   var at=disc.indexOf('ATTEL')>=0,mo=disc.indexOf('MONT')>=0;
   if(D.zone!=='FRA'||!(at||mo))return '';
   var fo=src.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
-  var big=nPt>=13,cfg=RFB[(at?'ATTELE':'MONTE')+(big?'13':'12')];
+  var big=nPt>=13,ck=(at?'ATTELE':'MONTE')+(big?'13':'12'),cfg=RFB[ck];
   if(!cfg||fo.length<5)return '';
   var L=fo.slice(0,12),fer=false;
   if(big&&at&&fo.some(function(o){return o.fer;})){var c=[fo[12],fo[13]].filter(function(o){return o&&o.fb;})[0];if(c&&!fo[11].fb){L=fo.slice(0,11).concat([c]);fer=true;}}
   var n=L.length,ct=fo.map(function(o){return o.cp;}),hi=Math.min(12,fo.length),kc=hi;
   if(hi>8){var br=-1;for(var i=8;i<hi;i++){var q=ct[i]/ct[i-1];if(q>br){br=q;kc=i;}}}
-  var all=[],base=[];
+  var all=[],base=[],allI=[];
   function st(cb){var a=[0,0,0,0,0];cb.forEach(function(i){if(i<3)a[0]++;if(i<4)a[1]++;a[2]+=i+1;if(L[i].num%2===0)a[3]++;if(i>=kc)a[4]++;});return a;}
   function passe(a,F){return F.every(function(f){return a[f[0]]>=f[1]&&a[f[0]]<=f[2];});}
   for(var a1=0;a1<n;a1++)for(var a2=a1+1;a2<n;a2++)for(var a3=a2+1;a3<n;a3++)for(var a4=a3+1;a4<n;a4++)for(var a5=a4+1;a5<n;a5++){
     var cb=[a1,a2,a3,a4,a5],x=st(cb),tx=cb.map(function(i){return L[i].num;}).join('-');
-    if(passe(x,cfg.g))all.push(tx);if(cfg.b&&a1===0&&passe(x,cfg.b))base.push(tx);}
+    if(passe(x,cfg.g)){all.push(tx);allI.push(cb);}if(cfg.b&&a1===0&&passe(x,cfg.b))base.push(tx);}
   var tot=n>=5?[1,2,3,4,5].reduce(function(p,k){return p*(n-k+1)/k;},1):0;
   function det(lst,id){return ' <details id="'+id+'D"'+(RF_OPEN[id]?' open':'')+' style="display:inline"><summary style="display:inline;cursor:pointer;color:#4fc3f7;font-size:11.5px">voir les '+lst.length+'</summary>'
     +'<div style="margin:4px 0;font-size:11.5px"><button onclick="try{navigator.clipboard.writeText(document.getElementById(\''+id+'\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
     +'<br><textarea id="'+id+'" readonly style="width:96%;height:120px;background:#0b0d12;color:#cfd8dc;border:1px solid #2c4a6e;font-size:11.5px;margin-top:3px">'+lst.join('\n')+'</textarea></div></details>';}
+  /* 10/12 : ticket flash = combinaisons du grand carnet classees par Harville corrige (lambda 0.6) sur les cotes */
+  var fl='';try{var cs=fo.map(function(o){return 1/o.cp;}),sp=cs.reduce(function(a,b){return a+b;},0),pp=cs.map(function(x){return x/sp;});
+    var qq=pp.map(function(x){return Math.pow(x,0.6);}),sq=qq.reduce(function(a,b){return a+b;},0);qq=qq.map(function(x){return x/sq;});
+    var ix=L.map(function(o){return fo.indexOf(o);}),PM=[];(function pm(a,b){if(!a.length){PM.push(b);return;}a.forEach(function(v,i){pm(a.slice(0,i).concat(a.slice(i+1)),b.concat([v]));});})([0,1,2,3,4],[]);
+    var sc=allI.map(function(cb,k){var h=cb.map(function(i){return ix[i];}),t=0;PM.forEach(function(o){var pr=pp[h[o[0]]],pr2=qq[h[o[0]]];for(var j=1;j<5;j++){pr*=qq[h[o[j]]]/Math.max(1e-9,1-pr2);pr2+=qq[h[o[j]]];}t+=pr;});return [t,k];})
+      .sort(function(a,b){return b[0]-a[0]||a[1]-b[1];});
+    var FLc=RFB.FL[ck]||[];
+    fl='<div style="background:#2a2410;border:1px solid #ffd54f;border-radius:6px;padding:4px 8px;margin:6px 0 2px">⚡ <b>Ticket flash</b> <span style="font-size:11.5px;color:#9fb3c8">(les combinaisons du réducteur les plus probables d\'après les cotes)</span>'
+      +FLc.map(function(z){var N=z[0],lst=sc.slice(0,N).map(function(x){return all[x[1]];}),id='FL'+N;
+        return '<details id="'+id+'D"'+(RF_OPEN[id]?' open':'')+' style="margin:2px 0"><summary style="cursor:pointer;font-size:12px"><b style="color:#ffd54f">'+N+'</b> comb.'+(lst.length<N?' ('+lst.length+' disponibles)':'')+' · Quinté '+z[1]+' % · 4 premiers '+z[2]+' %</summary>'
+          +'<div>'+lst.map(function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #5d4a10;border-radius:4px;padding:1px 6px;margin:2px;font-size:12px;font-family:Consolas,monospace;color:#ffe082">'+t+'</span>';}).join('')
+          +' <button onclick="try{navigator.clipboard.writeText(document.getElementById(\''+id+'\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
+          +'<textarea id="'+id+'" readonly style="display:none">'+lst.join('\n')+'</textarea></div></details>';}).join('')
+      +'<div style="font-size:11.5px;color:#9fb3c8">Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
+      +(ck==='ATTELE13'?' Pour comparer : Sélection 8 (56 comb.) = Quinté 20,9 %.':'')+' Classement Harville corrigé (λ 0.6), suit la cote PMU du moment.</div></div>';}catch(e){fl='';}
   var box='style="background:#141a2a;border:1px dashed #5c6bc0;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside"';
   var lim=cfg.g.filter(function(f){return f[0]===2;})[0][2],ap=cfg.g.filter(function(f){return f[0]===4;})[0][2];
   var bt=' <button onclick="RF_EC=!RF_EC;try{localStorage.setItem(\'cmt_rf_ec\',RF_EC?\'1\':\'\')}catch(e){}afficher();" title="activé = le réducteur ne prend pas les chevaux écartés · désactivé = tous les partants (version testée)" style="font-size:11px;border-radius:10px;padding:1px 8px;cursor:pointer;border:1px solid '+(RF_EC?'#ff9100;background:#3a2600;color:#ffd180':'#455a64;background:#263238;color:#90a4ae')+'">Écartés : '+(RF_EC?'activé':'désactivé')+'</button>';
@@ -710,6 +728,7 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
     +' <span style="color:#555">·</span> cassure après le <b>'+kc+'e</b> favori'+(kc<fo.length?' (cote '+fc(ct[kc-1])+' → '+fc(ct[kc])+')':'')
     +'<br>• <b>Grand carnet</b> : <b>'+all.length+'</b> combinaisons sur '+Math.round(tot)+' · au moins 1 des 3 premiers favoris · somme des rangs ≤ '+lim+' · 1 à 4 numéros pairs · '+(ap===0?'aucun cheval':'au plus '+ap+(ap>1?' chevaux':' cheval'))+' après la cassure'+det(all,'RFg')
     +(cfg.b?'<br>• <b>1 base = '+L[0].num+'</b> (1er favori) : <b>'+base.length+'</b> combinaisons · au moins 2 des 4 premiers favoris · somme des rangs ≤ 31 · au plus 1 cheval après la cassure'+det(base,'RFb'):'')
+    +fl
     +'<br><span style="font-size:11.5px;color:#9fb3c8">Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (2024-2026, vérification sur courses non vues) : Quinté complet dans le grand carnet '+cfg.gs+' % contre '+cfg.gf+' % pour une liste fixe de favoris au même nombre de combinaisons'
     +(cfg.b?' · avec 1 base '+cfg.bs+' % contre '+cfg.bf+' %':'')+'. Suit la cote PMU du moment.</span></li>';
   return r;}
@@ -731,7 +750,7 @@ function posTab(P,E){/* 10/12 : tableaux des positions du classeur (colonne I = 
     +'<div style="font-size:11.5px;color:#9fb3c8;margin-top:4px">Toujours sur 16 positions : 0 = pas de cheval à cette position. Suit la cote PMU du moment.</div>';
   return '<li style="background:#1d1426;border:1px dashed #ab47bc;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside">🎨 <b>Tableaux des positions</b> (classeur) '
     +'<details id="POSD"'+(POS_OPEN?' open':'')+' style="display:inline"><summary style="display:inline;cursor:pointer;color:#4fc3f7;font-size:12px">voir</summary><div>'+h+'</div></details></li>';}
-var POS_OPEN=false,RF_OPEN={},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
+var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
   var t='',L={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
   if(o.fer&&L[o.fer])t+=' <span title="ferrure déclarée au PMU" style="font-size:11px;border-radius:4px;padding:0 4px;white-space:nowrap;'+(o.fer==='F'?'background:#4a1418;color:#ffb3b3':'background:#263238;color:#90a4ae')+'">'+L[o.fer]+'</span>';
@@ -1125,7 +1144,7 @@ function afficher(){if(D.verrou)return;
   try{r+=reducF(P,E);}catch(e){}
   try{r+=posTab(P,E);}catch(e){}
   r+='</ul>';
-  document.getElementById('REP').innerHTML=r;try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
+  document.getElementById('REP').innerHTML=r;try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
   if(!(D.veille&&D.veille.ordre&&D.veille.ordre.length)){VE.innerHTML='<div class="note" style="padding:0 14px">Pas de prono veille pour cette course (partants pas encore publiés par le PMU ou course hors programme).</div>';}
   else{var byN={};R.L.forEach(function(o){byN[String(o.num)]=o;});
