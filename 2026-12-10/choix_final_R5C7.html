@@ -343,7 +343,7 @@ document.getElementById('cfcode').addEventListener('keydown',function(e){if(e.ke
   <div class="footer-copy">© 2026 Carré Magique Turf - Tous droits réservés</div>
 </footer>
 <script>
-var D={"date": "2026-12-10", "code": "R5C7", "chevaux": [], "infos": {"heure": "20:45", "discipline": "PLAT", "distance": "1000m", "allocation": "1667€", "partants": "9 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["S5", "🌍", "CONCEPTION (Chili)"], ["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "LUIS EDUARDO ROJAS ARANGUREN 🔥🔥🔥🔥", "", ""], [2, "", "JUAN A. CAMPOS 🔥🔥🔥", "", ""], [3, "", "VICENTE ALEXANDER MARDONES GONZA 🔥🔥🔥🔥🔥", "", ""], [4, "", "ROBERT BENAVIDES 🔥", "", ""], [5, "", "ALEXIS EDUARDO CORDERO MESIAS 🔥🔥🔥", "", ""], [6, "", "NICOLAS IGNACIO VENEGAS OSSES 🔥🔥🔥🔥🔥", "", ""], [7, "", "LUIS AROS HARVEY 🔥🔥🔥🔥🔥", "", ""], [8, "", "GERSON PEREDA 🔥🔥🔥🔥🔥", "", ""], [9, "", "JOSE MANUEL MOYA SEPULVEDA 🔥🔥🔥🔥🔥", "", ""]], "zone": "ETR", "verrou": true};
+var D={"date": "2026-12-10", "code": "R5C7", "chevaux": [], "infos": {"heure": "20:45", "discipline": "PLAT", "distance": "1000m", "allocation": "1667€", "partants": "9 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["S5", "🌍", "CONCEPTION (Chili)"], ["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "LUIS EDUARDO ROJAS ARANGUREN 🔥🔥🔥🔥", "", ""], [2, "", "JUAN A. CAMPOS 🔥🔥🔥", "", ""], [3, "", "VICENTE ALEXANDER MARDONES GONZA 🔥🔥🔥🔥🔥", "", ""], [4, "", "ROBERT BENAVIDES 🔥", "", ""], [5, "", "ALEXIS EDUARDO CORDERO MESIAS 🔥🔥🔥", "", ""], [6, "", "NICOLAS IGNACIO VENEGAS OSSES 🔥🔥🔥🔥🔥", "", ""], [7, "", "LUIS AROS HARVEY 🔥🔥🔥🔥", "", ""], [8, "", "GERSON PEREDA 🔥🔥🔥🔥🔥", "", ""], [9, "", "JOSE MANUEL MOYA SEPULVEDA 🔥🔥🔥🔥🔥", "", ""]], "zone": "ETR", "verrou": true};
 var LIVE="https://cmt-live.casaturf007.workers.dev/live/",FIGE=30*60000,CLOTURE_AVANT=2*60000,SEUIL=0.05,timer=null,fini=false,partiA=null,pmu=null,sorec=null,zet=null,zetOk=null,ZURL="";
 function f1(x){return (Math.round(x*10)/10).toFixed(1);}
 function fc(x){if(x==null)return'—';var r=Math.round(x*100)/100;return r%1===0?String(r):(r>=100?r.toFixed(1):r.toFixed(2).replace(/0$/,''));}
@@ -647,9 +647,13 @@ function ferFront(P,E){/* 10/12 : ferrure a la frontiere - trot attele, France, 
   Toujours sur tous les partants (ecartes compris), comme le test */
   P=P.concat(E||[]);
   var disc=String((D.infos||{}).discipline||'').toUpperCase(),nPt=(D.chevaux||[]).filter(function(c){return !c.npPMU;}).length;
-  if(D.zone!=='FRA'||disc.indexOf('ATTEL')<0||nPt<13)return '';
   var fo=P.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
-  if(fo.length<13||!fo.some(function(o){return o.fer;}))return '';
+  if(D.zone!=='FRA'||disc.indexOf('ATTEL')<0||nPt<13||fo.length<13||!fo.some(function(o){return o.fer;})){
+    /* 10/12 : autres courses -> Selection 8 + regrets simple (positions du classeur, sans ferrure ; 0 = pas de cheval) */
+    if(fo.length<5)return '';
+    var nm=function(k){var o=fo[k-1];return o?o.num:0;};
+    return '<li style="background:#10261a;border:1px dashed #2e7d32;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="Positions des favoris au départ : 1-2-3-5-6-4-9-7, regrets 8e et 10e (0 = pas de cheval). Suit la cote PMU du moment.">🔵 <b>Sélection 8 + regrets</b> : '
+      +[1,2,3,5,6,4,9,7].map(nm).join(' - ')+' <span style="color:#555">·</span> regrets : '+nm(8)+' - '+nm(10)+'</li>';}
   var LB={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
   function fl(o,c){return '<span style="font-size:10.5px;font-weight:normal;color:'+c+'">'+(o.fer?' '+(LB[o.fer]||o.fer):' ?')+'</span>';}
   function sor(o){return '<span style="text-decoration:line-through;color:#ff8a80">'+o.num+'</span>'+fl(o,'#ffb3b3');}
