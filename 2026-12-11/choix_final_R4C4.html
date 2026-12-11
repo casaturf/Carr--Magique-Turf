@@ -699,6 +699,29 @@ function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les part
   var tip='Chevaux classés 8e à 12e dans la cote PMU du moment et présents dans les 7 premiers Numéros clés. Test France (5 534 courses) : un tocard retenu arrive dans les 5 premiers environ 29 % des fois, contre 24 % pour un tocard non retenu (monté : 33 % contre 26 %). Information, pas une base.';
   return '<li style="background:#2a1a0a;border:1px solid #ff9800;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="'+tip+'">🎯 <span style="color:#ffb74d">Tocards Numéros clés</span> : '+(L.length?L.join(' - '):'—')
     +' <span style="color:#9fb3c8">·</span> 🔑 <span style="color:#ffb74d">6 premiers Numéros clés</span> : '+R.slice(0,6).map(function(n){return T[String(n)]?'<span style="color:#ff9800">'+n+'</span>':String(n);}).join(' - ')+'</li>';}
+function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en attele France 13+), 10 meilleurs jockeys (J.rang)
+  et 10 meilleurs entraineurs (E.rang) de la page Crack, reclasses dans la course ; communs dans l'ordre de la cote. Tous les partants */
+  var A=P.concat(E||[]);
+  var fo=A.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
+  if(fo.length<5)return '';
+  var t=fo.slice(0,12);
+  var disc=String((D.infos||{}).discipline||'').toUpperCase(),nPt=(D.chevaux||[]).filter(function(c){return !c.npPMU;}).length;
+  if(D.zone==='FRA'&&disc.indexOf('ATTEL')>=0&&nPt>=13&&fo.length>=13&&fo.some(function(o){return o.fer;})){
+    var c=[fo[12],fo[13]].filter(function(o){return o&&o.fb;})[0];if(c&&!t[11].fb)t[11]=c;}
+  function rg(o,k){var v=Number(o[k]);return (o[k]==null||!(v>0))?null:v;}
+  if(!t.some(function(o){return rg(o,'jr')!=null||rg(o,'er')!=null;}))return '';
+  function top(k){return t.map(function(o,i){return {o:o,i:i,v:rg(o,k)};}).sort(function(a,b){
+    if(a.v==null&&b.v==null)return a.i-b.i;if(a.v==null)return 1;if(b.v==null)return -1;return a.v-b.v||a.i-b.i;}).slice(0,10).map(function(x){return x.o.num;});}
+  var J=top('jr'),En=top('er'),Js={},Es={};J.forEach(function(n){Js[n]=1;});En.forEach(function(n){Es[n]=1;});
+  var Cm=t.filter(function(o){return Js[o.num]&&Es[o.num];}).map(function(o){return o.num;});
+  var rJ=J.filter(function(n){return !Es[n];}),rE=En.filter(function(n){return !Js[n];});
+  var tip='Parmi les 12 favoris au départ (avec l\'échange de ferrure en trot attelé France 13 partants et +) : les 10 meilleurs jockeys (J.rang) et les 10 meilleurs entraîneurs (E.rang) de la page Crack, reclassés dans la course (sans rang = en dernier). Communs dans l\'ordre de la cote. Suit la cote PMU du moment. Information.';
+  function lg(ic,lab,col,v){return '<div>'+ic+' <span style="color:'+col+'">'+lab+'</span> : '+v+'</div>';}
+  return '<li style="background:#0c1e28;border:1px solid #4fc3f7;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style:none;font-size:15px;font-weight:bold" title="'+tip+'">'
+    +lg('🏇','Crack jockeys ('+J.length+')','#4fc3f7',J.join(' - '))
+    +lg('👔','Crack entraîneurs ('+En.length+')','#4fc3f7',En.join(' - '))
+    +lg('🤝','Communs jockey + entraîneur','#81c784',(Cm.length?Cm.join(' - '):'—'))
+    +'<div style="font-size:12px;font-weight:normal;color:#9fb3c8;margin-left:22px">(reste jockey : '+(rJ.length?rJ.join(' - '):'—')+' · reste entraîneurs : '+(rE.length?rE.join(' - '):'—')+')</div></li>';}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
   var t='',L={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
@@ -1093,6 +1116,7 @@ function afficher(){if(D.verrou)return;
   try{r+=reducF(P,E);}catch(e){}
   try{r+=posTab(P,E);}catch(e){}
   try{r+=tocNC(P,E);}catch(e){}
+  try{r+=crackJE(P,E);}catch(e){}
   r+='</ul>';
   document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
