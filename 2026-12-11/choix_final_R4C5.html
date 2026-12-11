@@ -716,11 +716,12 @@ function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en at
   var Cm=t.filter(function(o){return Js[o.num]&&Es[o.num];}).map(function(o){return o.num;});
   var rJ=J.filter(function(n){return !Es[n];}),rE=En.filter(function(n){return !Js[n];});
   var tip='Parmi les 12 favoris au départ (avec l\'échange de ferrure en trot attelé France 13 partants et +) : les 10 meilleurs jockeys (J.rang) et les 10 meilleurs entraîneurs (E.rang) de la page Crack, reclassés dans la course (sans rang = en dernier). Communs dans l\'ordre de la cote. Suit la cote PMU du moment. Information.';
+  var tipD='Dernier commun (le moins bien coté) : arrive dans les 4 premiers environ 14 % des fois, contre environ 40 % pour un autre commun (test France). Tout ou rien.';
   function lg(ic,lab,col,v){return '<div>'+ic+' <span style="color:'+col+'">'+lab+'</span> : '+v+'</div>';}
   return '<li style="background:#0c1e28;border:1px solid #4fc3f7;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style:none;font-size:15px;font-weight:bold" title="'+tip+'">'
     +lg('🏇','Crack jockeys ('+J.length+')','#4fc3f7',J.join(' - '))
     +lg('👔','Crack entraîneurs ('+En.length+')','#4fc3f7',En.join(' - '))
-    +lg('🤝','Communs jockey + entraîneur','#81c784',(Cm.length?Cm.join(' - '):'—'))
+    +lg('🤝','Communs jockey + entraîneur','#81c784',(Cm.length?(Cm.length>=5?Cm.slice(0,-1).join(' - ')+' - <span style="color:#78879a;cursor:help" title="'+tipD+'">'+Cm[Cm.length-1]+' <i style="font-size:11px;font-weight:normal">tout ou rien</i></span>':Cm.join(' - ')):'—'))
     +'<div style="font-size:12px;font-weight:normal;color:#9fb3c8;margin-left:22px">(reste jockey : '+(rJ.length?rJ.join(' - '):'—')+' · reste entraîneurs : '+(rE.length?rE.join(' - '):'—')+')</div></li>';}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
