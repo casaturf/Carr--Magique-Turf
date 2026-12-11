@@ -751,6 +751,15 @@ function posTab(P,E){/* 10/12 : tableaux des positions du classeur (colonne I = 
     +'<div style="display:inline-block;vertical-align:top">'+g([9,2,11,10],'#d9d9d9','#000',1)+'<br>'+g([1,7,5,13],'#a6a6a6','#000',1)+'</div>';
   return '<li style="background:#1d1426;border:1px dashed #ab47bc;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside">🎨 <b>Tableaux des positions</b> (classeur) '
     +'<details id="POSD"'+(POS_OPEN?' open':'')+' style="display:inline"><summary style="display:inline;cursor:pointer;color:#4fc3f7;font-size:12px">voir</summary><div>'+h+'</div></details></li>';}
+function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les partants) presents dans les 7 premiers du reducteur Numeros cles */
+  var R=((D.nc&&D.nc.red)||[]).map(Number);if(R.length<2)return '';
+  var fo=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
+  if(fo.length<8)return '';
+  var T={};fo.slice(7,12).forEach(function(o){T[String(o.num)]=1;});
+  var L=R.slice(0,7).filter(function(n){return T[String(n)];});
+  var tip='Chevaux classés 8e à 12e dans la cote PMU du moment et présents dans les 7 premiers Numéros clés. Test France (5 534 courses) : un tocard retenu arrive dans les 5 premiers environ 29 % des fois, contre 24 % pour un tocard non retenu (monté : 33 % contre 26 %). Information, pas une base.';
+  return '<li style="background:#2a1a0a;border:1px solid #ff9800;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="'+tip+'">🎯 <span style="color:#ffb74d">Tocards Numéros clés</span> : '+(L.length?L.join(' - '):'—')
+    +' <span style="color:#9fb3c8">·</span> 🔑 <span style="color:#ffb74d">6 premiers Numéros clés</span> : '+R.slice(0,6).map(function(n){return T[String(n)]?'<span style="color:#ff9800">'+n+'</span>':String(n);}).join(' - ')+'</li>';}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
   var t='',L={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
@@ -1144,6 +1153,7 @@ function afficher(){if(D.verrou)return;
   try{r+=ferFront(P,E);}catch(e){}
   try{r+=reducF(P,E);}catch(e){}
   try{r+=posTab(P,E);}catch(e){}
+  try{r+=tocNC(P,E);}catch(e){}
   r+='</ul>';
   document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
