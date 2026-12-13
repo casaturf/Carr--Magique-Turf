@@ -729,8 +729,8 @@ var RAP=null,RAP_T=null,RAP_OPEN={S:false,P:false};
 function rapNb(v,dh){var x=Number(v);if(!(x===x))return esc(v);var t=x.toFixed(2).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return t.join(',')+(dh?' Dh':' €');}
 function rapTab(blocs,dh){var h='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr style="color:#8aa"><th style="text-align:left;padding:3px 8px">Jeu</th><th style="text-align:left;padding:3px 8px">Combinaison</th><th style="text-align:right;padding:3px 8px">Rapport'+(dh?' (Dh)':' (€)')+'</th></tr>';
   (blocs||[]).forEach(function(b){(b.l||[]).forEach(function(l,i){var lib=(l.length>2&&l[2]&&l[2]!==b.j)?' <small style="color:#9fb3c8">('+esc(l[2])+')</small>':'';
-    h+='<tr style="'+(i===0?'border-top:1px solid #2b3240':'')+'"><td style="padding:3px 8px;font-weight:bold">'+(i===0?esc(b.j)+(!dh&&b.m?' <small style="color:#9fb3c8;font-weight:normal">mise '+String(b.m).replace('.',',')+' €</small>':''):'')+'</td>'
-      +'<td style="padding:3px 8px;color:#ffd54f;font-weight:bold">'+esc(l[0])+lib+'</td><td style="padding:3px 8px;text-align:right;color:#81c784;font-weight:bold">'+rapNb(l[1],dh)+'</td></tr>';});});
+    h+='<tr style="'+(i===0?'border-top:1px solid #2b3240':'')+'"><td style="padding:3px 8px;font-weight:bold">'+(i===0?esc(b.j)+(b.m?' <small style="color:#9fb3c8;font-weight:normal">mise '+String(b.m).replace('.',',')+(dh?' Dh':' €')+'</small>':''):'')+'</td>'
+      +'<td style="padding:3px 8px;color:#ffd54f;font-weight:bold">'+esc(l[0])+lib+'</td><td style="padding:3px 8px;text-align:right;color:'+(typeof l[1]==='number'?'#81c784':'#e57373')+';font-weight:bold">'+rapNb(l[1],dh)+'</td></tr>';});});
   return h+'</table>';}
 function rapAff(){var el=gid('RAPL');if(!el||!RAP)return;var h='';
   var bloc=function(k,titre,col,blocs,dh,vide){return '<details id="RAPD'+k+'"'+(RAP_OPEN[k]?' open':'')+' style="margin:12px 0 0;background:#11151c;border:1px solid '+col+';border-radius:10px;padding:6px 12px">'
