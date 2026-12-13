@@ -807,7 +807,7 @@ function rapAff(){var el=gid('RAPL');if(!el||!RAP)return;var h='';
 function rapFini(){return RAP&&RAP.p&&RAP.p.length&&((RAP.s&&RAP.s.length)||RAP.s_abs);}
 function rapLive(){if(D.verrou)return;if(RAP_T)clearTimeout(RAP_T);
   lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP)){RAP=p.rap;try{rapAff();}catch(e){}}
-    if(rapFini())return;var dep=depMs();if(dep&&(Date.now()<dep-60000||Date.now()-dep<240*60000))RAP_T=setTimeout(rapLive,60000);});}
+    if(rapFini())return;var dep=depMs();if(dep&&(Date.now()<dep-60000||Date.now()-dep<240*60000))RAP_T=setTimeout(rapLive,Date.now()>dep?30000:60000);});}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
   var t='',L={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
