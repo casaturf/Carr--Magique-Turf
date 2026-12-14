@@ -808,22 +808,22 @@ function pronoP(P,E){/* 14/12 : PRONO PROBABLE, tous les partants (sans ecarts),
   X.forEach(function(x){var n=x.o.num;x.tPl=tPl.indexOf(n)>=0;x.tGa=tGa.indexOf(n)>=0;x.tFj=tFj.indexOf(n)>=0;x.tFe=tFe.indexOf(n)>=0;x.sg=[];
     if(n13&&PP_SIG[dk+x.g])PP_SIG[dk+x.g].forEach(function(s){try{if(s[2](x))x.sg.push(s);}catch(e){}});
     x.m=x.sg.reduce(function(a,s){return Math.max(a,s[1]);},1);x.est=Math.min(.95,x.p4*x.m);});
-  var O=X.slice().sort(function(a,b){return 'ABCD'.indexOf(a.g)-'ABCD'.indexOf(b.g)||b.est-a.est||a.i-b.i;});
+  var O=X.slice();/* 14/12 soir : ordre pur des cotes (test_x_selection.py : les signes ne font pas mieux que la cote) */
   var nb=function(x){var t=x.o.num+' : '+(x.i+1)+'e favori · groupe '+x.g+' · chance d\'être dans les 4 : '+Math.round(x.est*100)+' %'+(x.sg.length?' · '+x.sg.map(function(s){return s[0]+' x'+s[1];}).join(' · '):'');
     return '<span title="'+t+'" style="cursor:help'+(x.sg.length?';color:#ffd54f':'')+'">'+x.o.num+'</span>';};
   var L=function(a){return a.length?a.map(nb).join(' - '):'—';};
-  var outs=O.filter(function(x){return (x.g==='C'||x.g==='D')&&x.sg.length;});
+  var outs=O.filter(function(x){return x.i>=8&&x.i<=10;});/* X = 9e, 10e, 11e favoris */
   var cp=function(k){var c=T[k]||[];return c.length?c.slice(0,5).map(function(z){return z[0]+' '+z[1]+' %';}).join(' · '):'—';};
-  var tip='Chance d\'être dans les 4 premiers = taux historique du rang de favori (France depuis 2024, même discipline, même taille) × meilleur signe confirmé sur 3 ans pour les groupes C (9e-12e favori) et D (13e et +), en 13 partants et + seulement. Groupes : A = favoris 1-4, B = 5-8, C = 9-12, D = 13 et +. Classement groupe par groupe, puis par chance. Tous les partants (sans écarts), cote PMU du moment. Information.';
+  var tip='Classement = ordre de la cote PMU du moment (tous les partants, sans écarts). Bases = 2 premiers favoris, complément = 3e à 8e, outsiders X = 9e, 10e et 11e favoris. Test France 13 partants et + (8 435 courses) : top 8 + ces 3 X contiennent les 4 premiers 72.6 % des fois et les 5 premiers 60.4 % (top 8 seul : 36.6 % / 21.1 %). Les signes historiques (en jaune au survol) sont une information : ils ne font pas mieux que la cote. Groupes : A = 1-4, B = 5-8, C = 9-12, D = 13 et +. Information.';
   return '<li style="list-style:none;margin:3px 0 3px -8px"><details'+(PP_OPEN?' open':'')+' ontoggle="PP_OPEN=this.open" style="background:#141022;border:1px solid #b388ff;border-radius:6px;padding:3px 8px">'
     +'<summary style="cursor:pointer;color:#b388ff;font-weight:bold;font-size:15px" title="'+tip+'">🔮 Prono probable</summary>'
     +'<div style="font-size:14px;line-height:1.7;margin-top:4px">'
     +'<div>🔑 <b>Bases</b> : <b>'+L(O.slice(0,2))+'</b></div>'
     +'<div>➕ <b>Complément</b> : '+L(O.slice(2,8))+'</div>'
-    +'<div>🎯 <b>Outsiders X</b> : '+(outs.length?L(outs):'<span style="color:#9fb3c8">aucun cheval de C ou D avec un signe confirmé</span>')+'</div>'
+    +'<div>🎯 <b>Outsiders X</b> : '+(outs.length?L(outs):'<span style="color:#9fb3c8">— (moins de 9 partants)</span>')+' <span style="font-size:12px;color:#9fb3c8">(9e, 10e, 11e favoris)</span></div>'
     +'<div>📋 <b>Classement</b> : '+L(O.slice(0,8))+' <span style="color:#78879a">│</span> '+L(O.slice(8,12))+(O.length>12?' <span style="color:#78879a">│</span> '+L(O.slice(12)):'')+'</div>'
     +'<div style="font-size:12px;color:#9fb3c8">Arrivées types : 4 premiers '+cp('c4')+' — 5 premiers '+cp('c5')+'</div>'
-    +'<div style="font-size:11.5px;color:#78879a">'+(n13?'En jaune : outsider avec un signe confirmé (survol = chance et signes).':'12 partants ou moins : pas de signe confirmé, ordre des favoris.')+' │ = top 8 · top 12.</div>'
+    +'<div style="font-size:11.5px;color:#78879a">'+'Ordre de la cote PMU du moment.'+(n13?' En jaune : signe historique, information seulement (survol).':'')+' │ = top 8 · top 12.</div>'
     +'</div></details></li>';}
 function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en attele France 13+), 10 meilleurs jockeys (J.rang)
   et 10 meilleurs entraineurs (E.rang) de la page Crack, reclasses dans la course ; communs dans l'ordre de la cote. Tous les partants */
