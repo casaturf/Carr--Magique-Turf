@@ -679,19 +679,38 @@ var RFB={/* 10/12 : bornes du reducteur a filtres (test_reducteur_filtres, chois
   stat 0 = nb des 3 premiers favoris · 1 = nb des 4 premiers · 2 = somme des rangs de favori · 3 = nb de numeros pairs · 4 = nb apres la cassure */
   /* ticket flash (test_ticket_flash, verification) : [N, % Quinte, % 4 premiers] */
   FL:{ATTELE13:[[10,'9,7','30,0'],[20,'15,0','40,7'],[50,'25,6','57,7']],MONTE13:[[10,'7,6','29,5'],[20,'13,6','41,1'],[50,'23,4','57,9']],
-      ATTELE12:[[10,'21,4','52,6'],[20,'33,1','67,3'],[50,'53,4','83,8']],MONTE12:[[10,'23,1','56,4'],[20,'36,2','72,6'],[50,'56,4','87,0']]},
+      ATTELE12:[[10,'21,4','52,6'],[20,'33,1','67,3'],[50,'53,4','83,8']],MONTE12:[[10,'23,1','56,4'],[20,'36,2','72,6'],[50,'56,4','87,0']],
+      PLAT13:[[10,'8,9','25,9'],[20,'14,4','36,3'],[50,'24,3','52,0']],PLAT12:[[10,'35,3','62,2'],[20,'50,6','75,3'],[50,'69,9','88,6']],
+      HAIES13:[[10,'4,7','20,0'],[20,'9,5','31,2'],[50,'20,3','47,1']],HAIES12:[[10,'29,6','59,6'],[20,'44,3','73,9'],[50,'68,4','87,2']],
+      STEEPLE12:[[10,'32,2','59,8'],[20,'44,7','73,9'],[50,'69,9','90,2']]},
   ATTELE13:{g:[[0,1,3],[1,1,4],[2,15,36],[3,1,4],[4,0,2]],gs:'70,4',gf:'64,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'45,6',bf:'42,5'},
   MONTE13:{g:[[0,1,3],[1,1,4],[2,15,37],[3,1,4],[4,0,2]],gs:'68,3',gf:'63,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'39,5',bf:'37,7'},
   ATTELE12:{g:[[0,1,3],[1,1,4],[2,15,33],[3,1,4],[4,0,1]],gs:'92,1',gf:'89,3'},
-  MONTE12:{g:[[0,1,3],[1,1,4],[2,15,32],[3,1,4],[4,0,1]],gs:'93,2',gf:'90,4'}};
+  MONTE12:{g:[[0,1,3],[1,1,4],[2,15,32],[3,1,4],[4,0,1]],gs:'93,2',gf:'90,4'},
+  /* 14/12 : plat / obstacle France (test_reducteur_plat_haies) - grand carnet large (95 %) ; 1 base serree (13+) ou large (12-) ; steeple 13+ : pas assez de courses */
+  PLAT13:{g:[[0,1,3],[1,1,4],[2,15,36],[3,1,4],[4,0,2]],gs:'64,6',gf:'61,3',b:[[0,1,3],[1,2,4],[2,15,31],[3,0,3],[4,0,1]],bs:'40,0',bf:'38,5'},
+  PLAT12:{g:[[0,1,3],[1,2,4],[2,15,30],[3,1,4],[4,0,1]],gs:'92,6',gf:'88,1',b:[[0,1,3],[1,2,4],[2,15,28],[3,1,4],[4,0,1]],bs:'77,9',bf:'75,4'},
+  HAIES13:{g:[[0,1,3],[1,1,4],[2,15,35],[3,1,4],[4,0,2]],gs:'67,5',gf:'59,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'40,3',bf:'38,9'},
+  HAIES12:{g:[[0,1,3],[1,1,4],[2,15,31],[3,1,4],[4,0,1]],gs:'94,7',gf:'92,4',b:[[0,1,3],[1,2,4],[2,15,28],[3,1,4],[4,0,1]],bs:'73,9',bf:'72,9'},
+  STEEPLE12:{g:[[0,1,3],[1,2,4],[2,15,30],[3,1,4],[4,0,1]],gs:'90,7',gf:'88,5'}};
+function rfTxt(F,bs){/* 14/12 : texte des filtres d'apres les bornes (plat / obstacle) */
+  var o={};F.forEach(function(f){o[f[0]]=[f[1],f[2]];});var t=[];
+  if(o[0]&&o[0][0]>(bs?1:0))t.push('au moins '+o[0][0]+' des 3 premiers favoris');
+  if(o[1]&&(o[1][0]>=2||o[1][1]<4))t.push((o[1][0]>=2?'au moins '+o[1][0]:'au plus '+o[1][1])+' des 4 premiers favoris');
+  if(o[2])t.push('somme des rangs ≤ '+o[2][1]);
+  if(o[3])t.push(o[3][0]+' à '+o[3][1]+' numéros pairs');
+  if(o[4])t.push(o[4][1]===0?'aucun cheval après la cassure':'au plus '+o[4][1]+(o[4][1]>1?' chevaux':' cheval')+' après la cassure');
+  return t.join(' · ');}
 function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au depart (+ ferrure en attele 13+), France trot seulement.
   Bouton « Écartés » : activé = sans les chevaux écartés · désactivé (défaut, version testée) = tous les partants */
   E=E||[];var src=RF_EC?P:P.concat(E);
   var disc=String((D.infos||{}).discipline||'').toUpperCase(),nPt=(D.chevaux||[]).filter(function(c){return !c.npPMU;}).length;
   var at=disc.indexOf('ATTEL')>=0,mo=disc.indexOf('MONT')>=0;
-  if(D.zone!=='FRA'||!(at||mo))return '';
+  var pl=!at&&!mo&&disc.indexOf('PLAT')>=0,ha=!at&&!mo&&!pl&&disc.indexOf('HAIE')>=0,sc=!at&&!mo&&!pl&&!ha&&(disc.indexOf('STEEPLE')>=0||disc.indexOf('CROSS')>=0);
+  var tr=at||mo,dl=at?'attelé':mo?'monté':pl?'plat':ha?'haies':'steeple-chase / cross';
+  if(D.zone!=='FRA'||!(at||mo||pl||ha||sc))return '';
   var fo=src.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
-  var big=nPt>=13,ck=(at?'ATTELE':'MONTE')+(big?'13':'12'),cfg=RFB[ck];
+  var big=nPt>=13,ck=(at?'ATTELE':mo?'MONTE':pl?'PLAT':ha?'HAIES':'STEEPLE')+(big?'13':'12'),cfg=RFB[ck];
   if(!cfg||fo.length<5)return '';
   var L=fo.slice(0,12),fer=false;
   if(big&&at&&fo.some(function(o){return o.fer;})){var c=[fo[12],fo[13]].filter(function(o){return o&&o.fb;})[0];if(c&&!fo[11].fb){L=fo.slice(0,11).concat([c]);fer=true;}}
@@ -713,7 +732,7 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
     var ix=L.map(function(o){return fo.indexOf(o);}),PM=[];(function pm(a,b){if(!a.length){PM.push(b);return;}a.forEach(function(v,i){pm(a.slice(0,i).concat(a.slice(i+1)),b.concat([v]));});})([0,1,2,3,4],[]);
     var sc=allI.map(function(cb,k){var h=cb.map(function(i){return ix[i];}),t=0;PM.forEach(function(o){var pr=pp[h[o[0]]],pr2=qq[h[o[0]]];for(var j=1;j<5;j++){pr*=qq[h[o[j]]]/Math.max(1e-9,1-pr2);pr2+=qq[h[o[j]]];}t+=pr;});return [t,k];})
       .sort(function(a,b){return b[0]-a[0]||a[1]-b[1];});
-    var FLc=RFB.FL[ck]||[],tipFL='Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
+    var FLc=RFB.FL[ck]||[],tipFL='Test France '+dl+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
       +(ck==='ATTELE13'?' Pour comparer : Sélection 8 (56 comb.) = Quinté 20,9 %.':'')+' Classement Harville corrigé (λ 0.6), suit la cote PMU du moment.';
     fl='<div style="background:#2a2410;border:1px solid #ffd54f;border-radius:6px;padding:4px 8px;margin:6px 0 2px"><span title="'+tipFL+'" style="cursor:help">⚡ <b>Ticket flash</b></span> <span style="font-size:11.5px;color:#9fb3c8">(les combinaisons du réducteur les plus probables d\'après les cotes)</span>'
       +FLc.map(function(z){var N=z[0],lst=sc.slice(0,N).map(function(x){return all[x[1]];}),id='FL'+N;
@@ -725,13 +744,13 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
   var box='style="background:#141a2a;border:1px dashed #5c6bc0;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside"';
   var lim=cfg.g.filter(function(f){return f[0]===2;})[0][2],ap=cfg.g.filter(function(f){return f[0]===4;})[0][2];
   var bt=' <button onclick="RF_EC=!RF_EC;try{localStorage.setItem(\'cmt_rf_ec\',RF_EC?\'1\':\'\')}catch(e){}afficher();" title="activé = le réducteur ne prend pas les chevaux écartés · désactivé = tous les partants (version testée)" style="font-size:11px;border-radius:10px;padding:1px 8px;cursor:pointer;border:1px solid '+(RF_EC?'#ff9100;background:#3a2600;color:#ffd180':'#455a64;background:#263238;color:#90a4ae')+'">Écartés : '+(RF_EC?'activé':'désactivé')+'</button>';
-  var tipR='Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (2024-2026, vérification sur courses non vues) : Quinté complet dans le grand carnet '+cfg.gs+' % contre '+cfg.gf+' % pour une liste fixe de favoris au même nombre de combinaisons'
+  var tipR='Test France '+dl+(big?' 13 partants et +':' 12 partants ou moins')+' (2024-2026, vérification sur courses non vues) : Quinté complet dans le grand carnet '+cfg.gs+' % contre '+cfg.gf+' % pour une liste fixe de favoris au même nombre de combinaisons'
     +(cfg.b?' · avec 1 base '+cfg.bs+' % contre '+cfg.bf+' %':'')+'. Suit la cote PMU du moment.';
   var r='<li '+box+'>🧮 <b title="'+tipR+'" style="cursor:help">Réducteur filtres Quinté</b>'+bt+' : '+L.map(function(o){return o.num;}).join(' - ')+(fer?' <span style="font-size:10.5px;color:#a5f3c4">(avec ferrure)</span>':'')
     +(RF_EC&&E.length&&n<Math.min(12,fo.length+E.filter(function(o){return o.cp!=null;}).length)?' <span style="font-size:11px;color:#ffb74d">· liste réduite à '+n+' chevaux par tes écartés (hors conditions du test)</span>':'')
     +' <span style="color:#555">·</span> cassure après le <b>'+kc+'e</b> favori'+(kc<fo.length?' (cote '+fc(ct[kc-1])+' → '+fc(ct[kc])+')':'')
-    +'<br>• <b>Grand carnet</b> : <b>'+all.length+'</b> combinaisons sur '+Math.round(tot)+' · au moins 1 des 3 premiers favoris · somme des rangs ≤ '+lim+' · 1 à 4 numéros pairs · '+(ap===0?'aucun cheval':'au plus '+ap+(ap>1?' chevaux':' cheval'))+' après la cassure'+det(all,'RFg')
-    +(cfg.b?'<br>• <b>1 base = '+L[0].num+'</b> (1er favori) : <b>'+base.length+'</b> combinaisons · au moins 2 des 4 premiers favoris · somme des rangs ≤ 31 · au plus 1 cheval après la cassure'+det(base,'RFb'):'')
+    +'<br>• <b>Grand carnet</b> : <b>'+all.length+'</b> combinaisons sur '+Math.round(tot)+' · '+(tr?'au moins 1 des 3 premiers favoris · somme des rangs ≤ '+lim+' · 1 à 4 numéros pairs · '+(ap===0?'aucun cheval':'au plus '+ap+(ap>1?' chevaux':' cheval'))+' après la cassure':rfTxt(cfg.g))+det(all,'RFg')
+    +(cfg.b?'<br>• <b>1 base = '+L[0].num+'</b> (1er favori) : <b>'+base.length+'</b> combinaisons · '+(tr?'au moins 2 des 4 premiers favoris · somme des rangs ≤ 31 · au plus 1 cheval après la cassure':rfTxt(cfg.b,1))+det(base,'RFb'):'')
     +fl
     +'</li>';
   return r;}
