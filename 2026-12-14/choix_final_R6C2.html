@@ -344,7 +344,7 @@ document.getElementById('cfcode').addEventListener('keydown',function(e){if(e.ke
   <div class="footer-copy">© 2026 Carré Magique Turf - Tous droits réservés</div>
 </footer>
 <script>
-var D={"date": "2026-12-14", "code": "R6C2", "chevaux": [], "infos": {"heure": "20:30", "discipline": "PLAT", "distance": "1200m", "allocation": "2745€", "partants": "11 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1], "6": [1, 2, 3, 4, 5, 6], "7": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["R14", "🌍", "ZIA PARK"], ["R23", "🌍", "Maronas (URUGUAY)"], ["S3", "🌍", "Le Croise-Laroche"], ["R9", "🇲🇦", "Lalla Malika"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "CARLOS ELIAS URBINA RAMOS 🔥🔥", "", ""], [2, "", "DANIEL GONZALO ALVARADO YULAN 🔥🔥", "", ""], [3, "", "NELSON ANDRES ROJAS 🔥🔥", "", ""], [4, "", "BENJAMIN SANCHO 🔥🔥🔥", "", ""], [5, "", "MAURICIO NICOLAS GALAZ LIZAMA", "", ""], [6, "", "PEDRO ROBERTO ROBLES", "", ""], [7, "", "ROBERTO JOSE PEREZ SEPULVEDA", "", ""], [8, "", "FRANCISCO MORALES UBILLA", "", ""], [9, "", "NICOLAS MOLINA 🔥🔥", "", ""], [10, "", "VICTOR MANUEL CIFUENTES PEDRAZA 🔥🔥", "", ""], [11, "", "CRISTIAN ALBERTO FUENZALIDA GARC", "", ""]], "zone": "ETR", "verrou": true};
+var D={"date": "2026-12-14", "code": "R6C2", "chevaux": [], "infos": {"heure": "20:30", "discipline": "PLAT", "distance": "1200m", "allocation": "2745€", "partants": "11 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1], "6": [1, 2, 3, 4, 5, 6], "7": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["R14", "🌍", "ZIA PARK"], ["R23", "🌍", "Maronas (URUGUAY)"], ["S3", "🌍", "Le Croise-Laroche"], ["R9", "🇲🇦", "Lalla Malika"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "CARLOS ELIAS URBINA RAMOS 🔥🔥", "", ""], [2, "", "DANIEL GONZALO ALVARADO YULAN 🔥🔥", "", ""], [3, "", "NELSON ANDRES ROJAS 🔥🔥", "", ""], [4, "", "BENJAMIN SANCHO 🔥🔥🔥", "", ""], [5, "", "MAURICIO NICOLAS GALAZ LIZAMA", "", ""], [6, "", "PEDRO ROBERTO ROBLES", "", ""], [7, "", "ROBERTO JOSE PEREZ SEPULVEDA", "", ""], [8, "", "FRANCISCO MORALES UBILLA", "", ""], [9, "", "NICOLAS MOLINA 🔥🔥", "", ""], [10, "", "VICTOR MANUEL CIFUENTES PEDRAZA 🔥🔥", "", ""], [11, "", "CRISTIAN ALBERTO FUENZALIDA GARC", "", ""]], "zone": "ETR", "ppt": {"p4": [0.7411, 0.6458, 0.5793, 0.4911, 0.4084, 0.3475, 0.2843, 0.2281, 0.1662, 0.1395, 0.1078, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965], "c4": [["3A 1B", 37], ["2A 2B", 26], ["2A 1B 1C", 12], ["4A", 7], ["3A 1C", 5]], "c5": [["3A 2B", 35], ["4A 1B", 19], ["3A 1B 1C", 14], ["2A 2B 1C", 11], ["2A 3B", 11]], "n": 6296}, "verrou": true};
 var LIVE="https://cmt-live.casaturf007.workers.dev/live/",FIGE=30*60000,CLOTURE_AVANT=2*60000,SEUIL=0.05,timer=null,fini=false,partiA=null,pmu=null,sorec=null,zet=null,zetOk=null,ZURL="";
 function f1(x){return (Math.round(x*10)/10).toFixed(1);}
 function fc(x){if(x==null)return'—';var r=Math.round(x*100)/100;return r%1===0?String(r):(r>=100?r.toFixed(1):r.toFixed(2).replace(/0$/,''));}
@@ -780,6 +780,51 @@ function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les part
   var tip='Chevaux classés 8e à 12e dans la cote PMU du moment et présents dans les 7 premiers Numéros clés. Test France (5 534 courses) : un tocard retenu arrive dans les 5 premiers environ 29 % des fois, contre 24 % pour un tocard non retenu (monté : 33 % contre 26 %). Information, pas une base.';
   return '<li style="background:#2a1a0a;border:1px solid #ff9800;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="'+tip+'">🎯 <span style="color:#ffb74d">Tocards Numéros clés</span> : '+(L.length?L.join(' - '):'—')
     +' <span style="color:#9fb3c8">·</span> 🔑 <span style="color:#ffb74d">6 premiers Numéros clés</span> : '+R.slice(0,6).map(function(n){return T[String(n)]?'<span style="color:#ff9800">'+n+'</span>':String(n);}).join(' - ')+'</li>';}
+var PP_OPEN=false;
+function ppOf(n){var c=null;(D.chevaux||[]).forEach(function(x){if(String(x.num)===String(n))c=x;});return c&&c.pp?c.pp:{};}
+/* 14/12 : signes confirmes (x verification, France 13 partants et +) - test_outsiders_histo.py ; [libelle, x, test(x)] */
+var PP_SIG={
+ ATTELEC:[['ferrure PA+DP',1.23,function(x){return x.q.f2==='PA+DP';}],['ferrure D4',1.18,function(x){return x.q.f2==='D4';}],
+   ['% places carrière top 3',1.17,function(x){return x.tPl;}],['gains de l\'année top 3',1.13,function(x){return x.tGa;}]],
+ ATTELED:[['ferrure PA+DP',1.80,function(x){return x.q.f2==='PA+DP';}],['ferrure D4',1.57,function(x){return x.q.f2==='D4';}],
+   ['ferrure DP',1.40,function(x){return x.q.f2==='DP';}],['3 ans',1.36,function(x){return x.q.age===3;}],
+   ['driver en forme (25-40 % de places sur 90 j)',1.23,function(x){return x.q.fj!=null&&x.q.fj>=.25&&x.q.fj<.4;}]],
+ MONTEC:[['gains de l\'année top 3',1.18,function(x){return x.tGa;}],['ferrure D4',1.15,function(x){return x.q.f2==='D4';}]],
+ MONTED:[['ferrure D4',1.23,function(x){return x.q.f2==='D4';}],['3 ans',1.22,function(x){return x.q.age===3;}]],
+ PLATC:[['entraîneur en forme top 3',1.16,function(x){return x.tFe;}],['gains de l\'année top 3',1.14,function(x){return x.tGa;}]],
+ PLATD:[['jockey en forme top 3',1.37,function(x){return x.tFj;}],['% places carrière top 3',1.30,function(x){return x.tPl;}],
+   ['% places carrière ≥ 50 %',1.26,function(x){return x.q.pl!=null&&x.q.pl>=.5;}],['déjà placé sur l\'hippodrome',1.24,function(x){var h=hOf(x.o.num);return !!(h&&h.hp>0);}]],
+ HAIESC:[['entraîneur en forme top 3 (peu de cas)',1.41,function(x){return x.tFe;}],['déjà placé sur la distance',1.20,function(x){return !!x.q.dpl;}]],
+ HAIESD:[['déjà placé sur la distance',1.26,function(x){return !!x.q.dpl;}],['jockey en forme (25-40 % de places sur 90 j)',1.25,function(x){return x.q.fj!=null&&x.q.fj>=.25&&x.q.fj<.4;}]]};
+function pronoP(P,E){/* 14/12 : PRONO PROBABLE, tous les partants (sans ecarts), cote PMU du moment. Information. */
+  var T=D.ppt;if(!T||!T.p4||D.zone!=='FRA')return '';
+  var A=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;});if(A.length<5)return '';
+  var fo=A.slice().sort(par('cp')),disc=String((D.infos||{}).discipline||'').toUpperCase();
+  var dk=disc.indexOf('MONT')>=0?'MONTE':disc.indexOf('ATTEL')>=0?'ATTELE':disc.indexOf('PLAT')>=0?'PLAT':disc.indexOf('HAIE')>=0?'HAIES':'';
+  var n13=fo.length>=13;
+  var X=fo.map(function(o,i){return {o:o,i:i,g:i<4?'A':i<8?'B':i<12?'C':'D',q:ppOf(o.num),p4:T.p4[Math.min(i,T.p4.length-1)]||0};});
+  function top3(f){return X.filter(function(x){var v=f(x);return v!=null&&v===v;}).sort(function(a,b){return f(b)-f(a)||a.i-b.i;}).slice(0,3).map(function(x){return x.o.num;});}
+  var tPl=top3(function(x){return x.q.pl;}),tGa=top3(function(x){return x.q.ga;}),tFj=top3(function(x){return x.q.fj;}),tFe=top3(function(x){return x.q.fe;});
+  X.forEach(function(x){var n=x.o.num;x.tPl=tPl.indexOf(n)>=0;x.tGa=tGa.indexOf(n)>=0;x.tFj=tFj.indexOf(n)>=0;x.tFe=tFe.indexOf(n)>=0;x.sg=[];
+    if(n13&&PP_SIG[dk+x.g])PP_SIG[dk+x.g].forEach(function(s){try{if(s[2](x))x.sg.push(s);}catch(e){}});
+    x.m=x.sg.reduce(function(a,s){return Math.max(a,s[1]);},1);x.est=Math.min(.95,x.p4*x.m);});
+  var O=X.slice().sort(function(a,b){return 'ABCD'.indexOf(a.g)-'ABCD'.indexOf(b.g)||b.est-a.est||a.i-b.i;});
+  var nb=function(x){var t=x.o.num+' : '+(x.i+1)+'e favori · groupe '+x.g+' · chance d\'être dans les 4 : '+Math.round(x.est*100)+' %'+(x.sg.length?' · '+x.sg.map(function(s){return s[0]+' x'+s[1];}).join(' · '):'');
+    return '<span title="'+t+'" style="cursor:help'+(x.sg.length?';color:#ffd54f':'')+'">'+x.o.num+'</span>';};
+  var L=function(a){return a.length?a.map(nb).join(' - '):'—';};
+  var outs=O.filter(function(x){return (x.g==='C'||x.g==='D')&&x.sg.length;});
+  var cp=function(k){var c=T[k]||[];return c.length?c.slice(0,5).map(function(z){return z[0]+' '+z[1]+' %';}).join(' · '):'—';};
+  var tip='Chance d\'être dans les 4 premiers = taux historique du rang de favori (France depuis 2024, même discipline, même taille) × meilleur signe confirmé sur 3 ans pour les groupes C (9e-12e favori) et D (13e et +), en 13 partants et + seulement. Groupes : A = favoris 1-4, B = 5-8, C = 9-12, D = 13 et +. Classement groupe par groupe, puis par chance. Tous les partants (sans écarts), cote PMU du moment. Information.';
+  return '<li style="list-style:none;margin:3px 0 3px -8px"><details'+(PP_OPEN?' open':'')+' ontoggle="PP_OPEN=this.open" style="background:#141022;border:1px solid #b388ff;border-radius:6px;padding:3px 8px">'
+    +'<summary style="cursor:pointer;color:#b388ff;font-weight:bold;font-size:15px" title="'+tip+'">🔮 Prono probable</summary>'
+    +'<div style="font-size:14px;line-height:1.7;margin-top:4px">'
+    +'<div>🔑 <b>Bases</b> : <b>'+L(O.slice(0,2))+'</b></div>'
+    +'<div>➕ <b>Complément</b> : '+L(O.slice(2,8))+'</div>'
+    +'<div>🎯 <b>Outsiders X</b> : '+(outs.length?L(outs):'<span style="color:#9fb3c8">aucun cheval de C ou D avec un signe confirmé</span>')+'</div>'
+    +'<div>📋 <b>Classement</b> : '+L(O.slice(0,8))+' <span style="color:#78879a">│</span> '+L(O.slice(8,12))+(O.length>12?' <span style="color:#78879a">│</span> '+L(O.slice(12)):'')+'</div>'
+    +'<div style="font-size:12px;color:#9fb3c8">Arrivées types : 4 premiers '+cp('c4')+' — 5 premiers '+cp('c5')+'</div>'
+    +'<div style="font-size:11.5px;color:#78879a">'+(n13?'En jaune : outsider avec un signe confirmé (survol = chance et signes).':'12 partants ou moins : pas de signe confirmé, ordre des favoris.')+' │ = top 8 · top 12.</div>'
+    +'</div></details></li>';}
 function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en attele France 13+), 10 meilleurs jockeys (J.rang)
   et 10 meilleurs entraineurs (E.rang) de la page Crack, reclasses dans la course ; communs dans l'ordre de la cote. Tous les partants */
   var A=P.concat(E||[]);
@@ -1218,6 +1263,7 @@ function afficher(){if(D.verrou)return;
   try{r+=posTab(P,E);}catch(e){}
   try{r+=tocNC(P,E);}catch(e){}
   try{r+=crackJE(P,E);}catch(e){}
+  try{r+=pronoP(P,E);}catch(e){}
   r+='</ul>';
   document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
