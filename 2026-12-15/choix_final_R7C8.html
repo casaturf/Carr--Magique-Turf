@@ -780,6 +780,34 @@ function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les part
   var tip='Chevaux classés 8e à 12e dans la cote PMU du moment et présents dans les 7 premiers Numéros clés. Test France (5 534 courses) : un tocard retenu arrive dans les 5 premiers environ 29 % des fois, contre 24 % pour un tocard non retenu (monté : 33 % contre 26 %). Information, pas une base.';
   return '<li style="background:#2a1a0a;border:1px solid #ff9800;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="'+tip+'">🎯 <span style="color:#ffb74d">Tocards Numéros clés</span> : '+(L.length?L.join(' - '):'—')
     +' <span style="color:#9fb3c8">·</span> 🔑 <span style="color:#ffb74d">6 premiers Numéros clés</span> : '+R.slice(0,6).map(function(n){return T[String(n)]?'<span style="color:#ff9800">'+n+'</span>':String(n);}).join(' - ')+'</li>';}
+var FG_OPEN=false;
+function ferG(P,E){/* 15/12 : FERRURE PAR GROUPE. Lignes groupe x ferrure, chaque ligne classee par cote PMU du moment (egalite : evolution totale).
+   test_classement_lignes.py + test_melanges_lignes.py (archives 24/11-15/12) : meilleur classement mesure. Information. */
+  var A=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;});if(A.length<2)return '';
+  var nz=function(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');};
+  var gN=function(t){t=nz(t);return t.indexOf('base')>=0?0:t.indexOf('couvr')>=0?2:(t.indexOf('chance')>=0||/1/.test(t))?1:-1;};
+  var trot=A.some(function(o){return !!o.fer;});
+  var arr=(D.arrivee||[]).slice(0,5).map(String);
+  var GR=['Base','1ère chance','À couvrir'];
+  var FE=trot?[['ferré',function(f){return f==='F';}],['déferré',function(f){return f==='D4'||f==='DA'||f==='DP'||f==='D+P';}],['protégé',function(f){return f==='P';}]]:[['',function(){return true;}]];
+  var tri=function(a,b){return (a.cp-b.cp)||((a.tev==null?1e9:a.tev)-(b.tev==null?1e9:b.tev))||(a.num-b.num);};
+  var fc=function(v){return v>=10?String(Math.round(v)):String(Math.round(v*10)/10);};
+  var chip=function(o){var dt=(o.fer&&o.fer!=='F'&&o.fer!=='P')?' · '+o.fer:'';var ar=arr.indexOf(String(o.num))>=0;
+    return '<span title="'+o.num+' : cote PMU '+fc(o.cp)+(o.tev!=null?' · total évol '+o.tev:'')+(o.ec?' · écarté':'')+'" style="display:inline-flex;align-items:center;gap:3px;margin-right:8px;cursor:help'+(o.ec?';opacity:.45':'')+'">'
+      +'<b style="display:inline-block;min-width:22px;text-align:center;border-radius:11px;padding:1px 5px;background:#1b5e20;color:#fff'+(ar?';box-shadow:0 0 0 2px #ffc107':'')+'">'+o.num+'</b>'
+      +'<span style="font-size:11px;color:#9fb3c8">'+fc(o.cp)+dt+'</span></span>';};
+  var h='';
+  GR.forEach(function(g,gi){var G=A.filter(function(o){return gN(o.groupe)===gi;});
+    h+='<div style="margin-top:4px;font-weight:bold;color:#e0e0e0">'+g+'</div>';
+    FE.forEach(function(fe){var L=G.filter(function(o){return fe[1](o.fer);}).sort(tri);
+      h+='<div style="padding-left:10px"><span style="display:inline-block;min-width:150px;color:#9fb3c8">'+g+(fe[0]?' '+fe[0]:'')+'</span> : '+(L.length?L.map(chip).join(''):'<span style="color:#78879a">—</span>')+'</div>';});
+    if(trot){var X=G.filter(function(o){return !o.fer;}).sort(tri);if(X.length)h+='<div style="padding-left:10px"><span style="display:inline-block;min-width:150px;color:#9fb3c8">'+g+' ferrure inconnue</span> : '+X.map(chip).join('')+'</div>';}});
+  var tip='Chaque ligne = un groupe CMT et une ferrure. Ordre dans la ligne : cote PMU du moment, du plus petit au plus grand (égalité de cote : plus forte baisse de l\'évolution totale d\'abord). Mesuré sur les archives de la page (24/11 → 15/12) : meilleur classement parmi tous les critères de la page et leurs mélanges. Petit chiffre = cote PMU (et type de déferrage). Anneau or = à l\'arrivée. Information.';
+  return '<li style="list-style:none;margin:3px 0 3px -8px"><details'+(FG_OPEN?' open':'')+' ontoggle="FG_OPEN=this.open" style="background:#0f1a14;border:1px solid #66bb6a;border-radius:6px;padding:3px 8px">'
+    +'<summary style="cursor:pointer;color:#66bb6a;font-weight:bold;font-size:15px" title="'+tip+'">🧲 Ferrure par groupe</summary>'
+    +'<div style="font-size:14px;line-height:1.8;margin-top:2px">'+h
+    +'<div style="font-size:11.5px;color:#78879a;margin-top:4px">Ordre dans chaque ligne : cote PMU du moment (égalité : évolution totale).'+(trot?'':' Pas de ferrure hors trot : lignes par groupe seulement.')+'</div>'
+    +'</div></details></li>';}
 var PP_OPEN=false;
 function ppOf(n){var c=null;(D.chevaux||[]).forEach(function(x){if(String(x.num)===String(n))c=x;});return c&&c.pp?c.pp:{};}
 /* 14/12 : signes confirmes (x verification, France 13 partants et +) - test_outsiders_histo.py ; [libelle, x, test(x)] */
@@ -1264,6 +1292,7 @@ function afficher(){if(D.verrou)return;
   try{r+=tocNC(P,E);}catch(e){}
   try{r+=crackJE(P,E);}catch(e){}
   try{r+=pronoP(P,E);}catch(e){}
+  try{r+=ferG(P,E);}catch(e){}
   r+='</ul>';
   document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
