@@ -775,8 +775,8 @@ function posTab(P,E){/* 10/12 : tableaux des positions du classeur (colonne I = 
     +'<details id="POSD"'+(POS_OPEN?' open':'')+' style="display:inline"><summary style="display:inline;cursor:pointer;color:#4fc3f7;font-size:12px">voir</summary><div>'+h+'</div></details></li>';}
 function duoCalc(P,E){/* 16/12 : DUOS CONSEILLES parmi les lignes des Numeros cles (Base A / Base B : tete - partenaire).
    backtest_choix_duo.py (archives 28/11-16/12, France, memes courses) : n°1 = 2 chevaux en Base, plus petite somme des cotes PMU
-   (couple 14.5 % · 3 premiers 26.4 % · 4 premiers 37.5 % · 5 premiers 45.3 %) ; n°2-n°3 = plus petites sommes de cotes
-   (un des 3 duos : 27.1 % · 49.1 % · 63.1 % · 69.6 %). Duos avec un ecarte ou un non-partant retires. Information. */
+   ; n°2-n°3 = plus petites sommes de cotes. 16/12 : taux recalcules a la cote du depart (backtest_duos_depart.py,
+   France, 231 courses 10/12-16/12) : n°1 couple 10 % · 3 prem. 26 % · 4 prem. 38 % · 5 prem. 47 % ; un des 3 : 23 · 48 · 64 · 71 %. Duos avec un ecarte ou un non-partant retires. Information. */
   var NC=D.nc||{},EXn={},M={},C=[],vus={};
   (E||[]).forEach(function(o){EXn[o.num]=1;});
   P.forEach(function(o){if(!o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>0)M[o.num]=o;});
@@ -801,8 +801,8 @@ function duoHtml(L){if(!L||!L.length)return '';
   L.forEach(function(d,i){h+='<div style="display:flex;align-items:center;gap:10px;margin:5px 0;flex-wrap:wrap"><span style="color:#9fb3c8;font-size:12px;width:34px">N°'+(i+1)+'</span>'
     +'<span style="display:inline-flex;gap:4px">'+ch(d.t,i===0)+ch(d.p,i===0)+'</span>'
     +'<span style="color:#cfd8dc;font-size:12px">ligne '+d.lib+(i===0&&d.base?' · 2 en Base':'')+' · '+fc(d.ct)+' + '+fc(d.cq)+' = '+fc(Math.round(d.s*10)/10)+'</span>'+res(d)+'</div>';});
-  h+='<div style="font-size:12px;color:#9fb3c8;margin-top:6px;line-height:1.6">Taux mesurés (France, 28/11-16/12) — <b style="color:#e0e0e0">N°1 seul</b> : couplé 14.5 % · dans les 3 : 26.4 % · dans les 4 : 37.5 % · dans les 5 : 45.3 %'
-    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé 27.1 % · dans les 3 : 49.1 % · dans les 4 : 63.1 % · dans les 5 : 69.6 %. Lignes cerclées d\'or ci-dessus. Information.</div></div>';
+  h+='<div style="font-size:12px;color:#9fb3c8;margin-top:6px;line-height:1.6">Taux mesurés (France, cote du départ, 231 courses du 10/12 au 16/12) — <b style="color:#e0e0e0">N°1 seul</b> : couplé ≈ 10 % · dans les 3 ≈ 26 % · dans les 4 ≈ 38 % · dans les 5 ≈ 47 %'
+    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div></div>';
   return h;}
 function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les partants) presents dans les 7 premiers du reducteur Numeros cles */
   var R=((D.nc&&D.nc.red)||[]).map(Number);if(R.length<2)return '';
