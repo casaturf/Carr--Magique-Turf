@@ -868,16 +868,18 @@ function rapTab(blocs,dh){var h='<table style="width:100%;border-collapse:collap
     h+='<tr style="'+(i===0?'border-top:1px solid #2b3240':'')+'"><td style="padding:3px 8px;font-weight:bold">'+(i===0?esc(b.j)+(b.m?' <small style="color:#9fb3c8;font-weight:normal">mise '+String(b.m).replace('.',',')+(dh?' Dh':' €')+'</small>':''):'')+'</td>'
       +'<td style="padding:3px 8px;color:#ffd54f;font-weight:bold">'+esc(l[0])+lib+'</td><td style="padding:3px 8px;text-align:right;color:'+(typeof l[1]==='number'?'#81c784':'#e57373')+';font-weight:bold">'+rapNb(l[1],dh)+'</td></tr>';});});
   return h+'</table>';}
-function rapAff(){var el=gid('RAPL');if(!el||!RAP)return;var h='';
+function rapAff(){var el=gid('RAPL');if(!el)return;var R=RAP||{},h='';/* 16/12 : les 2 rideaux des l'arrivee, avec message d'attente */
+  if(!RAP&&!(D.arrivee&&D.arrivee.length))return;
+  var dep=depMs(),tard=dep&&Date.now()-dep>240*60000,att=function(q){return tard?'Rapports '+q+' non disponibles.':'En attente des rapports '+q+'…';};
   var bloc=function(k,titre,col,blocs,dh,vide){return '<details id="RAPD'+k+'"'+(RAP_OPEN[k]?' open':'')+' style="margin:12px 0 0;background:#11151c;border:1px solid '+col+';border-radius:10px;padding:6px 12px">'
     +'<summary style="cursor:pointer;color:'+col+';font-weight:bold;font-size:15px">'+titre+'</summary>'+((blocs&&blocs.length)?rapTab(blocs,dh):'<div style="color:#9fb3c8;font-size:12px;padding:6px 0">'+vide+'</div>')+'</details>';};
-  if((RAP.s&&RAP.s.length)||RAP.s_abs)h+=bloc('S','💰 Rapports Sorec','#ff9800',RAP.s,true,'Course non proposée par la Sorec.');
-  else if(RAP.p&&RAP.p.length)h+=bloc('S','💰 Rapports Sorec','#ff9800',null,true,'En attente des rapports Sorec…');
-  if(RAP.p&&RAP.p.length)h+=bloc('P','💶 Rapports PMU','#4fc3f7',RAP.p,false,'');
+  if((R.s&&R.s.length)||R.s_abs)h+=bloc('S','💰 Rapports Sorec','#ff9800',R.s,true,'Course non proposée par la Sorec.');
+  else h+=bloc('S','💰 Rapports Sorec','#ff9800',null,true,att('Sorec'));
+  h+=bloc('P','💶 Rapports PMU','#4fc3f7',R.p,false,att('PMU'));
   el.innerHTML=h;['S','P'].forEach(function(k){var d=gid('RAPD'+k);if(d)d.addEventListener('toggle',function(){RAP_OPEN[k]=d.open;});});}
 function rapFini(){return RAP&&RAP.p&&RAP.p.length&&((RAP.s&&RAP.s.length)||RAP.s_abs);}
 function rapLive(){if(D.verrou)return;if(RAP_T)clearTimeout(RAP_T);
-  lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP)){RAP=p.rap;try{rapAff();}catch(e){}}
+  lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP))RAP=p.rap;try{rapAff();}catch(e){}
     if(rapFini())return;var dep=depMs();if(dep&&(Date.now()<dep-60000||Date.now()-dep<240*60000))RAP_T=setTimeout(rapLive,Date.now()>dep?30000:60000);});}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
@@ -1382,7 +1384,7 @@ function arrPlan(){if(ARR_T)clearTimeout(ARR_T);var dep=depMs();if(dep&&Date.now
 function arrAff(a,off){var el=gid('ARRL');if(!el)return;el.innerHTML='<div class="arrbox'+(off?'':' prov')+'"><div class="at">🏆 '+(off?'ARRIVÉE OFFICIELLE':'ARRIVÉE PROVISOIRE')+'</div><div class="an">'+a.join(' - ')+'</div></div>';}
 function arrLive(){if(ARR0||D.verrou)return;var dep=depMs();if(dep&&Date.now()<dep-60000){arrPlan();return;}
   lire('pmu').then(function(p){if(p&&p.arr&&p.arr.length){var a=p.arr.slice(0,6),off=!!p.off;
-    if(String(a)!==String(D.arrivee||[])||off!==ARR_OFF){D.arrivee=a;ARR_OFF=off;arrAff(a,off);try{afficher();}catch(e){}}if(off)return;}
+    if(String(a)!==String(D.arrivee||[])||off!==ARR_OFF){D.arrivee=a;ARR_OFF=off;arrAff(a,off);try{afficher();}catch(e){}try{rapAff();}catch(e){}}if(off)return;}
     arrPlan();});}
 function planifier(){if(fini)return;if(timer)clearTimeout(timer);var dep=depMs(),r=dep?dep-Date.now():null;timer=setTimeout(charger,(r!=null&&r<10*60000&&r>-FIGE)?10000:60000);}
 function nav(){
