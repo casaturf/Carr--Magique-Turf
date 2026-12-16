@@ -734,6 +734,11 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
     var ix=L.map(function(o){return fo.indexOf(o);}),PM=[];(function pm(a,b){if(!a.length){PM.push(b);return;}a.forEach(function(v,i){pm(a.slice(0,i).concat(a.slice(i+1)),b.concat([v]));});})([0,1,2,3,4],[]);
     var sc=allI.map(function(cb,k){var h=cb.map(function(i){return ix[i];}),t=0;PM.forEach(function(o){var pr=pp[h[o[0]]],pr2=qq[h[o[0]]];for(var j=1;j<5;j++){pr*=qq[h[o[j]]]/Math.max(1e-9,1-pr2);pr2+=qq[h[o[j]]];}t+=pr;});return [t,k];})
       .sort(function(a,b){return b[0]-a[0]||a[1]-b[1];});
+    var clsFL=function(lst){/* 16/12 : classement des numeros du ticket = nombre de combinaisons qui les contiennent (egalite : ordre d'apparition dans le ticket) */
+      var c={},o=[];lst.forEach(function(t){String(t).split('-').forEach(function(x){x=+x;if(!x)return;if(!(x in c)){c[x]=0;o.push(x);}c[x]++;});});if(!o.length)return '';
+      var r=o.slice().sort(function(a,b){return (c[b]-c[a])||(o.indexOf(a)-o.indexOf(b));});
+      return '<div style="margin:5px 2px 3px;background:#16303a;border-radius:6px;padding:4px 8px;font-size:12.5px;line-height:1.9"><b style="color:#ffd54f">Classement</b> <span style="color:#9fb3c8;font-size:11px">(entre parenthèses : nombre de combinaisons qui le contiennent)</span><br>'
+        +r.map(function(x,i){return (i?'<span style="color:#4dd0c4">-</span> ':'')+'<span style="display:inline-flex;align-items:center;gap:2px;margin-right:3px"><b style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:#ffd54f;color:#111;font-size:12px">'+x+'</b><span style="color:#9fb3c8;font-size:11px">('+c[x]+')</span></span>';}).join('')+'</div>';};
     var FLc=RFB.FL[ck]||[],tipFL='Test France '+dl+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
       +(ck==='ATTELE13'?' Pour comparer : Sélection 8 (56 comb.) = Quinté 20,9 %.':'')+' Classement Harville corrigé (λ 0.6), suit la cote PMU du moment.';
     fl='<div style="background:#2a2410;border:1px solid #ffd54f;border-radius:6px;padding:4px 8px;margin:6px 0 2px"><span title="'+tipFL+'" style="cursor:help">⚡ <b>Ticket flash</b></span> <span style="font-size:11.5px;color:#9fb3c8">(les combinaisons du réducteur les plus probables d\'après les cotes)</span>'
@@ -741,7 +746,7 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
         return '<details id="'+id+'D"'+(RF_OPEN[id]?' open':'')+' style="margin:2px 0"><summary style="cursor:pointer;font-size:12px"><b style="color:#ffd54f">'+N+'</b> comb.'+(lst.length<N?' ('+lst.length+' disponibles)':'')+' · Quinté '+z[1]+' % · 4 premiers '+z[2]+' %</summary>'
           +'<div>'+lst.map(function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #5d4a10;border-radius:4px;padding:1px 6px;margin:2px;font-size:12px;font-family:Consolas,monospace;color:#ffe082">'+t+'</span>';}).join('')
           +' <button onclick="try{navigator.clipboard.writeText(document.getElementById(\''+id+'\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
-          +'<textarea id="'+id+'" readonly style="display:none">'+lst.join('\n')+'</textarea></div></details>';}).join('')
+          +'<textarea id="'+id+'" readonly style="display:none">'+lst.join('\n')+'</textarea>'+clsFL(lst)+'</div></details>';}).join('')
       +'</div>';}catch(e){fl='';}
   var box='style="background:#141a2a;border:1px dashed #5c6bc0;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside"';
   var lim=cfg.g.filter(function(f){return f[0]===2;})[0][2],ap=cfg.g.filter(function(f){return f[0]===4;})[0][2];
