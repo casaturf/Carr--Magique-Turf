@@ -813,8 +813,18 @@ function duoHtml(L){if(!L||!L.length)return '';
     +'<span style="display:inline-flex;gap:4px">'+ch(d.t,i===0)+ch(d.p,i===0)+'</span>'
     +'<span style="color:#cfd8dc;font-size:12px">ligne '+d.lib+(i===0&&d.base?' · 2 en Base':'')+' · '+fc(d.ct)+' + '+fc(d.cq)+' = '+fc(Math.round(d.s*10)/10)+'</span>'+res(d)+'</div>';});
   h+='<div style="font-size:12px;color:#9fb3c8;margin-top:6px;line-height:1.6">Taux mesurés (France, cote du départ, 231 courses du 10/12 au 16/12) — <b style="color:#e0e0e0">N°1 seul</b> : couplé ≈ 10 % · dans les 3 ≈ 26 % · dans les 4 ≈ 38 % · dans les 5 ≈ 47 %'
-    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div></div>';
+    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div>'+duoRed(L)+'</div>';
   return h;}
+function duoRed(L){/* 16/12 : petit reducteur des duos conseilles : ligne k = duo k + x + le cheval du duo suivant (cyclique) absent du duo k + x */
+  if(!L||L.length<2)return '';var R=[];
+  L.forEach(function(d,i){var s=L[(i+1)%L.length],a=[d.t,d.p],c=[s.t,s.p].filter(function(n){return a.indexOf(n)<0;})[0];
+    if(c==null){s=L[(i+2)%L.length];c=[s.t,s.p].filter(function(n){return a.indexOf(n)<0;})[0];}
+    if(c!=null)R.push(d.t+'-'+d.p+'-x-'+c+'-x');});
+  if(!R.length)return '';
+  return '<div style="margin-top:8px;border-top:1px dashed #2fb36b;padding-top:7px"><b style="color:#69F0AE;font-size:13px">Petit réducteur</b> '
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'DUOR\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
+    +'<div style="margin-top:4px">'+R.map(function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #2fb36b;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px;font-family:Consolas,monospace;color:#b9f6ca">'+t+'</span>';}).join('')+'</div>'
+    +'<textarea id="DUOR" readonly style="display:none">'+R.join('\n')+'</textarea></div>';}
 function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les partants) presents dans les 7 premiers du reducteur Numeros cles */
   var R=((D.nc&&D.nc.red)||[]).map(Number);if(R.length<2)return '';
   var fo=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
