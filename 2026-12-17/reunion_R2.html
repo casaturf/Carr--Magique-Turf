@@ -227,8 +227,9 @@
     }
     var proche=dep&&now>dep-20*60000&&now<dep+150*60000;
     if(!document.hidden&&now-e._lu>60000&&((!e._arr&&proche)||(e._arr&&!e._off&&now<dep+150*60000)))lire(e);
+    else if(!document.hidden&&!e._arr&&e._dz&&dep&&now<=dep-20*60000&&now-e._lu>300000)lire(e);
   }
-  els.forEach(function(e){if(e._dep&&Date.now()>e._dep-20*60000)lire(e);maj(e);});
+  els.forEach(function(e){e._dz=!!document.querySelector('.dz-pill[data-dz="'+e.getAttribute('data-cd')+'"]');if(e._dep&&(Date.now()>e._dep-20*60000||e._dz))lire(e);maj(e);});
   setInterval(function(){els.forEach(maj);},1000);
 })();
 </script>

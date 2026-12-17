@@ -187,7 +187,7 @@
             </div>
             <div class="course-card-title">PRIX DU CHALET MOZIN</div>
             <div class="course-details">
-                <span class="dz-pill dz-d" data-dz="R4C9" data-s1="0.1969" data-s2="0.2506" data-a="MDM">🔴 Difficile</span><span class="dz-fav" data-dzf="R4C9">favori 🟠 moyen</span>
+                <span class="dz-pill dz-m" data-dz="R4C9" data-s1="0.1969" data-s2="0.2506" data-a="MDM">🟠 Moyenne</span><span class="dz-fav" data-dzf="R4C9">favori 🔴 fragile</span>
                 <div class="detail-badge discipline">&#127943; PLAT</div>
                 <div class="detail-badge prize">&#128176; 18300€</div>
                 <div class="detail-badge distance">&#128207; 1500m</div>
@@ -261,8 +261,9 @@
     }
     var proche=dep&&now>dep-20*60000&&now<dep+150*60000;
     if(!document.hidden&&now-e._lu>60000&&((!e._arr&&proche)||(e._arr&&!e._off&&now<dep+150*60000)))lire(e);
+    else if(!document.hidden&&!e._arr&&e._dz&&dep&&now<=dep-20*60000&&now-e._lu>300000)lire(e);
   }
-  els.forEach(function(e){if(e._dep&&Date.now()>e._dep-20*60000)lire(e);maj(e);});
+  els.forEach(function(e){e._dz=!!document.querySelector('.dz-pill[data-dz="'+e.getAttribute('data-cd')+'"]');if(e._dep&&(Date.now()>e._dep-20*60000||e._dz))lire(e);maj(e);});
   setInterval(function(){els.forEach(maj);},1000);
 })();
 </script>
