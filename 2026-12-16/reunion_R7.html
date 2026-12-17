@@ -45,7 +45,7 @@
         <div class="course-card" onclick="window.location.href='participants_R7C8.html'">
             <div class="course-header">
                 <div class="course-number">R7-C8</div>
-                <div class="course-time" data-cd="R7C8" data-src="pmu" data-jour="2026-12-16" data-h="20:45">&#128336; 20:45</div>
+                <div class="course-time" data-cd="R7C8" data-src="pmu" data-jour="2026-12-16" data-h="20:45" data-n="3">&#128336; 20:45</div>
                 
             </div>
             <div class="course-card-title">CLASICO TRESIETE (L)</div>
@@ -60,7 +60,7 @@
         <div class="course-card" onclick="window.location.href='participants_R7C9.html'">
             <div class="course-header">
                 <div class="course-number">R7-C9</div>
-                <div class="course-time" data-cd="R7C9" data-src="pmu" data-jour="2026-12-16" data-h="21:15">&#128336; 21:15</div>
+                <div class="course-time" data-cd="R7C9" data-src="pmu" data-jour="2026-12-16" data-h="21:15" data-n="3">&#128336; 21:15</div>
                 
             </div>
             <div class="course-card-title">PREMIO HOLE IN ONE 2018</div>
@@ -75,7 +75,7 @@
         <div class="course-card" onclick="window.location.href='participants_R7C10.html'">
             <div class="course-header">
                 <div class="course-number">R7-C10</div>
-                <div class="course-time" data-cd="R7C10" data-src="pmu" data-jour="2026-12-16" data-h="21:45">&#128336; 21:45</div>
+                <div class="course-time" data-cd="R7C10" data-src="pmu" data-jour="2026-12-16" data-h="21:45" data-n="3">&#128336; 21:45</div>
                 
             </div>
             <div class="course-card-title">PREMIO ORDAK DAN 2016</div>
@@ -90,7 +90,7 @@
         <div class="course-card" onclick="window.location.href='participants_R7C11.html'">
             <div class="course-header">
                 <div class="course-number">R7-C11</div>
-                <div class="course-time" data-cd="R7C11" data-src="pmu" data-jour="2026-12-16" data-h="22:15">&#128336; 22:15</div>
+                <div class="course-time" data-cd="R7C11" data-src="pmu" data-jour="2026-12-16" data-h="22:15" data-n="3">&#128336; 22:15</div>
                 
             </div>
             <div class="course-card-title">PREMIO ALMA DE ACERO 2014</div>
@@ -105,7 +105,7 @@
         <div class="course-card" onclick="window.location.href='participants_R7C12.html'">
             <div class="course-header">
                 <div class="course-number">R7-C12</div>
-                <div class="course-time" data-cd="R7C12" data-src="pmu" data-jour="2026-12-16" data-h="22:45">&#128336; 22:45</div>
+                <div class="course-time" data-cd="R7C12" data-src="pmu" data-jour="2026-12-16" data-h="22:45" data-n="3">&#128336; 22:45</div>
                 
             </div>
             <div class="course-card-title">PREMIO JOLLY GOOD 2019</div>
@@ -142,7 +142,7 @@
   }
   function maj(e){
     var now=Date.now(),dep=e._dep,btn=e.getAttribute('data-mode')==='btn',t,etat;
-    if(e._arr){etat='fin';t=btn?e._arr.slice(0,3).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,5).join(' - '));}
+    if(e._arr){etat='fin';var nA=+e.getAttribute('data-n')||(btn?3:5);t=btn?e._arr.slice(0,nA).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,nA).join(' - '));}
     else if(e._parti||(dep&&now>dep+3*60000)){etat='parti';t=btn?'partie':'🏁 Partie · arrivée en attente';}
     else if(dep&&dep-now<=60*60000&&dep-now>0){etat=(dep-now<=5*60000)?'vite':'bientot';t=btn?mmss(dep-now):('⏳ Départ dans '+mmss(dep-now));}
     else if(dep&&now>=dep){etat='vite';t=btn?'départ':'⏳ Départ imminent';}

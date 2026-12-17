@@ -45,7 +45,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C1.html'">
             <div class="course-header">
                 <div class="course-number">R4-C1</div>
-                <div class="course-time" data-cd="R4C1" data-src="pmu" data-jour="2026-12-16" data-h="15:04">&#128336; 15:04</div>
+                <div class="course-time" data-cd="R4C1" data-src="pmu" data-jour="2026-12-16" data-h="15:04" data-n="4">&#128336; 15:04</div>
                 
             </div>
             <div class="course-card-title">PRIX SQUARE HERVO</div>
@@ -60,7 +60,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C2.html'">
             <div class="course-header">
                 <div class="course-number">R4-C2</div>
-                <div class="course-time" data-cd="R4C2" data-src="pmu" data-jour="2026-12-16" data-h="15:42">&#128336; 15:42</div>
+                <div class="course-time" data-cd="R4C2" data-src="pmu" data-jour="2026-12-16" data-h="15:42" data-n="4">&#128336; 15:42</div>
                 
             </div>
             <div class="course-card-title">PRIX DE SAINT-NAZAIRE</div>
@@ -75,7 +75,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C3.html'">
             <div class="course-header">
                 <div class="course-number">R4-C3</div>
-                <div class="course-time" data-cd="R4C3" data-src="pmu" data-jour="2026-12-16" data-h="16:20">&#128336; 16:20</div>
+                <div class="course-time" data-cd="R4C3" data-src="pmu" data-jour="2026-12-16" data-h="16:20" data-n="4">&#128336; 16:20</div>
                 
             </div>
             <div class="course-card-title">PRIX BAR PMU LES COPAINS LA TURBALLE (PRIX PLACE DES OCEANES)</div>
@@ -90,7 +90,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C4.html'">
             <div class="course-header">
                 <div class="course-number">R4-C4</div>
-                <div class="course-time" data-cd="R4C4" data-src="pmu" data-jour="2026-12-16" data-h="16:55">&#128336; 16:55</div>
+                <div class="course-time" data-cd="R4C4" data-src="pmu" data-jour="2026-12-16" data-h="16:55" data-n="4">&#128336; 16:55</div>
                 
             </div>
             <div class="course-card-title">PRIX DES FORGES</div>
@@ -105,7 +105,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C5.html'">
             <div class="course-header">
                 <div class="course-number">R4-C5</div>
-                <div class="course-time" data-cd="R4C5" data-src="pmu" data-jour="2026-12-16" data-h="17:30">&#128336; 17:30</div>
+                <div class="course-time" data-cd="R4C5" data-src="pmu" data-jour="2026-12-16" data-h="17:30" data-n="4">&#128336; 17:30</div>
                 
             </div>
             <div class="course-card-title">PRIX LA P'TITE CASQUETTE LA TURBALLE (PRIX DU BOIS JOLI)</div>
@@ -120,7 +120,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C6.html'">
             <div class="course-header">
                 <div class="course-number">R4-C6</div>
-                <div class="course-time" data-cd="R4C6" data-src="pmu" data-jour="2026-12-16" data-h="18:00">&#128336; 18:00</div>
+                <div class="course-time" data-cd="R4C6" data-src="pmu" data-jour="2026-12-16" data-h="18:00" data-n="4">&#128336; 18:00</div>
                 
             </div>
             <div class="course-card-title">PRIX MACXENCE AUTOMOBILE (PRIX DE LA MEDIATHEQUE)</div>
@@ -135,7 +135,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C7.html'">
             <div class="course-header">
                 <div class="course-number">R4-C7</div>
-                <div class="course-time" data-cd="R4C7" data-src="pmu" data-jour="2026-12-16" data-h="18:30">&#128336; 18:30</div>
+                <div class="course-time" data-cd="R4C7" data-src="pmu" data-jour="2026-12-16" data-h="18:30" data-n="4">&#128336; 18:30</div>
                 
             </div>
             <div class="course-card-title">PRIX QUAI DES ARTS</div>
@@ -150,7 +150,7 @@
         <div class="course-card" onclick="window.location.href='participants_R4C8.html'">
             <div class="course-header">
                 <div class="course-number">R4-C8</div>
-                <div class="course-time" data-cd="R4C8" data-src="pmu" data-jour="2026-12-16" data-h="19:00">&#128336; 19:00</div>
+                <div class="course-time" data-cd="R4C8" data-src="pmu" data-jour="2026-12-16" data-h="19:00" data-n="4">&#128336; 19:00</div>
                 
             </div>
             <div class="course-card-title">PRIX DE LA LUDOTHEQUE</div>
@@ -187,7 +187,7 @@
   }
   function maj(e){
     var now=Date.now(),dep=e._dep,btn=e.getAttribute('data-mode')==='btn',t,etat;
-    if(e._arr){etat='fin';t=btn?e._arr.slice(0,3).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,5).join(' - '));}
+    if(e._arr){etat='fin';var nA=+e.getAttribute('data-n')||(btn?3:5);t=btn?e._arr.slice(0,nA).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,nA).join(' - '));}
     else if(e._parti||(dep&&now>dep+3*60000)){etat='parti';t=btn?'partie':'🏁 Partie · arrivée en attente';}
     else if(dep&&dep-now<=60*60000&&dep-now>0){etat=(dep-now<=5*60000)?'vite':'bientot';t=btn?mmss(dep-now):('⏳ Départ dans '+mmss(dep-now));}
     else if(dep&&now>=dep){etat='vite';t=btn?'départ':'⏳ Départ imminent';}
