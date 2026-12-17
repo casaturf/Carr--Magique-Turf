@@ -813,8 +813,26 @@ function duoHtml(L){if(!L||!L.length)return '';
     +'<span style="display:inline-flex;gap:4px">'+ch(d.t,i===0)+ch(d.p,i===0)+'</span>'
     +'<span style="color:#cfd8dc;font-size:12px">ligne '+d.lib+(i===0&&d.base?' · 2 en Base':'')+' · '+fc(d.ct)+' + '+fc(d.cq)+' = '+fc(Math.round(d.s*10)/10)+'</span>'+res(d)+'</div>';});
   h+='<div style="font-size:12px;color:#9fb3c8;margin-top:6px;line-height:1.6">Taux mesurés (France, cote du départ, 231 courses du 10/12 au 16/12) — <b style="color:#e0e0e0">N°1 seul</b> : couplé ≈ 10 % · dans les 3 ≈ 26 % · dans les 4 ≈ 38 % · dans les 5 ≈ 47 %'
-    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div>'+duoRed(L)+'</div>';
+    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div>'+duoRed(L)+duoComplet(L)+'</div>';
   return h;}
+function duoComplet(L){/* 17/12 : reducteur complet des duos conseilles : toutes les combinaisons des numeros des duos
+  (paires : a-b-x-reste ; groupes de 3 : a-b-c-x si 4 numeros ; tous ensemble : ...-x). 5 ou 6 numeros : paires + tous ensemble. */
+  if(!L||L.length<2)return '';var N=[];
+  L.forEach(function(d){[d.t,d.p].forEach(function(n){if(N.indexOf(n)<0)N.push(n);});});
+  var n=N.length;if(n<3)return '';
+  var reste=function(a){return N.filter(function(x){return a.indexOf(x)<0;});};
+  var G=[],P=[],T=[];
+  for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var r=reste([N[i],N[j]]);P.push(N[i]+'-'+N[j]+'-x-'+r.join('-'));}
+  G.push(['Toutes les paires',P]);
+  if(n===4){for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)T.push(N[a]+'-'+N[b]+'-'+N[c]+'-x');G.push(['Tous les groupes de 3',T]);}
+  G.push([n===3?'Les 3 ensemble':'Les '+n+' ensemble',[N.join('-')+'-x']]);
+  var tout=[];G.forEach(function(g){tout=tout.concat(g[1]);});
+  var ch=function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #2fb36b;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px;font-family:Consolas,monospace;color:#b9f6ca">'+t+'</span>';};
+  return '<div style="margin-top:8px;border-top:1px dashed #2fb36b;padding-top:7px"><b style="color:#69F0AE;font-size:13px">Réducteur complet</b> '
+    +'<span style="color:#9fb3c8;font-size:12px">· '+n+' numéros : '+N.join(' - ')+' · '+tout.length+' lignes</span> '
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'DUOC\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
+    +G.map(function(g){return '<div style="color:#9fb3c8;font-size:11.5px;margin:5px 0 2px">'+g[0]+' ('+g[1].length+')</div><div>'+g[1].map(ch).join('')+'</div>';}).join('')
+    +'<textarea id="DUOC" readonly style="display:none">'+tout.join('\n')+'</textarea></div>';}
 function duoRed(L){/* 16/12 : petit reducteur des duos conseilles : ligne k = duo k + x + le cheval du duo suivant (cyclique) absent du duo k + x */
   if(!L||L.length<2)return '';var R=[];
   L.forEach(function(d,i){var s=L[(i+1)%L.length],a=[d.t,d.p],c=[s.t,s.p].filter(function(n){return a.indexOf(n)<0;})[0];
