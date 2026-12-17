@@ -1332,7 +1332,9 @@ function gaDom(){if(!document.body)return;GA=gaCalc();
       p.replaceChild(f,nd);});}}
 var _aff0=afficher;afficher=function(){var r=_aff0.apply(this,arguments);try{gaDom();}catch(e){}return r;};
 setInterval(function(){try{gaDom();}catch(e){}},5000);
-/* 17/12 : carte "Difficulte de la course" (juste sous les Duos conseilles) - indice = part du favori d'apres les cotes PMU du moment */
+/* 17/12 : carte "Difficulte de la course" (juste sous les Duos conseilles).
+   v2 : badge ABSOLU d'apres le taux attendu "5 premiers dans le Top 8" (>=45 % Facile, >=25 % Moyenne, sinon Difficile ; 8 partants ou moins = Facile)
+   + force du favori (solide / moyen / fragile) = niveau relatif a la discipline et au nombre de partants, d'apres les cotes PMU du moment */
 function diffHtml(L){var Z=D.dz;
   if(!Z||!Z.g||D.zone!=='FRA')return '';
   var v=(L||[]).filter(function(o){return !o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>1;});
@@ -1340,22 +1342,27 @@ function diffHtml(L){var Z=D.dz;
   var n=v.length,pb=n<=8?'<=8':(n<=11?'9-11':(n<=14?'12-14':'15+')),s=(Z.s||{})[pb];if(!s)return '';
   var su=0,mx=0,fav=null;v.forEach(function(o){var i=1/o.cp;su+=i;if(i>mx){mx=i;fav=o;}});
   var pm=mx/su,niv=pm>=s[1]?'F':(pm>=s[0]?'M':'D');
-  var LB={F:['🟢 Facile','#69f0ae','#0f2e14','#2e7d32'],M:['🟠 Moyenne','#ffca28','#33270a','#8d6e00'],D:['🔴 Difficile','#ff8a80','#3a1010','#b71c1c']};
   var T=function(k){return (Z.t||{})[pb+'|'+k]||null;},t=T(niv)||{},pc=function(x){return x==null?'—':x+' %';};
+  var ab=pb==='<=8'?'F':(t.t8==null?niv:(t.t8>=45?'F':(t.t8>=25?'M':'D')));
+  var LB={F:['🟢 Facile','#69f0ae','#0f2e14','#2e7d32'],M:['🟠 Moyenne','#ffca28','#33270a','#8d6e00'],D:['🔴 Difficile','#ff8a80','#3a1010','#b71c1c']};
+  var FV={F:['🟢 solide','#69f0ae'],M:['🟠 moyen','#ffca28'],D:['🔴 fragile','#ff8a80']};
+  var TR={'<=8':'de 8 partants ou moins','9-11':'de 9 à 11 partants','12-14':'de 12 à 14 partants','15+':'de 15 partants et plus'};
+  var GR={TROT:'trot',PLAT:'plat',OBSTACLE:'obstacle'};
   var st=[['Le favori gagne',t.g],['Le favori est placé',t.p]];
   if(n>=11){st.push(['Les 5 premiers dans le Top 8',t.t8]);st.push(['Les 5 premiers dans le Top 10',t.t10]);}
   else if(n>=9){st.push(['Les 4 premiers dans le Top 6',t.t6]);st.push(['Les 5 premiers dans le Top 8',t.t8]);}
   else st.push(['Les 4 premiers dans le Top 6',t.t6]);
-  var dis=String((D.infos||{}).discipline||''),cle=n>=9?'t8':'t6',lab=n>=9?'Top 8':'Top 6';
-  var h='<div style="margin:0;border:1px solid '+LB[niv][3]+';border-radius:12px;padding:10px 12px;background:#101722;max-width:440px">'
+  var dis=String((D.infos||{}).discipline||''),cle=n>=9?'t8':'t6',lab=n>=9?'Top 8':'Top 6 (4 premiers)';
+  var h='<div style="margin:0;border:1px solid '+LB[ab][3]+';border-radius:12px;padding:10px 12px;background:#101722;max-width:440px">'
     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#FFD700;font-size:15px">🎯 Difficulté de la course</b>'
-    +'<span style="font-weight:bold;font-size:13px;padding:3px 10px;border-radius:20px;background:'+LB[niv][2]+';color:'+LB[niv][1]+';border:1px solid '+LB[niv][3]+'">'+LB[niv][0]+'</span></div>'
+    +'<span style="font-weight:bold;font-size:13px;padding:3px 10px;border-radius:20px;background:'+LB[ab][2]+';color:'+LB[ab][1]+';border:1px solid '+LB[ab][3]+'">'+LB[ab][0]+'</span></div>'
     +'<div style="font-size:12.5px;color:#9fb3c8;margin:4px 0 8px">'+esc(dis)+(dis?' · ':'')+n+' partants · favori n°'+fav.num+' à '+fc(fav.cp)+' · mis à jour en direct</div>'
     +'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">'
     +st.map(function(x){return '<div style="background:#0b111a;border:1px solid #2b3240;border-radius:10px;padding:6px 9px"><div style="font-size:11.5px;color:#9fb3c8">'+x[0]+'</div><div style="font-size:19px;font-weight:bold;color:#fff">'+pc(x[1])+'</div></div>';}).join('')
-    +'</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px">'
-    +['F','M','D'].map(function(k){var q=T(k)||{};return '<div style="text-align:center;font-size:11.5px;border-radius:8px;padding:5px 3px;background:'+LB[k][2]+';color:'+LB[k][1]+(k===niv?';outline:2px solid '+LB[k][3]:'')+'">'+LB[k][0]+'<br>'+lab+' : '+pc(q[cle])+'</div>';}).join('')
-    +'</div><div style="font-size:11.5px;color:#78909c;margin-top:6px">Taux mesurés sur les courses françaises de même discipline et de même nombre de partants (12 derniers mois).</div></div>';
+    +'</div><div style="margin-top:8px;font-size:15px;color:#e0e0e0;background:#0b111a;border:1px dashed #2b3240;border-radius:8px;padding:7px 10px">'
+    +'Favori : <b style="color:'+FV[niv][1]+'">'+FV[niv][0]+'</b> pour une course de '+(GR[Z.g]||'')+' '+TR[pb]
+    +'<br><span style="color:#b0bec5;font-size:13px">'+lab+' selon la force du favori : '+['F','M','D'].map(function(k){var q=T(k)||{};return (k===niv?'<b style="color:#e0e0e0">':'')+FV[k][0].split(' ')[1]+' '+pc(q[cle])+(k===niv?'</b>':'');}).join(' · ')+'</span></div>'
+    +'<div style="font-size:11.5px;color:#78909c;margin-top:6px">Échelle du badge (5 premiers dans le Top 8) : 🟢 Facile ≥ 45 % · 🟠 Moyenne 25 à 45 % · 🔴 Difficile &lt; 25 % (8 partants ou moins : Facile). Taux mesurés sur les courses françaises de même discipline et de même nombre de partants (12 derniers mois).</div></div>';
   return h;}
 function afficher(){if(D.verrou)return;
   var R=lignes(),P=R.P,E=R.E,fav=P.slice().sort(par('cp'))[0];
