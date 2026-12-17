@@ -36,6 +36,11 @@
   var L='https://cmt-live.casaturf007.workers.dev/live/';
   var els=[].slice.call(document.querySelectorAll('[data-cd]'));if(!els.length)return;
   function pad(n){return (n<10?'0':'')+n;}
+  function dz(code,c){var p=document.querySelector('.dz-pill[data-dz="'+code+'"]');if(!p)return;
+    var v=[],k;for(k in c){var x=c[k];if(x&&x[3]!==0&&+x[0]>1)v.push(+x[0]);}if(v.length<4)return;
+    var s=0,m=0;v.forEach(function(q){var i=1/q;s+=i;if(i>m)m=i;});var pm=m/s,s1=+p.getAttribute('data-s1'),s2=+p.getAttribute('data-s2');
+    var L=pm>=s2?['\uD83D\uDFE2 Facile','dz-f']:(pm>=s1?['\uD83D\uDFE0 Moyenne','dz-m']:['\uD83D\uDD34 Difficile','dz-d']);
+    if(p.textContent!==L[0]){p.textContent=L[0];p.className='dz-pill '+L[1];}}
   function mmss(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return (h?h+':'+pad(m):m)+':'+pad(s);}
   els.forEach(function(e){
     var j=e.getAttribute('data-jour')||'',h=e.getAttribute('data-h')||'';var m=/(\d{1,2}):(\d{2})/.exec(h),p=j.split('-');
@@ -47,6 +52,7 @@
     fetch(L+e.getAttribute('data-src')+'/'+e.getAttribute('data-jour')+'/'+e.getAttribute('data-cd')+'.json?m='+Math.floor(Date.now()/30000),{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;}).then(function(d){
         if(!d||d.absent)return;
+        if(d.c){try{dz(e.getAttribute('data-cd'),d.c);}catch(x){}}
         if(d.t)e._dep=Number(d.t);
         var st=String(d.statut||'');
         if(d.arr&&d.arr.length){e._arr=d.arr;e._off=!!d.off;}
