@@ -40,7 +40,7 @@
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; padding:0 10px;">
             <a href="participants_R2C1.html" style="display:inline-block; background:#1A1A1A; color:#00B4D8; border:2px solid #00B4D8; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:16px; text-decoration:none; transition:all 0.3s ease; min-width:52px; text-align:center;" onmouseover="this.style.background='#00B4D8';this.style.color='#000000';" onmouseout="this.style.background='#1A1A1A';this.style.color='#00B4D8';">C1</a><a href="participants_R2C2.html" style="display:inline-block; background:#1A1A1A; color:#00B4D8; border:2px solid #00B4D8; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:16px; text-decoration:none; transition:all 0.3s ease; min-width:52px; text-align:center;" onmouseover="this.style.background='#00B4D8';this.style.color='#000000';" onmouseout="this.style.background='#1A1A1A';this.style.color='#00B4D8';">C2</a><a href="participants_R2C3.html" style="display:inline-block; background:#1A1A1A; color:#00B4D8; border:2px solid #00B4D8; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:16px; text-decoration:none; transition:all 0.3s ease; min-width:52px; text-align:center;" onmouseover="this.style.background='#00B4D8';this.style.color='#000000';" onmouseout="this.style.background='#1A1A1A';this.style.color='#00B4D8';">C3</a><a href="participants_R2C5.html" style="display:inline-block; background:#1A1A1A; color:#00B4D8; border:2px solid #00B4D8; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:16px; text-decoration:none; transition:all 0.3s ease; min-width:52px; text-align:center;" onmouseover="this.style.background='#00B4D8';this.style.color='#000000';" onmouseout="this.style.background='#1A1A1A';this.style.color='#00B4D8';">C5</a>
         </div>
-        
+        <p style="color:#9fb3c8;font-size:12px;margin:10px 0 0;">🟢 Facile · 🟠 Moyenne · 🔴 Difficile — difficulté de la course · favori solide / moyen / fragile pour ce type de course</p>
     </div>
     <div class="courses-list">
         <div class="course-card" onclick="window.location.href='participants_R2C1.html'">
@@ -51,7 +51,7 @@
             </div>
             <div class="course-card-title">PRIX CYBORG</div>
             <div class="course-details">
-                
+                <span class="dz-pill dz-f" data-dz="R2C1" data-s1="0.308" data-s2="0.398" data-a="FFF">🟢 Facile</span><span class="dz-fav" data-dzf="R2C1">favori 🟠 moyen</span>
                 <div class="detail-badge discipline">&#127943; HAIE</div>
                 <div class="detail-badge prize">&#128176; 45000€</div>
                 <div class="detail-badge distance">&#128207; 3500m</div>
@@ -121,6 +121,12 @@
  .courses-list .course-time{order:-1;width:100%;text-align:center;box-sizing:border-box}
  .courses-list .course-card{padding:12px 12px}
 }
+</style><style>
+.dz-pill{display:inline-block;font-size:13px;font-weight:bold;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.dz-f{background:#0f2e14;color:#69f0ae;border:1px solid #2e7d32}
+.dz-m{background:#33270a;color:#ffca28;border:1px solid #8d6e00}
+.dz-d{background:#3a1010;color:#ff8a80;border:1px solid #b71c1c}
+.dz-fav{display:inline-block;font-size:14px;font-weight:bold;padding:4px 10px;border-radius:20px;white-space:nowrap;background:#0b111a;border:1px solid #2b3240;color:#e0e0e0}
 </style><script>
 (function(){
   var L='https://cmt-live.casaturf007.workers.dev/live/';
