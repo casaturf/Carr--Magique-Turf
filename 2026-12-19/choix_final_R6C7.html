@@ -1037,6 +1037,25 @@ function n13Calc(P){var PCR=pcSE(),NT=ncmNotes(P),n13=NT.slice(0,13).map(functio
   [2,1,0].forEach(function(i){while(tot>12&&kk[i].length){cut.unshift(kk[i].pop());tot--;}});
   while(tot>12&&repC.length){cut.unshift(repC.pop());tot--;}
   return {PCR:PCR,n13:n13,p13:p13,hors:NT.slice(13).map(function(t){return t.o.num;}),ords:ords,kk:kk,cut:cut,fin:kk[0].concat(kk[1],kk[2]),rep:rep,repC:repC,sgO:sgO,sgAll:sgAll,sgK:sgK,sgCut:sgCut,tot:tot};}
+/* 19/12 : numeros en chute (cote en baisse) par source PMU / Sorec / ZEturf - version A (plus forte baisse) et B (cote actuelle) */
+function chuteHtml(P){var SRC=[['Sorec','es','cs','#c62828','#ff6b6b'],['PMU','ep','cp','#1565c0','#64b5f6'],['ZEturf','ez','cz','#2e7d32','#81c784']];
+  var L=(P||[]).filter(function(o){return !o.np;}),dn=function(o,k){var v=o[k];return v!=null&&v===v&&v*100<=-0.05;};
+  var G={};SRC.forEach(function(s){G[s[0]]=L.filter(function(o){return dn(o,s[1]);});});
+  if(!SRC.some(function(s){return G[s[0]].length;}))return '';
+  var n3={};L.forEach(function(o){if(SRC.every(function(s){return dn(o,s[1]);}))n3[o.num]=1;});
+  var chip=function(o,s){return '<span style="display:inline-flex;flex-direction:column;align-items:center"><span style="width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;background:'+s[3]+(n3[o.num]?';box-shadow:0 0 0 2px #FFD700':'')+'">'+o.num+'</span><span style="font-size:9.5px;color:#00e676">'+Math.round(o[s[1]]*100)+'</span></span>';};
+  var cx=[],col=function(tit,tri,cle){var h='<div style="background:#0b161a;border:1px solid #1d3a40;border-radius:8px;padding:6px 7px;flex:1 1 230px;min-width:0"><div style="font-size:11px;color:#9fb3c8;margin-bottom:4px">'+tit+'</div>';
+    SRC.forEach(function(s,i){var a=G[s[0]].slice().sort(function(x,y){return tri(x,y,s);});cx.push(cle+' '+s[0]+' : '+(a.length?a.map(function(o){return o.num;}).join('-'):'—'));
+      h+='<div style="display:flex;align-items:flex-start;gap:6px;padding:4px 0'+(i?';border-top:1px dashed #20343a':'')+'"><div style="min-width:44px;font-size:11.5px;font-weight:bold;padding-top:6px;color:'+s[4]+'">'+s[0]+'</div><div style="display:flex;flex-wrap:wrap;gap:4px">'
+        +(a.length?a.map(function(o){return chip(o,s);}).join(''):'<span class="z" style="font-size:12px;padding-top:6px">—</span>')+'</div></div>';});
+    return h+'</div>';};
+  var A=col('A · par chute la plus forte',function(x,y,s){return (x[s[1]]-y[s[1]])||(x.num-y.num);},'A'),
+      B=col('B · par cote actuelle',function(x,y,s){var a=x[s[2]],b=y[s[2]];return ((a==null?999:a)-(b==null?999:b))||(x.num-y.num);},'B');
+  return '<div style="border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b style="color:#FFD700;font-size:13px">📉 Numéros en chute (évolution de cote)</b>'
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'CHUTEC\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button></div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:10px">'+A+B+'</div>'
+    +'<div style="font-size:10.5px;color:#78909c;margin-top:6px">Chiffre sous le numéro = baisse de la cote en % (PMU : depuis la cote du matin · Sorec : depuis la cote d\'ouverture · ZEturf : depuis la cote de référence). Cerclé d\'or = en chute sur les 3 sources. Cote stable (0 %) non retenue. Mis à jour en direct.</div>'
+    +'<textarea id="CHUTEC" readonly style="display:none">'+cx.join('\n')+'</textarea></div>';}
 function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
   var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;background:#ffd54f;color:#1a1a1a;'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var n13=Q.n13,hors=Q.hors,kk=Q.kk,cut=Q.cut,ords=Q.ords;
@@ -1065,6 +1084,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
       +hS.map(function(o){return hRow(o,'c');}).join('')+'</div>';}
   t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px;margin-bottom:8px">'+cols+'</div>';
   t+='<div style="font-size:11.5px;color:#9fb3c8;margin:4px 0 12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);line-height:1.5"><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#00e676"></span> à garder : Base chance ≥ 12 % · 1ère chance ≥ 10 % et score ≥ +2 · Couvrir chance ≥ 6 % et total évol &lt; +10 · Base avis positif · Couvrir en Consensus baisse &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#ff5252"></span> signe d\'élimination : chance &lt; 2 % · total évol ≥ +23 · ❌ ≥ 3 (Base) ou ≥ 4 (1ère, Couvrir) · 1ère : score ≤ −2 · Base : total évol ≥ +10 ou ✅ 0 · 1ère et Couvrir : ferré alors que la majorité est D4, ou avis négatif · Base : chance 8 à 12 % et Consensus hausse · calculé sans écarts · C↓ / C↑ / Div. = mouvement des cotes (change jusqu\'au départ) · étiquettes D4 / DA / DP / prot. / ferré et avis +/− = déclarés au PMU (en Base, ferré et avis − restent une information)</div>';
+  try{t+=chuteHtml(P);}catch(e){}
   var fin=Q.fin,rep=Q.rep,repC=Q.repC,sgK=Q.sgK,ret=cut.concat(Q.sgCut);
   /* 09/12 : sous-notes (10e et plus dans la Note avec signes forts) et Liste finale renforcee (9 premiers de la Liste + sous-notes + suite de la Liste, 12 max) */
   var SN={},LFr=null;try{var LN0=ncmNotes(P).map(function(t){return t.o.num;}),RN={},RCH={},PO={};LN0.forEach(function(n,i){RN[n]=i+1;});P.forEach(function(o){PO[o.num]=o;});
