@@ -99,7 +99,14 @@ body {
         <div class="section">
             <h2 class="section-title">&#128202; Indicateurs Analysés</h2>
             <p>Notre système évalue chaque partant à travers une combinaison d'indicateurs de marché collectés en temps réel. Ces indicateurs incluent notamment l'analyse des volumes de paris, les tendances des cotes, et le comportement du marché dans les heures précédant le départ.</p>
+            <p>Les cotes sont suivies sur <strong>plusieurs marchés de paris</strong> en parallèle : un cheval dont la cote baisse sur plusieurs marchés à la fois envoie un signal plus fort qu'une baisse isolée.</p>
             <p>Chaque indicateur est pondéré selon son importance relative et la proximité du départ. Les analyses deviennent de plus en plus fiables à mesure que le départ approche, car les données de marché se consolident.</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">&#127919; Difficulté de la Course</h2>
+            <p>Chaque course reçoit un <strong>badge de difficulté</strong> : &#128994; Facile · &#128992; Moyenne · &#128308; Difficile. Il est calculé à partir de la force du favori et du nombre de partants, comparés aux courses de même discipline et de même taille sur les 12 derniers mois.</p>
+            <p>La force du favori (<strong>solide / moyen / fragile</strong>) est recalculée <strong>en direct</strong> avec les cotes jusqu'au départ : elle peut donc changer si le marché bouge.</p>
         </div>
 
         <div class="section">
@@ -141,13 +148,18 @@ body {
                     <h4>&#128176; Formule RAPPORTS</h4>
                     <p>Inclut des outsiders ORANGE pour viser des rapports plus élevés. Risque accru mais potentiel de gains importants sur les Tiercé, Quarté et Quinté+.</p>
                 </div>
+                <div class="formule-card champ">
+                    <h4>&#129309; Duos &amp; Réducteurs</h4>
+                    <p>Les duos conseillés sont déclinés en réducteurs prêts à jouer (petit réducteur et réducteur complet de toutes les combinaisons), avec un bouton pour les copier.</p>
+                </div>
             </div>
         </div>
 
         <div class="section">
             <h2 class="section-title">&#9201; Mise à Jour en Temps Réel</h2>
-            <p>Notre système collecte les données <strong>toutes les 15 minutes</strong> de 5h00 à 23h45. Cela signifie que nos recommandations évoluent au fil de la journée pour refléter les dernières informations du marché.</p>
-            <p>Les analyses sont <strong>figées quelques minutes avant le départ</strong> de chaque course pour capturer l'état final du marché. C'est le classement le plus proche du départ qui est affiché sur le site et utilisé pour les formules de jeu.</p>
+            <p>Notre système démarre <strong>dès 3 h du matin</strong> et refait ses analyses environ <strong>toutes les 20 minutes</strong> jusqu'au soir. Nos recommandations évoluent donc au fil de la journée pour refléter les dernières informations du marché.</p>
+            <p>En plus de ces cycles, les pages sont <strong>mises à jour en direct, minute par minute</strong> : cotes et leur évolution, décompte avant le départ, arrivée provisoire puis officielle, et <strong>rapports définitifs</strong> dès qu'ils sont publiés.</p>
+            <p>L'analyse finale de chaque course est faite <strong>environ 25 minutes avant le départ</strong>, puis les indicateurs de marché continuent d'être actualisés en direct jusqu'au départ.</p>
             <div class="highlight-box">
                 <p>&#128161; Conseil : Consultez les recommandations au plus près du départ pour bénéficier des analyses les plus actualisées.</p>
             </div>
