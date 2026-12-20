@@ -75,6 +75,7 @@ input.cbe{cursor:pointer;accent-color:#ff9800;margin-right:4px}
 .crml .crmn{margin-top:0}.crmn.pt .crmb{min-width:30px;height:30px;font-size:15px}
 .crm0{margin-top:8px;font-size:12px;color:#bdbdbd}.crms{display:inline-block;min-width:22px;padding:1px 5px;margin:0 3px;border-radius:10px;background:#3a3420;color:#ffd54f;text-align:center;font-weight:bold}
 .crms.ec{background:#ff9800;color:#3e2000;text-decoration:line-through}
+.gA{background:#37474f!important;color:#90a4ae!important;text-decoration:line-through!important;box-shadow:none!important;border-color:#546e7a!important}.gAt{color:#90a4ae!important;text-decoration:line-through}.gAw{color:#90a4ae;text-decoration:line-through}
 .ncmflex{display:flex;gap:18px;flex-wrap:wrap;padding:8px 14px;align-items:flex-start}.ncmtab{flex:1 1 1000px;overflow-x:auto}.ncmtab th{background:#00acc1;color:#fff;font-size:11px;padding:5px 6px;white-space:nowrap}.ncmtab td{white-space:nowrap}.ncmtab table{width:100%;border-collapse:collapse}
 .ncmtab td{padding:5px 8px;border-bottom:1px solid #222}.ncmrad{flex:0 1 400px;text-align:center;margin:0 auto}#NCM tr.ncml{cursor:pointer}#NCM tr.ncml:hover td{background-color:#1c2433}
 #NCM tr.sel td{box-shadow:inset 0 2px 0 #ffd54f,inset 0 -2px 0 #ffd54f}
@@ -284,6 +285,7 @@ document.getElementById('cfcode').addEventListener('keydown',function(e){if(e.ke
  <div class="carte top"><h2>📶 Top variations</h2><table id="tTOP"></table></div>
 </div>
 <div class="carte ncm" id="NCMC" style="margin-top:12px;display:none"><h2>⭐ Note Carré Magique Turf</h2><div id="NCM"></div></div>
+<div id="RAPL"></div>
 <div class="carte rep" style="margin-top:12px"><h2>💡 Repères (information)</h2><div class="rep2" id="REP2"><div class="rc" id="RC1"><div id="REP"></div><div id="SL_CR1"></div></div><div class="rc" id="RC2"><div id="SL_CR2"></div><div id="SL_CG"></div><div class="bandeau bh bf" id="BAN"><img src="data:image/jpeg;base64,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" alt="CMT"><span>Les dernières cotes PMU et Sorec au service de votre choix final.</span></div></div></div><div id="CRM"></div></div>
 <div class="carte rep vei" style="margin-top:12px"><h2>🌙 Prono veille (sans cotes)</h2><div id="VEI"></div></div>
 <div class="carte fiche" style="margin-top:12px"><h2>📋 Tableau complet par cheval <button id="btnTri" type="button">Tri global : désactivé</button></h2><div class="wrap"><table id="tFIC"></table></div></div>
@@ -343,7 +345,7 @@ document.getElementById('cfcode').addEventListener('keydown',function(e){if(e.ke
   <div class="footer-copy">© 2026 Carré Magique Turf - Tous droits réservés</div>
 </footer>
 <script>
-var D={"date": "2026-12-10", "code": "R5C10", "chevaux": [], "infos": {"heure": "22:15", "discipline": "PLAT", "distance": "1000m", "allocation": "1363€", "partants": "11 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "GERSON PEREDA 🔥🔥🔥🔥🔥", "", ""], [2, "", "PIERO IGNACIO REYES PODESTA 🔥🔥", "", ""], [3, "", "REINALDO ALFONSO LOYOLA 🔥🔥", "", ""], [4, "", "LUIS EDUARDO ROJAS ARANGUREN 🔥🔥🔥🔥", "", ""], [5, "", "IVAN CARCAMO 🔥🔥🔥🔥🔥", "", ""], [6, "", "ANANIAS PEREDA 🔥🔥🔥", "", ""], [7, "", "ROBERT BENAVIDES", "", ""], [8, "", "VICENTE ALEXANDER MARDONES GONZA 🔥🔥🔥🔥🔥", "", ""], [9, "", "ANDRES VEGA PEREZ JANS 🔥🔥🔥", "", ""], [10, "", "CRISTIAN ALEJANDRO MUNOZ ROJAS 🔥🔥🔥🔥", "", ""], [11, "", "JOSE MANUEL MOYA SEPULVEDA 🔥🔥🔥🔥🔥", "", ""]], "zone": "ETR", "verrou": true};
+var D={"date": "2026-12-10", "code": "R5C10", "chevaux": [], "infos": {"heure": "22:15", "discipline": "PLAT", "distance": "1000m", "allocation": "1363€", "partants": "11 partants"}, "marches": ["pmu", "sorec"], "veille": null, "zaff": true, "prog": {"1": [1], "2": [1], "3": [1], "4": [1], "5": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "6": [1]}, "variante": "site", "zdep": null, "site": true, "alertes": [], "fiche": [], "sorecOnly": [["R27", "🌍", "chelmsford city"], ["R25", "🌍", "dayton raceway"], ["R20", "🌍", "dover downs harness"], ["R13", "🌍", "BELMONT PARK"], ["R9", "🇲🇦", "Meknes"]], "arrivee": [], "nc": null, "bpf": null, "bpfp": null, "pt": [[1, "", "GERSON PEREDA 🔥🔥🔥🔥🔥", "", ""], [2, "", "PIERO IGNACIO REYES PODESTA 🔥🔥", "", ""], [3, "", "REINALDO ALFONSO LOYOLA 🔥🔥", "", ""], [4, "", "LUIS EDUARDO ROJAS ARANGUREN 🔥🔥🔥🔥", "", ""], [5, "", "IVAN CARCAMO 🔥🔥🔥🔥🔥", "", ""], [6, "", "ANANIAS PEREDA 🔥🔥🔥", "", ""], [7, "", "ROBERT BENAVIDES", "", ""], [8, "", "VICENTE ALEXANDER MARDONES GONZA 🔥🔥🔥🔥🔥", "", ""], [9, "", "ANDRES VEGA PEREZ JANS 🔥🔥🔥", "", ""], [10, "", "CRISTIAN ALEJANDRO MUNOZ ROJAS 🔥🔥🔥🔥", "", ""], [11, "", "JOSE MANUEL MOYA SEPULVEDA 🔥🔥🔥🔥🔥", "", ""]], "zone": "ETR", "dz": {"g": "PLAT", "s": {"<=8": [0.3088, 0.414], "15+": [0.1722, 0.2138], "12-14": [0.1969, 0.2506], "9-11": [0.2396, 0.3069]}, "t": {"<=8|F": {"n": 314, "g": 55, "p": 89, "t6": 72, "t8": null, "t10": null}, "<=8|M": {"n": 376, "g": 35, "p": 76, "t6": 66, "t8": null, "t10": null}, "<=8|D": {"n": 290, "g": 25, "p": 67, "t6": 65, "t8": null, "t10": null}, "15+|F": {"n": 269, "g": 31, "p": 55, "t6": 12, "t8": 16, "t10": 35}, "15+|M": {"n": 282, "g": 23, "p": 47, "t6": 13, "t8": 15, "t10": 38}, "15+|D": {"n": 248, "g": 18, "p": 46, "t6": 8, "t8": 12, "t10": 31}, "12-14|F": {"n": 354, "g": 34, "p": 68, "t6": 21, "t8": 32, "t10": 62}, "12-14|M": {"n": 376, "g": 22, "p": 52, "t6": 15, "t8": 24, "t10": 60}, "12-14|D": {"n": 306, "g": 19, "p": 46, "t6": 14, "t8": 25, "t10": 50}, "9-11|F": {"n": 449, "g": 40, "p": 75, "t6": 48, "t8": 69, "t10": 87}, "9-11|M": {"n": 414, "g": 29, "p": 65, "t6": 40, "t8": 66, "t10": 89}, "9-11|D": {"n": 360, "g": 21, "p": 50, "t6": 30, "t8": 59, "t10": 85}}}, "ppt": {"p4": [0.7411, 0.6458, 0.5793, 0.4911, 0.4084, 0.3475, 0.2843, 0.2281, 0.1662, 0.1395, 0.1078, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965, 0.0965], "c4": [["3A 1B", 37], ["2A 2B", 26], ["2A 1B 1C", 12], ["4A", 7], ["3A 1C", 5]], "c5": [["3A 2B", 35], ["4A 1B", 19], ["3A 1B 1C", 14], ["2A 2B 1C", 11], ["2A 3B", 11]], "n": 6296}, "verrou": true};
 var LIVE="https://cmt-live.casaturf007.workers.dev/live/",FIGE=30*60000,CLOTURE_AVANT=2*60000,SEUIL=0.05,timer=null,fini=false,partiA=null,pmu=null,sorec=null,zet=null,zetOk=null,ZURL="";
 function f1(x){return (Math.round(x*10)/10).toFixed(1);}
 function fc(x){if(x==null)return'—';var r=Math.round(x*100)/100;return r%1===0?String(r):(r>=100?r.toFixed(1):r.toFixed(2).replace(/0$/,''));}
@@ -510,12 +512,13 @@ function clsHtml(P,E){
       return (a.length?a.join(' - '):'—')+(x.length?' <span class="ncx">'+x.join(' - ')+'</span>':'');};
     if(D.nc)h+='<div class="ncl"><div class="crmlt cc">📊 Classement</div><div class="ncr">'+[['⭐ Top 3 - Favoris',RC.t3,'#4CAF50',1],['⭐ Top 5',RC.t5,'#00B4D8',1],['⭐ Top 8 - Sélection',RC.t8,'#FFD700',1],['⚠ Outsiders à surveiller',RC.out,'#FFEB9C',0],['❌ Pièges à éviter',RC.pie,'#FF6B6B',0]]
       .map(function(x){return '<div class="ncb" style="border-left-color:'+x[2]+'"><div class="nct" style="color:'+x[2]+'">'+x[0]+'</div><div class="ncv">'+lstN(x[1],x[3])+'</div></div>';}).join('')+'</div></div>';
+    var DUL=[],DUK={};try{DUL=duoCalc(P,E);DUL.forEach(function(d,i){DUK[Math.min(d.t,d.p)+'-'+Math.max(d.t,d.p)]=i+1;});}catch(e){DUL=[];}
     var tbN=function(rg,b,lab,col,bg,tc){if(!b||!b.l||!b.l.length)return '';
       var ccA=(NC.cc||[]).filter(function(n){return n===0||!EXn[n];}),hd=ccA.filter(function(n){return n>0;}),t=b.t,k=b.l,x=[];
       if(nEX&&NC.cc&&NC.cc.length&&hd.length>rg){t=hd[rg];var skip=hd.slice(0,rg+1);k=ccA.filter(function(n){return skip.indexOf(n)<0;}).slice(0,b.l.length);
         x=b.l.concat([b.t]).filter(function(n){return n!==0&&EXn[n];}).filter(function(n,i,a){return a.indexOf(n)===i;});}
       else if(nEX){k=b.l.filter(function(n){return n===0||!EXn[n];});x=b.l.filter(function(n){return n!==0&&EXn[n];});}
-      var ligne=function(n,ex){return '<tr'+(ex?' class="ex"':'')+'><td class="r">'+t+'</td><td class="c">-</td><td>'+n+'</td><td class="x">-x-x-x</td></tr>';};
+      var ligne=function(n,ex){var dk=DUK[Math.min(t,n)+'-'+Math.max(t,n)];return '<tr'+(ex?' class="ex"':'')+(dk&&!ex?' style="outline:2px solid #FFD54F;outline-offset:-2px" title="Duo conseillé n°'+dk+'"':'')+'><td class="r">'+t+'</td><td class="c">-</td><td>'+n+'</td><td class="x">-x-x-x</td></tr>';};
       return '<div class="nck" style="border-color:'+col+';background:'+bg+'"><div class="nct" style="color:'+tc+'">'+lab+' — tête '+t+(t!==b.t&&EXn[b.t]?' <span class="ncx">'+b.t+'</span>':'')+'</div><table>'
         +k.map(function(n){return ligne(n,0);}).join('')+x.map(function(n){return ligne(n,1);}).join('')+'</table></div>';};
     var ccK=(NC.cc||[]).filter(function(n){return n===0||!EXn[n];}),ccX=(NC.cc||[]).filter(function(n){return n!==0&&EXn[n];});
@@ -526,7 +529,7 @@ function clsHtml(P,E){
     h+='<div class="ncl"><div class="crmlt cc">'+(D.nc?'🔑 Numéros clés':'📎 Participants')+'</div><div class="ncg"><div style="display:flex;flex-direction:column;gap:12px;align-self:flex-start;flex:0 0 auto"><div class="ncg">'+tbN(0,NC.ba,'🔵 BASE A','#1565C0','#0D47A1','#90CAF9')+tbN(1,NC.bb,'🟡 BASE B','#F9A825','#1A1A2E','#F9A825')
       +(NC.cc&&NC.cc.length?'<div class="nck" style="border-color:#555;background:#1A1A2E;padding:8px 5px;min-width:0" title="Classement complet"><div class="nct" style="color:#aaa;text-align:center;line-height:1.25">📋<br><span style="font-size:10px">Class.</span></div><table class="cc">'
         +ccK.map(function(n){return '<tr><td class="m">'+n+'</td></tr>';}).join('')+ccX.map(function(n){return '<tr class="ex"><td class="m">'+n+'</td></tr>';}).join('')+'</table></div>':'')
-      +'</div></div>'+D13+DBP
+      +'</div>'+(D.nc?duoHtml(DUL):'')+(function(){try{return diffHtml(P.concat(E||[]));}catch(e){return '';}})()+'</div>'+D13+DBP
       +(PT.length?'<div class="nck ncp" style="border-color:#00B4D8;background:#0D1B2A"><div class="nct" style="color:#00B4D8">📎 PARTICIPANTS</div><table><tr><th title="Cocher pour écarter">✓ N°</th><th>Cheval</th><th>Jockey</th><th>Entraîneur</th><th>Musique</th><th>Cote PMU</th><th>Sorec</th><th>Total évol</th></tr>'
         +ptK.map(function(p){return ligP(p,0);}).join('')+ptX.map(function(p){return ligP(p,1);}).join('')+'</table></div>':'')+detNoteC(P,E)
       +'</div>'+(nEX?'<div class="crlgu">🔵 Base · 🟡 1ère chance · ⚪ À couvrir (gris) (carte 🧩 Note 13, sans écart). Orange barré = écarté (passé à droite / en bas, le suivant le remplace ; tête de base écartée = remplacée par le cheval suivant du classement). Les pages Numéros Clés et Participants ne changent pas.</div>':'')+'</div><div class="crsep"></div>';}
@@ -558,7 +561,34 @@ function clsHtml(P,E){
       t+='<div class="c8li" style="border-left-color:'+x[1]+'"><span class="c8lx c8g" style="color:'+x[1]+'">'+x[0]+' :</span><span class="crmn pt">'+gr(bul(k))+'</span>'
         +'<span class="c8sp"></span><span class="c8nb">Faible :</span><span class="crmn pt">'+gr(bul(fb))+'</span></div>';});
     return t+'<div class="crlg2">🎯 Base / ⭐ 1ère chance = groupes de la carte 🧩 Note 13 (sans écart) · 💥 À couvrir = tous les autres (en gris, aussi dans le compteur). Ordre du compteur, couleur d\'origine pour Base et 1ère chance (bleu = cité 12 fois ou plus, jaune = moins). Un cheval écarté passe à droite sous « Faible » de sa ligne, avec sa couleur. 12 / 11 / 10 : premiers du compteur parmi les chevaux non écartés (un écarté sort, le suivant entre). Comptage sur les classements d\'origine (sans écart) : écarter un cheval ne change aucun chiffre. Orange barré = écarté, laissé à sa ligne · bleu = cité 12 fois ou plus · à égalité : meilleure place moyenne d\'abord · Outsiders et Crack : tous leurs numéros comptent.</div></div>';}
-  return h+'<div class="crlg2">Évolutions : la cote qui baisse le plus d\'abord · Mouvement : Consensus baisse, Divergence, sans mouvement, Consensus hausse · Record : meilleur temps d\'abord · Veille : rang de la veille · 90 jours : victoires puis places · Dern. place : le moins de courses depuis la dernière place d\'abord · Hippodrome : meilleur taux de places sur cet hippodrome · Jockey / Entraîneur : meilleur taux de victoires. Sans donnée = en fin de ligne ; orange barré = écarté.</div></div></details>'+pcHtml(P,E);}
+  return h+'<div class="crlg2">Évolutions : la cote qui baisse le plus d\'abord · Mouvement : Consensus baisse, Divergence, sans mouvement, Consensus hausse · Record : meilleur temps d\'abord · Veille : rang de la veille · 90 jours : victoires puis places · Dern. place : le moins de courses depuis la dernière place d\'abord · Hippodrome : meilleur taux de places sur cet hippodrome · Jockey / Entraîneur : meilleur taux de victoires. Sans donnée = en fin de ligne ; orange barré = écarté.</div></div></details>'+(function(){try{return evgHtml(P,E);}catch(e){return '';}})()+pcHtml(P,E);}
+/* 19/12 : rideau "Evolution des marches par groupe" - total PMU + Sorec + ZEturf (%) groupe par groupe (jamais melanges),
+   le plus joue de chaque groupe marque (backtest 634 courses France 28/11-18/12, a cote egale dans le meme groupe) */
+var EVG_OPEN=false;
+function evgHtml(P,E){var L=(P||[]).concat(E||[]).filter(function(o){return !o.np;}),AR=(D.arrivee||[]).map(Number);
+  var GN=[['Base','🎯 Base','#69f0ae'],['1ere','⭐ 1ère chance','#ffd54f'],['Couvrir','💥 Couvrir','#ff8a80']];
+  var tot=function(o){var a=[o.ep,o.es,o.ez].filter(function(x){return x!=null&&x===x;});return a.length>=2?a.reduce(function(s,x){return s+x;},0)*100:null;};
+  var f=function(v){if(v==null||v!==v)return '<td class="z">—</td>';v=v*100;if(Math.abs(v)<0.05)return '<td class="z">0.0</td>';return '<td style="color:'+(v<0?'#00e676':'#ff5252')+'">'+(v<0?'▼ ':'▲ +')+v.toFixed(1)+'</td>';};
+  var td='padding:5px 4px;text-align:center;border-bottom:1px solid #2a2a2a';
+  var rows='',res=[],nb=0;
+  GN.forEach(function(g){var M=L.filter(function(o){return o.groupe===g[0];});if(!M.length){res.push(g[1].split(' ').slice(1).join(' ')+' —');return;}
+    M.forEach(function(o){o._t=tot(o);});
+    M.sort(function(a,b){var x=a._t==null?1e9:a._t,y=b._t==null?1e9:b._t;return (x-y)||((a.cp||999)-(b.cp||999))||(a.num-b.num);});
+    var J=(M.length>=2&&M[0]._t!=null)?M[0].num:null;nb+=M.length;
+    res.push(g[1].split(' ').slice(1).join(' ')+' '+(J!=null?'<b style="display:inline-flex;width:22px;height:22px;border-radius:11px;align-items:center;justify-content:center;background:#ff6d00;color:#fff;font-size:12px;margin:0 2px">'+J+'</b>':'—'));
+    rows+='<tr><td colspan="7" style="text-align:left;font-weight:bold;font-size:13.5px;padding:12px 4px 4px;border-bottom:1px solid #ff6d00;color:'+g[2]+'">'+g[1]+' <span class="z">('+M.length+')</span></td></tr>';
+    M.forEach(function(o){var j=o.num===J,ar=AR.indexOf(o.num),t=o._t;
+      rows+='<tr'+(j?' style="background:rgba(255,109,0,.12)"':'')+'><td style="'+td+'"><span style="display:inline-flex;width:28px;height:28px;border-radius:14px;align-items:center;justify-content:center;color:#fff;background:'+(j?'#ff6d00':'#263445')+(ar>=0&&ar<5?';outline:3px solid #FFD700;outline-offset:1px':'')+(o.ec?';text-decoration:line-through;opacity:.7':'')+'">'+o.num+'</span>'+(j?' 🔥':'')+'</td>'
+        +f(o.ep).replace('<td','<td style="'+td+'"').replace('<td style="'+td+'" style="','<td style="'+td+';')+f(o.es).replace('<td','<td style="'+td+'"').replace('<td style="'+td+'" style="','<td style="'+td+';')+f(o.ez).replace('<td','<td style="'+td+'"').replace('<td style="'+td+'" style="','<td style="'+td+';')
+        +'<td style="'+td+';font-weight:bold;color:'+(t==null?'#78909c':(t<0?'#00e676':'#ff6b6b'))+'">'+(t==null?'—':(t<0?'':'+')+t.toFixed(1)+' %')+'</td>'
+        +'<td style="'+td+';color:#cfd8dc">'+(o.cp!=null?o.cp:'—')+'</td>'
+        +'<td style="'+td+';color:#FFD700;font-weight:bold">'+(ar>=0&&ar<5?(ar+1)+(ar?'e':'er'):'')+'</td></tr>';});
+    if(M.length<2)rows+='<tr><td colspan="7" class="z" style="font-size:11px;padding:3px">un seul cheval : pas de « plus joué »</td></tr>';});
+  if(!nb)return '';
+  var th='padding:6px 4px;font-size:12px';
+  return '<details class="crcls" id="EVGD"'+(EVG_OPEN?' open':'')+' style="border-color:#ff6d00;background:#1d1208"><summary style="color:#ffab40">🔥 Évolution des marchés par groupe <span>— le plus joué : '+res.join(' · ')+'</span></summary>'
+    +'<div style="padding:0 12px 12px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="'+th+';background:#00b4d8;color:#000">N°</th><th style="'+th+';background:#1565c0;color:#fff">PMU %</th><th style="'+th+';background:#c62828;color:#fff">Sorec %</th><th style="'+th+';background:#2e7d32;color:#fff">ZEturf %</th><th style="'+th+';background:#FFD700;color:#000">TOTAL</th><th style="'+th+';background:#00b4d8;color:#000">Cote</th><th style="'+th+';background:#00b4d8;color:#000">Arr.</th></tr>'+rows+'</table>'
+    +'<div style="font-size:11px;color:#90a4ae;margin-top:8px;line-height:1.55">Dans chaque groupe (jamais mélangés), du plus joué au plus délaissé. TOTAL = évolution PMU (depuis la cote du matin) + Sorec (depuis l\'ouverture) + ZEturf (depuis la référence), au moins 2 marchés. 🔥 = le plus joué du groupe. Mesuré sur 634 courses françaises (28/11 → 18/12), à cote égale dans le même groupe : <b>Couvrir</b> · dans les 5 : 39 % contre 30 % · <b>1ère chance</b> · dans les 3 : 31 % contre 25 % · <b>Base</b> · dans les 3 : 52 % contre 46 %. Anneau or = arrivée · barré = écarté. Mis à jour en direct jusqu\'au départ.</div></div></details>';}
 var clsHtml0=clsHtml;clsHtml=function(P,E){var h=clsHtml0(P,E),AR=(D.arrivee||[]).slice(0,5).map(Number);
   try{var i0=h.indexOf('<div class="c8w"><div class="c8l">'),i1=h.indexOf('<div class="c8">');if(i0>=0&&i1>i0){
     var sv=EC,A;EC={};try{A=lignes().P;}finally{EC=sv;}var Q=n13Calc(A),G={};(Q.ords[1]||[]).forEach(function(o){G[o.num]='g1';});(Q.ords[0]||[]).forEach(function(o){G[o.num]='gB';});
@@ -678,19 +708,38 @@ var RFB={/* 10/12 : bornes du reducteur a filtres (test_reducteur_filtres, chois
   stat 0 = nb des 3 premiers favoris · 1 = nb des 4 premiers · 2 = somme des rangs de favori · 3 = nb de numeros pairs · 4 = nb apres la cassure */
   /* ticket flash (test_ticket_flash, verification) : [N, % Quinte, % 4 premiers] */
   FL:{ATTELE13:[[10,'9,7','30,0'],[20,'15,0','40,7'],[50,'25,6','57,7']],MONTE13:[[10,'7,6','29,5'],[20,'13,6','41,1'],[50,'23,4','57,9']],
-      ATTELE12:[[10,'21,4','52,6'],[20,'33,1','67,3'],[50,'53,4','83,8']],MONTE12:[[10,'23,1','56,4'],[20,'36,2','72,6'],[50,'56,4','87,0']]},
+      ATTELE12:[[10,'21,4','52,6'],[20,'33,1','67,3'],[50,'53,4','83,8']],MONTE12:[[10,'23,1','56,4'],[20,'36,2','72,6'],[50,'56,4','87,0']],
+      PLAT13:[[10,'8,9','25,9'],[20,'14,4','36,3'],[50,'24,3','52,0']],PLAT12:[[10,'35,3','62,2'],[20,'50,6','75,3'],[50,'69,9','88,6']],
+      HAIES13:[[10,'4,7','20,0'],[20,'9,5','31,2'],[50,'20,3','47,1']],HAIES12:[[10,'29,6','59,6'],[20,'44,3','73,9'],[50,'68,4','87,2']],
+      STEEPLE12:[[10,'32,2','59,8'],[20,'44,7','73,9'],[50,'69,9','90,2']]},
   ATTELE13:{g:[[0,1,3],[1,1,4],[2,15,36],[3,1,4],[4,0,2]],gs:'70,4',gf:'64,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'45,6',bf:'42,5'},
   MONTE13:{g:[[0,1,3],[1,1,4],[2,15,37],[3,1,4],[4,0,2]],gs:'68,3',gf:'63,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'39,5',bf:'37,7'},
   ATTELE12:{g:[[0,1,3],[1,1,4],[2,15,33],[3,1,4],[4,0,1]],gs:'92,1',gf:'89,3'},
-  MONTE12:{g:[[0,1,3],[1,1,4],[2,15,32],[3,1,4],[4,0,1]],gs:'93,2',gf:'90,4'}};
+  MONTE12:{g:[[0,1,3],[1,1,4],[2,15,32],[3,1,4],[4,0,1]],gs:'93,2',gf:'90,4'},
+  /* 14/12 : plat / obstacle France (test_reducteur_plat_haies) - grand carnet large (95 %) ; 1 base serree (13+) ou large (12-) ; steeple 13+ : pas assez de courses */
+  PLAT13:{g:[[0,1,3],[1,1,4],[2,15,36],[3,1,4],[4,0,2]],gs:'64,6',gf:'61,3',b:[[0,1,3],[1,2,4],[2,15,31],[3,0,3],[4,0,1]],bs:'40,0',bf:'38,5'},
+  PLAT12:{g:[[0,1,3],[1,2,4],[2,15,30],[3,1,4],[4,0,1]],gs:'92,6',gf:'88,1',b:[[0,1,3],[1,2,4],[2,15,28],[3,1,4],[4,0,1]],bs:'77,9',bf:'75,4'},
+  HAIES13:{g:[[0,1,3],[1,1,4],[2,15,35],[3,1,4],[4,0,2]],gs:'67,5',gf:'59,5',b:[[0,1,3],[1,2,4],[2,15,31],[3,1,4],[4,0,1]],bs:'40,3',bf:'38,9'},
+  HAIES12:{g:[[0,1,3],[1,1,4],[2,15,31],[3,1,4],[4,0,1]],gs:'94,7',gf:'92,4',b:[[0,1,3],[1,2,4],[2,15,28],[3,1,4],[4,0,1]],bs:'73,9',bf:'72,9'},
+  STEEPLE12:{g:[[0,1,3],[1,2,4],[2,15,30],[3,1,4],[4,0,1]],gs:'90,7',gf:'88,5'}};
+function rfTxt(F,bs){/* 14/12 : texte des filtres d'apres les bornes (plat / obstacle) */
+  var o={};F.forEach(function(f){o[f[0]]=[f[1],f[2]];});var t=[];
+  if(o[0]&&o[0][0]>(bs?1:0))t.push('au moins '+o[0][0]+' des 3 premiers favoris');
+  if(o[1]&&(o[1][0]>=2||o[1][1]<4))t.push((o[1][0]>=2?'au moins '+o[1][0]:'au plus '+o[1][1])+' des 4 premiers favoris');
+  if(o[2])t.push('somme des rangs ≤ '+o[2][1]);
+  if(o[3])t.push(o[3][0]+' à '+o[3][1]+' numéros pairs');
+  if(o[4])t.push(o[4][1]===0?'aucun cheval après la cassure':'au plus '+o[4][1]+(o[4][1]>1?' chevaux':' cheval')+' après la cassure');
+  return t.join(' · ');}
 function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au depart (+ ferrure en attele 13+), France trot seulement.
   Bouton « Écartés » : activé = sans les chevaux écartés · désactivé (défaut, version testée) = tous les partants */
   E=E||[];var src=RF_EC?P:P.concat(E);
   var disc=String((D.infos||{}).discipline||'').toUpperCase(),nPt=(D.chevaux||[]).filter(function(c){return !c.npPMU;}).length;
   var at=disc.indexOf('ATTEL')>=0,mo=disc.indexOf('MONT')>=0;
-  if(D.zone!=='FRA'||!(at||mo))return '';
+  var pl=!at&&!mo&&disc.indexOf('PLAT')>=0,ha=!at&&!mo&&!pl&&disc.indexOf('HAIE')>=0,sc=!at&&!mo&&!pl&&!ha&&(disc.indexOf('STEEPLE')>=0||disc.indexOf('CROSS')>=0);
+  var tr=at||mo,dl=at?'attelé':mo?'monté':pl?'plat':ha?'haies':'steeple-chase / cross';
+  if(!(at||mo||pl||ha||sc))return '';/* 16/12 : aussi les courses etrangeres (backtest_reducteur_etranger.py, 46 courses) */
   var fo=src.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
-  var big=nPt>=13,ck=(at?'ATTELE':'MONTE')+(big?'13':'12'),cfg=RFB[ck];
+  var big=nPt>=13,ck=(at?'ATTELE':mo?'MONTE':pl?'PLAT':ha?'HAIES':'STEEPLE')+(big?'13':'12'),cfg=RFB[ck];
   if(!cfg||fo.length<5)return '';
   var L=fo.slice(0,12),fer=false;
   if(big&&at&&fo.some(function(o){return o.fer;})){var c=[fo[12],fo[13]].filter(function(o){return o&&o.fb;})[0];if(c&&!fo[11].fb){L=fo.slice(0,11).concat([c]);fer=true;}}
@@ -712,26 +761,32 @@ function reducF(P,E){/* 10/12 : reducteur a filtres Quinte sur les 12 favoris au
     var ix=L.map(function(o){return fo.indexOf(o);}),PM=[];(function pm(a,b){if(!a.length){PM.push(b);return;}a.forEach(function(v,i){pm(a.slice(0,i).concat(a.slice(i+1)),b.concat([v]));});})([0,1,2,3,4],[]);
     var sc=allI.map(function(cb,k){var h=cb.map(function(i){return ix[i];}),t=0;PM.forEach(function(o){var pr=pp[h[o[0]]],pr2=qq[h[o[0]]];for(var j=1;j<5;j++){pr*=qq[h[o[j]]]/Math.max(1e-9,1-pr2);pr2+=qq[h[o[j]]];}t+=pr;});return [t,k];})
       .sort(function(a,b){return b[0]-a[0]||a[1]-b[1];});
-    var FLc=RFB.FL[ck]||[],tipFL='Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
+    var clsFL=function(lst){/* 16/12 : classement des numeros du ticket = nombre de combinaisons qui les contiennent (egalite : ordre d'apparition dans le ticket) */
+      var c={},o=[];lst.forEach(function(t){String(t).split('-').forEach(function(x){x=+x;if(!x)return;if(!(x in c)){c[x]=0;o.push(x);}c[x]++;});});if(!o.length)return '';
+      var r=o.slice().sort(function(a,b){return (c[b]-c[a])||(o.indexOf(a)-o.indexOf(b));});
+      return '<div style="margin:5px 2px 3px;background:#16303a;border-radius:6px;padding:4px 8px;font-size:12.5px;line-height:1.9"><b style="color:#ffd54f">Classement</b> <span style="color:#9fb3c8;font-size:11px">(entre parenthèses : nombre de combinaisons qui le contiennent)</span><br>'
+        +r.map(function(x,i){return (i?'<span style="color:#4dd0c4">-</span> ':'')+'<span style="display:inline-flex;align-items:center;gap:2px;margin-right:3px"><b style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:#ffd54f;color:#111;font-size:12px">'+x+'</b><span style="color:#9fb3c8;font-size:11px">('+c[x]+')</span></span>';}).join('')+'</div>';};
+    var FLc=RFB.FL[ck]||[],tipFL='Test France '+dl+(big?' 13 partants et +':' 12 partants ou moins')+' (vérification, courses non vues) : % de courses où le ticket contient le Quinté (désordre) / les 4 premiers.'
       +(ck==='ATTELE13'?' Pour comparer : Sélection 8 (56 comb.) = Quinté 20,9 %.':'')+' Classement Harville corrigé (λ 0.6), suit la cote PMU du moment.';
     fl='<div style="background:#2a2410;border:1px solid #ffd54f;border-radius:6px;padding:4px 8px;margin:6px 0 2px"><span title="'+tipFL+'" style="cursor:help">⚡ <b>Ticket flash</b></span> <span style="font-size:11.5px;color:#9fb3c8">(les combinaisons du réducteur les plus probables d\'après les cotes)</span>'
       +FLc.map(function(z){var N=z[0],lst=sc.slice(0,N).map(function(x){return all[x[1]];}),id='FL'+N;
         return '<details id="'+id+'D"'+(RF_OPEN[id]?' open':'')+' style="margin:2px 0"><summary style="cursor:pointer;font-size:12px"><b style="color:#ffd54f">'+N+'</b> comb.'+(lst.length<N?' ('+lst.length+' disponibles)':'')+' · Quinté '+z[1]+' % · 4 premiers '+z[2]+' %</summary>'
           +'<div>'+lst.map(function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #5d4a10;border-radius:4px;padding:1px 6px;margin:2px;font-size:12px;font-family:Consolas,monospace;color:#ffe082">'+t+'</span>';}).join('')
           +' <button onclick="try{navigator.clipboard.writeText(document.getElementById(\''+id+'\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
-          +'<textarea id="'+id+'" readonly style="display:none">'+lst.join('\n')+'</textarea></div></details>';}).join('')
+          +'<textarea id="'+id+'" readonly style="display:none">'+lst.join('\n')+'</textarea>'+clsFL(lst)+'</div></details>';}).join('')
       +'</div>';}catch(e){fl='';}
   var box='style="background:#141a2a;border:1px dashed #5c6bc0;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside"';
   var lim=cfg.g.filter(function(f){return f[0]===2;})[0][2],ap=cfg.g.filter(function(f){return f[0]===4;})[0][2];
   var bt=' <button onclick="RF_EC=!RF_EC;try{localStorage.setItem(\'cmt_rf_ec\',RF_EC?\'1\':\'\')}catch(e){}afficher();" title="activé = le réducteur ne prend pas les chevaux écartés · désactivé = tous les partants (version testée)" style="font-size:11px;border-radius:10px;padding:1px 8px;cursor:pointer;border:1px solid '+(RF_EC?'#ff9100;background:#3a2600;color:#ffd180':'#455a64;background:#263238;color:#90a4ae')+'">Écartés : '+(RF_EC?'activé':'désactivé')+'</button>';
-  var tipR='Test France '+(at?'attelé':'monté')+(big?' 13 partants et +':' 12 partants ou moins')+' (2024-2026, vérification sur courses non vues) : Quinté complet dans le grand carnet '+cfg.gs+' % contre '+cfg.gf+' % pour une liste fixe de favoris au même nombre de combinaisons'
+  var tipR='Test France '+dl+(big?' 13 partants et +':' 12 partants ou moins')+' (2024-2026, vérification sur courses non vues) : Quinté complet dans le grand carnet '+cfg.gs+' % contre '+cfg.gf+' % pour une liste fixe de favoris au même nombre de combinaisons'
     +(cfg.b?' · avec 1 base '+cfg.bs+' % contre '+cfg.bf+' %':'')+'. Suit la cote PMU du moment.';
   var r='<li '+box+'>🧮 <b title="'+tipR+'" style="cursor:help">Réducteur filtres Quinté</b>'+bt+' : '+L.map(function(o){return o.num;}).join(' - ')+(fer?' <span style="font-size:10.5px;color:#a5f3c4">(avec ferrure)</span>':'')
     +(RF_EC&&E.length&&n<Math.min(12,fo.length+E.filter(function(o){return o.cp!=null;}).length)?' <span style="font-size:11px;color:#ffb74d">· liste réduite à '+n+' chevaux par tes écartés (hors conditions du test)</span>':'')
     +' <span style="color:#555">·</span> cassure après le <b>'+kc+'e</b> favori'+(kc<fo.length?' (cote '+fc(ct[kc-1])+' → '+fc(ct[kc])+')':'')
-    +'<br>• <b>Grand carnet</b> : <b>'+all.length+'</b> combinaisons sur '+Math.round(tot)+' · au moins 1 des 3 premiers favoris · somme des rangs ≤ '+lim+' · 1 à 4 numéros pairs · '+(ap===0?'aucun cheval':'au plus '+ap+(ap>1?' chevaux':' cheval'))+' après la cassure'+det(all,'RFg')
-    +(cfg.b?'<br>• <b>1 base = '+L[0].num+'</b> (1er favori) : <b>'+base.length+'</b> combinaisons · au moins 2 des 4 premiers favoris · somme des rangs ≤ 31 · au plus 1 cheval après la cassure'+det(base,'RFb'):'')
+    +'<br>• <b>Grand carnet</b> : <b>'+all.length+'</b> combinaisons sur '+Math.round(tot)+' · '+(tr?'au moins 1 des 3 premiers favoris · somme des rangs ≤ '+lim+' · 1 à 4 numéros pairs · '+(ap===0?'aucun cheval':'au plus '+ap+(ap>1?' chevaux':' cheval'))+' après la cassure':rfTxt(cfg.g))+det(all,'RFg')
+    +(cfg.b?'<br>• <b>1 base = '+L[0].num+'</b> (1er favori) : <b>'+base.length+'</b> combinaisons · '+(tr?'au moins 2 des 4 premiers favoris · somme des rangs ≤ 31 · au plus 1 cheval après la cassure':rfTxt(cfg.b,1))+det(base,'RFb'):'')
     +fl
+    +(D.zone!=='FRA'?'<div style="font-size:11.5px;color:#ffb74d;margin-top:4px">Course étrangère : réglages mesurés en France, testé sur 46 courses étrangères (ticket flash 50 : Quinté 52 % contre 43 % pour les 8 premiers favoris) · résultat encore fragile, pourcentages du test France.</div>':'')
     +'</li>';
   return r;}
 function posTab(P,E){/* 10/12 : tableaux des positions du classeur (colonne I = favoris au depart), toujours sur 16 positions, 0 = pas de cheval.
@@ -751,6 +806,192 @@ function posTab(P,E){/* 10/12 : tableaux des positions du classeur (colonne I = 
     +'<div style="display:inline-block;vertical-align:top">'+g([9,2,11,10],'#d9d9d9','#000',1)+'<br>'+g([1,7,5,13],'#a6a6a6','#000',1)+'</div>';
   return '<li style="background:#1d1426;border:1px dashed #ab47bc;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside">🎨 <b>Tableaux des positions</b> (classeur) '
     +'<details id="POSD"'+(POS_OPEN?' open':'')+' style="display:inline"><summary style="display:inline;cursor:pointer;color:#4fc3f7;font-size:12px">voir</summary><div>'+h+'</div></details></li>';}
+function duoCalc(P,E){/* 16/12 : DUOS CONSEILLES parmi les lignes des Numeros cles (Base A / Base B : tete - partenaire).
+   backtest_choix_duo.py (archives 28/11-16/12, France, memes courses) : n°1 = 2 chevaux en Base, plus petite somme des cotes PMU
+   ; n°2-n°3 = plus petites sommes de cotes. 16/12 : taux recalcules a la cote du depart (backtest_duos_depart.py,
+   France, 231 courses 10/12-16/12) : n°1 couple 10 % · 3 prem. 26 % · 4 prem. 38 % · 5 prem. 47 % ; un des 3 : 23 · 48 · 64 · 71 %. Duos avec un ecarte ou un non-partant retires. Information. */
+  var NC=D.nc||{},EXn={},M={},C=[],vus={};
+  (E||[]).forEach(function(o){EXn[o.num]=1;});
+  P.forEach(function(o){if(!o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>0)M[o.num]=o;});
+  [[NC.ba,'A'],[NC.bb,'B']].forEach(function(x){var b=x[0];if(!b||!b.t||!b.l)return;var t=Number(b.t);
+    b.l.forEach(function(p,i){p=Number(p);if(!p||p===t||EXn[p]||EXn[t]||!M[p]||!M[t])return;
+      var k=Math.min(t,p)+'-'+Math.max(t,p);if(vus[k])return;vus[k]=1;
+      C.push({t:t,p:p,lib:x[1]+(i+1),rg:(x[1]==='A'?0:100)+i,ct:M[t].cp,cq:M[p].cp,s:M[t].cp+M[p].cp});});});
+  if(C.length<3)return [];
+  var gB=function(n){return M[n].groupe==='Base';},g1=function(n){return M[n].groupe==='1ere';};
+  var rgG=function(d){var a=gB(d.t),b=gB(d.p);return a&&b?0:((a||b)&&(g1(d.t)||g1(d.p))?1:2);};
+  var byS=function(a,b){return (a.s-b.s)||(a.rg-b.rg);};
+  var n1=C.slice().sort(function(a,b){return (rgG(a)-rgG(b))||byS(a,b);})[0];
+  n1.base=rgG(n1)===0;
+  return [n1].concat(C.filter(function(d){return d!==n1;}).sort(byS).slice(0,2));}
+function duoHtml(L){if(!L||!L.length)return '';
+  var arr=(D.arrivee||[]).map(Number);
+  var res=function(d){if(arr.length<2)return '';var k=[2,3,4,5].filter(function(k){var a=arr.slice(0,k);return arr.length>=k&&a.indexOf(d.t)>=0&&a.indexOf(d.p)>=0;})[0];
+    return k?'<span style="color:#69F0AE;font-size:12px">'+(k===2?'✓ couplé':'✓ dans les '+k+' premiers')+'</span>':'<span style="color:#ef9a9a;font-size:12px">✗</span>';};
+  var ch=function(n,o){return '<b style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#1b5e20;color:#fff;font-size:14px'+(o?';box-shadow:0 0 0 2px #FFD54F':'')+'">'+n+'</b>';};
+  var h='<div style="border:1px solid #2fb36b;border-radius:10px;background:#0d1f16;padding:10px 12px;max-width:440px">'
+    +'<div style="font-size:15px;font-weight:bold;color:#69F0AE;margin-bottom:6px" title="Choisis parmi les lignes Base A / Base B ci-dessus. N°1 : les 2 chevaux en Base avec la plus petite somme de cotes PMU du moment. N°2 et N°3 : plus petites sommes de cotes. Duos avec un écarté retirés.">🤝 Duos conseillés</div>';
+  L.forEach(function(d,i){h+='<div style="display:flex;align-items:center;gap:10px;margin:5px 0;flex-wrap:wrap"><span style="color:#9fb3c8;font-size:12px;width:34px">N°'+(i+1)+'</span>'
+    +'<span style="display:inline-flex;gap:4px">'+ch(d.t,i===0)+ch(d.p,i===0)+'</span>'
+    +'<span style="color:#cfd8dc;font-size:12px">ligne '+d.lib+(i===0&&d.base?' · 2 en Base':'')+' · '+fc(d.ct)+' + '+fc(d.cq)+' = '+fc(Math.round(d.s*10)/10)+'</span>'+res(d)+'</div>';});
+  h+='<div style="font-size:12px;color:#9fb3c8;margin-top:6px;line-height:1.6">Taux mesurés (France, cote du départ, 231 courses du 10/12 au 16/12) — <b style="color:#e0e0e0">N°1 seul</b> : couplé ≈ 10 % · dans les 3 ≈ 26 % · dans les 4 ≈ 38 % · dans les 5 ≈ 47 %'
+    +'<br><b style="color:#e0e0e0">Un des 3 duos</b> : couplé ≈ 23 % · dans les 3 ≈ 48 % · dans les 4 ≈ 64 % · dans les 5 ≈ 71 %. Lignes cerclées d\'or ci-dessus. Information.</div>'+duoRed(L)+duoComplet(L)+'</div>';
+  return h;}
+function duoComplet(L){/* 17/12 : reducteur complet des duos conseilles : toutes les combinaisons des numeros des duos
+  (paires : a-b-x-reste ; groupes de 3 : a-b-c-x si 4 numeros ; tous ensemble : ...-x). 5 ou 6 numeros : paires + tous ensemble. */
+  if(!L||L.length<2)return '';var N=[];
+  L.forEach(function(d){[d.t,d.p].forEach(function(n){if(N.indexOf(n)<0)N.push(n);});});
+  var n=N.length;if(n<3)return '';
+  var reste=function(a){return N.filter(function(x){return a.indexOf(x)<0;});};
+  var G=[],P=[],T=[];
+  for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var r=reste([N[i],N[j]]);P.push(N[i]+'-'+N[j]+'-x-'+r.join('-'));}
+  G.push(['Toutes les paires',P]);
+  if(n===4){for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)T.push(N[a]+'-'+N[b]+'-'+N[c]+'-x');G.push(['Tous les groupes de 3',T]);}
+  G.push([n===3?'Les 3 ensemble':'Les '+n+' ensemble',[N.join('-')+'-x']]);
+  var tout=[];G.forEach(function(g){tout=tout.concat(g[1]);});
+  var ch=function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #2fb36b;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px;font-family:Consolas,monospace;color:#b9f6ca">'+t+'</span>';};
+  return '<div style="margin-top:8px;border-top:1px dashed #2fb36b;padding-top:7px"><b style="color:#69F0AE;font-size:13px">Réducteur complet</b> '
+    +'<span style="color:#9fb3c8;font-size:12px">· '+n+' numéros : '+N.join(' - ')+' · '+tout.length+' lignes</span> '
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'DUOC\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
+    +G.map(function(g){return '<div style="color:#9fb3c8;font-size:11.5px;margin:5px 0 2px">'+g[0]+' ('+g[1].length+')</div><div>'+g[1].map(ch).join('')+'</div>';}).join('')
+    +'<textarea id="DUOC" readonly style="display:none">'+tout.join('\n')+'</textarea></div>';}
+function duoRed(L){/* 16/12 : petit reducteur des duos conseilles : ligne k = duo k + x + le cheval du duo suivant (cyclique) absent du duo k + x */
+  if(!L||L.length<2)return '';var R=[];
+  L.forEach(function(d,i){var s=L[(i+1)%L.length],a=[d.t,d.p],c=[s.t,s.p].filter(function(n){return a.indexOf(n)<0;})[0];
+    if(c==null){s=L[(i+2)%L.length];c=[s.t,s.p].filter(function(n){return a.indexOf(n)<0;})[0];}
+    if(c!=null)R.push(d.t+'-'+d.p+'-x-'+c+'-x');});
+  if(!R.length)return '';
+  return '<div style="margin-top:8px;border-top:1px dashed #2fb36b;padding-top:7px"><b style="color:#69F0AE;font-size:13px">Petit réducteur</b> '
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'DUOR\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button>'
+    +'<div style="margin-top:4px">'+R.map(function(t){return '<span style="display:inline-block;background:#0b0d12;border:1px solid #2fb36b;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px;font-family:Consolas,monospace;color:#b9f6ca">'+t+'</span>';}).join('')+'</div>'
+    +'<textarea id="DUOR" readonly style="display:none">'+R.join('\n')+'</textarea></div>';}
+function tocNC(P,E){/* 11/12 : tocards (8e a 12e favori au depart, tous les partants) presents dans les 7 premiers du reducteur Numeros cles */
+  var R=((D.nc&&D.nc.red)||[]).map(Number);if(R.length<2)return '';
+  var fo=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
+  if(fo.length<8)return '';
+  var T={};fo.slice(7,12).forEach(function(o){T[String(o.num)]=1;});
+  var L=R.slice(0,7).filter(function(n){return T[String(n)];});
+  var tip='Chevaux classés 8e à 12e dans la cote PMU du moment et présents dans les 7 premiers Numéros clés. Test France (5 534 courses) : un tocard retenu arrive dans les 5 premiers environ 29 % des fois, contre 24 % pour un tocard non retenu (monté : 33 % contre 26 %). Information, pas une base.';
+  return '<li style="background:#2a1a0a;border:1px solid #ff9800;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style-position:inside;font-size:15px;font-weight:bold" title="'+tip+'">🎯 <span style="color:#ffb74d">Tocards Numéros clés</span> : '+(L.length?L.join(' - '):'—')
+    +' <span style="color:#9fb3c8">·</span> 🔑 <span style="color:#ffb74d">6 premiers Numéros clés</span> : '+R.slice(0,6).map(function(n){return T[String(n)]?'<span style="color:#ff9800">'+n+'</span>':String(n);}).join(' - ')+'</li>';}
+var FG_OPEN=false;
+function ferG(P,E){/* 15/12 : FERRURE PAR GROUPE. Lignes groupe x ferrure, chaque ligne classee par cote PMU du moment (egalite : evolution totale).
+   test_classement_lignes.py + test_melanges_lignes.py (archives 24/11-15/12) : meilleur classement mesure. Information. */
+  var A=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;});if(A.length<2)return '';
+  var nz=function(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');};
+  var gN=function(t){t=nz(t);return t.indexOf('base')>=0?0:t.indexOf('couvr')>=0?2:(t.indexOf('chance')>=0||/1/.test(t))?1:-1;};
+  var trot=A.some(function(o){return !!o.fer;});
+  var arr=(D.arrivee||[]).slice(0,5).map(String);
+  var GR=['Base','1ère chance','À couvrir'];
+  var FE=trot?[['ferré',function(f){return f==='F';}],['déferré',function(f){return f==='D4'||f==='DA'||f==='DP'||f==='D+P';}],['protégé',function(f){return f==='P';}]]:[['',function(){return true;}]];
+  var tri=function(a,b){return (a.cp-b.cp)||((a.tev==null?1e9:a.tev)-(b.tev==null?1e9:b.tev))||(a.num-b.num);};
+  var fc=function(v){return v>=10?String(Math.round(v)):String(Math.round(v*10)/10);};
+  var chip=function(o){var dt=(o.fer&&o.fer!=='F'&&o.fer!=='P')?' · '+o.fer:'';var ar=arr.indexOf(String(o.num))>=0;
+    return '<span title="'+o.num+' : cote PMU '+fc(o.cp)+(o.tev!=null?' · total évol '+o.tev:'')+(o.ec?' · écarté':'')+'" style="display:inline-flex;align-items:center;gap:3px;margin-right:8px;cursor:help'+(o.ec?';opacity:.45':'')+'">'
+      +'<b style="display:inline-block;min-width:22px;text-align:center;border-radius:11px;padding:1px 5px;background:#1b5e20;color:#fff'+(ar?';box-shadow:0 0 0 2px #ffc107':'')+'">'+o.num+'</b>'
+      +'<span style="font-size:11px;color:#9fb3c8">'+fc(o.cp)+dt+'</span></span>';};
+  var h='';
+  GR.forEach(function(g,gi){var G=A.filter(function(o){return gN(o.groupe)===gi;});
+    h+='<div style="margin-top:4px;font-weight:bold;color:#e0e0e0">'+g+'</div>';
+    FE.forEach(function(fe){var L=G.filter(function(o){return fe[1](o.fer);}).sort(tri);
+      h+='<div style="padding-left:10px"><span style="display:inline-block;min-width:150px;color:#9fb3c8">'+g+(fe[0]?' '+fe[0]:'')+'</span> : '+(L.length?L.map(chip).join(''):'<span style="color:#78879a">—</span>')+'</div>';});
+    if(trot){var X=G.filter(function(o){return !o.fer;}).sort(tri);if(X.length)h+='<div style="padding-left:10px"><span style="display:inline-block;min-width:150px;color:#9fb3c8">'+g+' ferrure inconnue</span> : '+X.map(chip).join('')+'</div>';}});
+  var tip='Chaque ligne = un groupe CMT et une ferrure. Ordre dans la ligne : cote PMU du moment, du plus petit au plus grand (égalité de cote : plus forte baisse de l\'évolution totale d\'abord). Mesuré sur les archives de la page (24/11 → 15/12) : meilleur classement parmi tous les critères de la page et leurs mélanges. Petit chiffre = cote PMU (et type de déferrage). Anneau or = à l\'arrivée. Information.';
+  return '<li style="list-style:none;margin:3px 0 3px -8px"><details'+(FG_OPEN?' open':'')+' ontoggle="FG_OPEN=this.open" style="background:#0f1a14;border:1px solid #66bb6a;border-radius:6px;padding:3px 8px">'
+    +'<summary style="cursor:pointer;color:#66bb6a;font-weight:bold;font-size:15px" title="'+tip+'">🧲 Ferrure par groupe</summary>'
+    +'<div style="font-size:14px;line-height:1.8;margin-top:2px">'+h
+    +'<div style="font-size:11.5px;color:#78879a;margin-top:4px">Ordre dans chaque ligne : cote PMU du moment (égalité : évolution totale).'+(trot?'':' Pas de ferrure hors trot : lignes par groupe seulement.')+'</div>'+(/ATTEL/i.test(String((D.infos||{}).discipline||''))?'<div style="font-size:12.5px;color:#c8e6c9;margin-top:4px"><b>Attelé</b> : à cote égale, les <b>D4</b> et <b>PA+DP</b> arrivent plus souvent que leur cote, surtout chez les outsiders ; les <b>ferrés</b> et les <b>DA</b> moins souvent. Le DP seul compte surtout chez les gros outsiders.</div>':'')
+    +'</div></details></li>';}
+var PP_OPEN=false;
+function ppOf(n){var c=null;(D.chevaux||[]).forEach(function(x){if(String(x.num)===String(n))c=x;});return c&&c.pp?c.pp:{};}
+/* 14/12 : signes confirmes (x verification, France 13 partants et +) - test_outsiders_histo.py ; [libelle, x, test(x)] */
+var PP_SIG={
+ ATTELEC:[['ferrure PA+DP',1.23,function(x){return x.q.f2==='PA+DP';}],['ferrure D4',1.18,function(x){return x.q.f2==='D4';}],
+   ['% places carrière top 3',1.17,function(x){return x.tPl;}],['gains de l\'année top 3',1.13,function(x){return x.tGa;}]],
+ ATTELED:[['ferrure PA+DP',1.80,function(x){return x.q.f2==='PA+DP';}],['ferrure D4',1.57,function(x){return x.q.f2==='D4';}],
+   ['ferrure DP',1.40,function(x){return x.q.f2==='DP';}],['3 ans',1.36,function(x){return x.q.age===3;}],
+   ['driver en forme (25-40 % de places sur 90 j)',1.23,function(x){return x.q.fj!=null&&x.q.fj>=.25&&x.q.fj<.4;}]],
+ MONTEC:[['gains de l\'année top 3',1.18,function(x){return x.tGa;}],['ferrure D4',1.15,function(x){return x.q.f2==='D4';}]],
+ MONTED:[['ferrure D4',1.23,function(x){return x.q.f2==='D4';}],['3 ans',1.22,function(x){return x.q.age===3;}]],
+ PLATC:[['entraîneur en forme top 3',1.16,function(x){return x.tFe;}],['gains de l\'année top 3',1.14,function(x){return x.tGa;}]],
+ PLATD:[['jockey en forme top 3',1.37,function(x){return x.tFj;}],['% places carrière top 3',1.30,function(x){return x.tPl;}],
+   ['% places carrière ≥ 50 %',1.26,function(x){return x.q.pl!=null&&x.q.pl>=.5;}],['déjà placé sur l\'hippodrome',1.24,function(x){var h=hOf(x.o.num);return !!(h&&h.hp>0);}]],
+ HAIESC:[['entraîneur en forme top 3 (peu de cas)',1.41,function(x){return x.tFe;}],['déjà placé sur la distance',1.20,function(x){return !!x.q.dpl;}]],
+ HAIESD:[['déjà placé sur la distance',1.26,function(x){return !!x.q.dpl;}],['jockey en forme (25-40 % de places sur 90 j)',1.25,function(x){return x.q.fj!=null&&x.q.fj>=.25&&x.q.fj<.4;}]]};
+function pronoP(P,E){/* 14/12 : PRONO PROBABLE, tous les partants (sans ecarts), cote PMU du moment. Information. */
+  var T=(D.ppt&&D.ppt.p4)?D.ppt:{p4:[],c4:[],c5:[]},etr=D.zone!=='FRA';/* 15/12 : aussi les courses etrangeres (ordre des cotes) */
+  var A=P.concat(E||[]).filter(function(o){return o.cp!=null&&o.cp===o.cp;});if(A.length<5)return '';
+  var fo=A.slice().sort(par('cp')),disc=String((D.infos||{}).discipline||'').toUpperCase();
+  var dk=disc.indexOf('MONT')>=0?'MONTE':disc.indexOf('ATTEL')>=0?'ATTELE':disc.indexOf('PLAT')>=0?'PLAT':disc.indexOf('HAIE')>=0?'HAIES':'';
+  var n13=fo.length>=13;
+  var X=fo.map(function(o,i){return {o:o,i:i,g:i<4?'A':i<8?'B':i<12?'C':'D',q:ppOf(o.num),p4:T.p4[Math.min(i,T.p4.length-1)]||0};});
+  function top3(f){return X.filter(function(x){var v=f(x);return v!=null&&v===v;}).sort(function(a,b){return f(b)-f(a)||a.i-b.i;}).slice(0,3).map(function(x){return x.o.num;});}
+  var tPl=top3(function(x){return x.q.pl;}),tGa=top3(function(x){return x.q.ga;}),tFj=top3(function(x){return x.q.fj;}),tFe=top3(function(x){return x.q.fe;});
+  X.forEach(function(x){var n=x.o.num;x.tPl=tPl.indexOf(n)>=0;x.tGa=tGa.indexOf(n)>=0;x.tFj=tFj.indexOf(n)>=0;x.tFe=tFe.indexOf(n)>=0;x.sg=[];
+    if(n13&&!etr&&PP_SIG[dk+x.g])PP_SIG[dk+x.g].forEach(function(s){try{if(s[2](x))x.sg.push(s);}catch(e){}});
+    x.m=x.sg.reduce(function(a,s){return Math.max(a,s[1]);},1);x.est=Math.min(.95,x.p4*x.m);});
+  var O=X.slice();/* 14/12 soir : ordre pur des cotes (test_x_selection.py : les signes ne font pas mieux que la cote) */
+  var nb=function(x){var t=x.o.num+' : '+(x.i+1)+'e favori · groupe '+x.g+(T.p4.length?' · chance d\'être dans les 4 : '+Math.round(x.est*100)+' %':'')+(x.sg.length?' · '+x.sg.map(function(s){return s[0]+' x'+s[1];}).join(' · '):'');
+    return '<span title="'+t+'" style="cursor:help'+(x.sg.length?';color:#ffd54f':'')+'">'+x.o.num+'</span>';};
+  var L=function(a){return a.length?a.map(nb).join(' - '):'—';};
+  var outs=O.filter(function(x){return x.i>=8&&x.i<=10;});/* X = 9e, 10e, 11e favoris */
+  var cp=function(k){var c=T[k]||[];return c.length?c.slice(0,5).map(function(z){return z[0]+' '+z[1]+' %';}).join(' · '):'—';};
+  var tip='Classement = ordre de la cote PMU du moment (tous les partants, sans écarts). Bases = 2 premiers favoris, complément = 3e à 8e, outsiders X = 9e, 10e et 11e favoris. Test France 13 partants et + (8 435 courses) : top 8 + ces 3 X contiennent les 4 premiers 72.6 % des fois et les 5 premiers 60.4 % (top 8 seul : 36.6 % / 21.1 %). Les signes historiques (en jaune au survol) sont une information : ils ne font pas mieux que la cote. Groupes : A = 1-4, B = 5-8, C = 9-12, D = 13 et +. Information.';
+  return '<li style="list-style:none;margin:3px 0 3px -8px"><details'+(PP_OPEN?' open':'')+' ontoggle="PP_OPEN=this.open" style="background:#141022;border:1px solid #b388ff;border-radius:6px;padding:3px 8px">'
+    +'<summary style="cursor:pointer;color:#b388ff;font-weight:bold;font-size:15px" title="'+tip+'">🔮 Prono probable</summary>'
+    +'<div style="font-size:14px;line-height:1.7;margin-top:4px">'
+    +'<div>🔑 <b>Bases</b> : <b>'+L(O.slice(0,2))+'</b></div>'
+    +'<div>➕ <b>Complément</b> : '+L(O.slice(2,8))+'</div>'
+    +'<div>🎯 <b>Outsiders X</b> : '+(outs.length?L(outs):'<span style="color:#9fb3c8">— (moins de 9 partants)</span>')+' <span style="font-size:12px;color:#9fb3c8">(9e, 10e, 11e favoris)</span></div>'
+    +'<div>📋 <b>Classement</b> : '+L(O.slice(0,8))+' <span style="color:#78879a">│</span> '+L(O.slice(8,12))+(O.length>12?' <span style="color:#78879a">│</span> '+L(O.slice(12)):'')+'</div>'
+    +'<div style="font-size:12px;color:#9fb3c8">Arrivées types'+(etr?' (courses françaises)':'')+' : 4 premiers '+cp('c4')+' — 5 premiers '+cp('c5')+'</div>'
+    +'<div style="font-size:11.5px;color:#78879a">'+'Ordre de la cote PMU du moment.'+(etr?' Course étrangère : taux mesurés sur les courses françaises.':'')+(n13&&!etr?' En jaune : signe historique, information seulement (survol).':'')+' │ = top 8 · top 12.</div>'
+    +'</div></details></li>';}
+function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en attele France 13+), 10 meilleurs jockeys (J.rang)
+  et 10 meilleurs entraineurs (E.rang) de la page Crack, reclasses dans la course ; communs dans l'ordre de la cote. Tous les partants */
+  var A=P.concat(E||[]);
+  var fo=A.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(par('cp'));
+  if(fo.length<5)return '';
+  var t=fo.slice(0,12);
+  var disc=String((D.infos||{}).discipline||'').toUpperCase(),nPt=(D.chevaux||[]).filter(function(c){return !c.npPMU;}).length;
+  if(D.zone==='FRA'&&disc.indexOf('ATTEL')>=0&&nPt>=13&&fo.length>=13&&fo.some(function(o){return o.fer;})){
+    var c=[fo[12],fo[13]].filter(function(o){return o&&o.fb;})[0];if(c&&!t[11].fb)t[11]=c;}
+  function rg(o,k){var v=Number(o[k]);return (o[k]==null||!(v>0))?null:v;}
+  if(!t.some(function(o){return rg(o,'jr')!=null||rg(o,'er')!=null;}))return '';
+  function top(k){return t.map(function(o,i){return {o:o,i:i,v:rg(o,k)};}).sort(function(a,b){
+    if(a.v==null&&b.v==null)return a.i-b.i;if(a.v==null)return 1;if(b.v==null)return -1;return a.v-b.v||a.i-b.i;}).slice(0,10).map(function(x){return x.o.num;});}
+  var J=top('jr'),En=top('er'),Js={},Es={};J.forEach(function(n){Js[n]=1;});En.forEach(function(n){Es[n]=1;});
+  var Cm=t.filter(function(o){return Js[o.num]&&Es[o.num];}).map(function(o){return o.num;});
+  var rJ=J.filter(function(n){return !Es[n];}),rE=En.filter(function(n){return !Js[n];});
+  var tip='Parmi les 12 favoris au départ (avec l\'échange de ferrure en trot attelé France 13 partants et +) : les 10 meilleurs jockeys (J.rang) et les 10 meilleurs entraîneurs (E.rang) de la page Crack, reclassés dans la course (sans rang = en dernier). Communs dans l\'ordre de la cote. Suit la cote PMU du moment. Information.';
+  var tipD='Dernier commun (le moins bien coté) : arrive dans les 4 premiers environ 14 % des fois, contre environ 40 % pour un autre commun (test France). Tout ou rien.';
+  function lg(ic,lab,col,v){return '<div>'+ic+' <span style="color:'+col+'">'+lab+'</span> : '+v+'</div>';}
+  return '<li style="background:#0c1e28;border:1px solid #4fc3f7;border-radius:6px;padding:3px 8px;margin:3px 0 3px -8px;list-style:none;font-size:15px;font-weight:bold" title="'+tip+'">'
+    +lg('🏇','Crack jockeys ('+J.length+')','#4fc3f7',J.join(' - '))
+    +lg('👔','Crack entraîneurs ('+En.length+')','#4fc3f7',En.join(' - '))
+    +lg('🤝','Communs jockey + entraîneur','#81c784',(Cm.length?(Cm.length>=5?Cm.slice(0,-1).join(' - ')+' - <span style="color:#78879a;cursor:help" title="'+tipD+'">'+Cm[Cm.length-1]+' <i style="font-size:11px;font-weight:normal">tout ou rien</i></span>':Cm.join(' - ')):'—'))
+    +'<div style="font-size:12px;font-weight:normal;color:#9fb3c8;margin-left:22px">(reste jockey : '+(rJ.length?rJ.join(' - '):'—')+' · reste entraîneurs : '+(rE.length?rE.join(' - '):'—')+')</div></li>';}
+/* 13/12 : RAPPORTS DEFINITIFS PMU + SOREC en direct (champ "rap" du fichier direct PMU, envoye par rapports_live_push.py) */
+var RAP=null,RAP_T=null,RAP_OPEN={S:false,P:false};
+function rapNb(v,dh){var x=Number(v);if(!(x===x))return esc(v);var t=x.toFixed(2).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return t.join(',')+(dh?' Dh':' €');}
+function rapTab(blocs,dh){var h='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr style="color:#8aa"><th style="text-align:left;padding:3px 8px">Jeu</th><th style="text-align:left;padding:3px 8px">Combinaison</th><th style="text-align:right;padding:3px 8px">Rapport'+(dh?' (Dh)':' (€)')+'</th></tr>';
+  (blocs||[]).forEach(function(b){(b.l||[]).forEach(function(l,i){var lib=(l.length>2&&l[2]&&l[2]!==b.j)?' <small style="color:#9fb3c8">('+esc(l[2])+')</small>':'';
+    h+='<tr style="'+(i===0?'border-top:1px solid #2b3240':'')+'"><td style="padding:3px 8px;font-weight:bold">'+(i===0?esc(b.j)+(b.m?' <small style="color:#9fb3c8;font-weight:normal">mise '+String(b.m).replace('.',',')+(dh?' Dh':' €')+'</small>':''):'')+'</td>'
+      +'<td style="padding:3px 8px;color:#ffd54f;font-weight:bold">'+esc(l[0])+lib+'</td><td style="padding:3px 8px;text-align:right;color:'+(typeof l[1]==='number'?'#81c784':'#e57373')+';font-weight:bold">'+rapNb(l[1],dh)+'</td></tr>';});});
+  return h+'</table>';}
+function rapAff(){var el=gid('RAPL');if(!el)return;var R=RAP||{},h='';/* 16/12 : les 2 rideaux des l'arrivee, avec message d'attente */
+  if(!RAP&&!(D.arrivee&&D.arrivee.length))return;
+  var dep=depMs(),tard=dep&&Date.now()-dep>240*60000,att=function(q){return tard?'Rapports '+q+' non disponibles.':'En attente des rapports '+q+'…';};
+  var bloc=function(k,titre,col,blocs,dh,vide){return '<details id="RAPD'+k+'"'+(RAP_OPEN[k]?' open':'')+' style="margin:12px 0 0;background:#11151c;border:1px solid '+col+';border-radius:10px;padding:6px 12px">'
+    +'<summary style="cursor:pointer;color:'+col+';font-weight:bold;font-size:15px">'+titre+'</summary>'+((blocs&&blocs.length)?rapTab(blocs,dh):'<div style="color:#9fb3c8;font-size:12px;padding:6px 0">'+vide+'</div>')+'</details>';};
+  if((R.s&&R.s.length)||R.s_abs)h+=bloc('S','💰 Rapports Sorec','#ff9800',R.s,true,'Course non proposée par la Sorec.');
+  else h+=bloc('S','💰 Rapports Sorec','#ff9800',null,true,att('Sorec'));
+  h+=bloc('P','💶 Rapports PMU','#4fc3f7',R.p,false,att('PMU'));
+  el.innerHTML=h;['S','P'].forEach(function(k){var d=gid('RAPD'+k);if(d)d.addEventListener('toggle',function(){RAP_OPEN[k]=d.open;});});}
+function rapFini(){return RAP&&RAP.p&&RAP.p.length&&((RAP.s&&RAP.s.length)||RAP.s_abs);}
+function rapLive(){if(D.verrou)return;if(RAP_T)clearTimeout(RAP_T);
+  lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP))RAP=p.rap;try{rapAff();}catch(e){}
+    if(rapFini())return;var dep=depMs();if(dep&&(Date.now()<dep-60000||Date.now()-dep<240*60000))RAP_T=setTimeout(rapLive,Date.now()>dep?30000:60000);});}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
   var t='',L={D4:'D4',DA:'DA',DP:'DP',P:'prot.','D+P':'D+prot.',F:'ferré'};
@@ -824,6 +1065,25 @@ function n13Calc(P){var PCR=pcSE(),NT=ncmNotes(P),n13=NT.slice(0,13).map(functio
   [2,1,0].forEach(function(i){while(tot>12&&kk[i].length){cut.unshift(kk[i].pop());tot--;}});
   while(tot>12&&repC.length){cut.unshift(repC.pop());tot--;}
   return {PCR:PCR,n13:n13,p13:p13,hors:NT.slice(13).map(function(t){return t.o.num;}),ords:ords,kk:kk,cut:cut,fin:kk[0].concat(kk[1],kk[2]),rep:rep,repC:repC,sgO:sgO,sgAll:sgAll,sgK:sgK,sgCut:sgCut,tot:tot};}
+/* 19/12 : numeros en chute (cote en baisse) par source PMU / Sorec / ZEturf - version A (plus forte baisse) et B (cote actuelle) */
+function chuteHtml(P){var SRC=[['Sorec','es','cs','#c62828','#ff6b6b'],['PMU','ep','cp','#1565c0','#64b5f6'],['ZEturf','ez','cz','#2e7d32','#81c784']];
+  var L=(P||[]).filter(function(o){return !o.np;}),dn=function(o,k){var v=o[k];return v!=null&&v===v&&v*100<=-0.05;};
+  var G={};SRC.forEach(function(s){G[s[0]]=L.filter(function(o){return dn(o,s[1]);});});
+  if(!SRC.some(function(s){return G[s[0]].length;}))return '';
+  var n3={};L.forEach(function(o){if(SRC.every(function(s){return dn(o,s[1]);}))n3[o.num]=1;});
+  var chip=function(o,s){return '<span style="display:inline-flex;flex-direction:column;align-items:center"><span style="width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;background:'+s[3]+(n3[o.num]?';box-shadow:0 0 0 2px #FFD700':'')+'">'+o.num+'</span><span style="font-size:9.5px;color:#00e676">'+Math.round(o[s[1]]*100)+'</span></span>';};
+  var cx=[],col=function(tit,tri,cle){var h='<div style="background:#0b161a;border:1px solid #1d3a40;border-radius:8px;padding:6px 7px;flex:1 1 230px;min-width:0"><div style="font-size:11px;color:#9fb3c8;margin-bottom:4px">'+tit+'</div>';
+    SRC.forEach(function(s,i){var a=G[s[0]].slice().sort(function(x,y){return tri(x,y,s);});cx.push(cle+' '+s[0]+' : '+(a.length?a.map(function(o){return o.num;}).join('-'):'—'));
+      h+='<div style="display:flex;align-items:flex-start;gap:6px;padding:4px 0'+(i?';border-top:1px dashed #20343a':'')+'"><div style="min-width:44px;font-size:11.5px;font-weight:bold;padding-top:6px;color:'+s[4]+'">'+s[0]+'</div><div style="display:flex;flex-wrap:wrap;gap:4px">'
+        +(a.length?a.map(function(o){return chip(o,s);}).join(''):'<span class="z" style="font-size:12px;padding-top:6px">—</span>')+'</div></div>';});
+    return h+'</div>';};
+  var A=col('A · par chute la plus forte',function(x,y,s){return (x[s[1]]-y[s[1]])||(x.num-y.num);},'A'),
+      B=col('B · par cote actuelle',function(x,y,s){var a=x[s[2]],b=y[s[2]];return ((a==null?999:a)-(b==null?999:b))||(x.num-y.num);},'B');
+  return '<div style="border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b style="color:#FFD700;font-size:13px">📉 Numéros en chute (évolution de cote)</b>'
+    +'<button onclick="try{navigator.clipboard.writeText(document.getElementById(\'CHUTEC\').value)}catch(e){}" style="font-size:11px;background:#13294b;color:#4fc3f7;border:1px solid #2c4a6e;border-radius:4px;cursor:pointer">📋 copier</button></div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:10px">'+A+B+'</div>'
+    +'<div style="font-size:10.5px;color:#78909c;margin-top:6px">Chiffre sous le numéro = baisse de la cote en % (PMU : depuis la cote du matin · Sorec : depuis la cote d\'ouverture · ZEturf : depuis la cote de référence). Cerclé d\'or = en chute sur les 3 sources. Cote stable (0 %) non retenue. Mis à jour en direct.</div>'
+    +'<textarea id="CHUTEC" readonly style="display:none">'+cx.join('\n')+'</textarea></div>';}
 function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.arrivee||[]).slice(0,5);
   var bl=function(n,st){var o=AR.indexOf(n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;padding:0 4px;font-size:15px;font-weight:bold;background:#ffd54f;color:#1a1a1a;'+(st||'')+(o?';box-shadow:0 0 0 3px #ffb300':'')+'">'+n+'</span>';};
   var n13=Q.n13,hors=Q.hors,kk=Q.kk,cut=Q.cut,ords=Q.ords;
@@ -852,6 +1112,7 @@ function detN13(P,E){var Q=n13Calc(P),PCR=Q.PCR;var nPt=P.length+E.length,AR=(D.
       +hS.map(function(o){return hRow(o,'c');}).join('')+'</div>';}
   t+='<div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:7px;margin-bottom:8px">'+cols+'</div>';
   t+='<div style="font-size:11.5px;color:#9fb3c8;margin:4px 0 12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);line-height:1.5"><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#00e676"></span> à garder : Base chance ≥ 12 % · 1ère chance ≥ 10 % et score ≥ +2 · Couvrir chance ≥ 6 % et total évol &lt; +10 · Base avis positif · Couvrir en Consensus baisse &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#ff5252"></span> signe d\'élimination : chance &lt; 2 % · total évol ≥ +23 · ❌ ≥ 3 (Base) ou ≥ 4 (1ère, Couvrir) · 1ère : score ≤ −2 · Base : total évol ≥ +10 ou ✅ 0 · 1ère et Couvrir : ferré alors que la majorité est D4, ou avis négatif · Base : chance 8 à 12 % et Consensus hausse · calculé sans écarts · C↓ / C↑ / Div. = mouvement des cotes (change jusqu\'au départ) · étiquettes D4 / DA / DP / prot. / ferré et avis +/− = déclarés au PMU (en Base, ferré et avis − restent une information)</div>';
+  try{t+=chuteHtml(P);}catch(e){}
   var fin=Q.fin,rep=Q.rep,repC=Q.repC,sgK=Q.sgK,ret=cut.concat(Q.sgCut);
   /* 09/12 : sous-notes (10e et plus dans la Note avec signes forts) et Liste finale renforcee (9 premiers de la Liste + sous-notes + suite de la Liste, 12 max) */
   var SN={},LFr=null;try{var LN0=ncmNotes(P).map(function(t){return t.o.num;}),RN={},RCH={},PO={};LN0.forEach(function(n,i){RN[n]=i+1;});P.forEach(function(o){PO[o.num]=o;});
@@ -950,7 +1211,7 @@ function repFiche(P,E){E=E||[];CRM_H='';
     lg+='<div class="crml"><span class="crmlt" style="color:#4fc3f7">'+q[2]+' <small>('+c.length+')</small></span><span class="crmn">'
       +(c.length?c.map(function(n){return '<span class="crmb'+rg(n)+'">'+n+sg(n)+'</span>';}).join(''):'<span class="z">—</span>')
       +'</span></div>';});
-  lg+='<div class="crlgu">5 / 6 premiers = les 5 ou 6 premiers des 6 critères de la Fiche VIP, sans doublons. Méth + VIP + Paires = seulement Méthodes, Points VIP et Score Paires. '
+  lg+='<div class="crlgu">5 / 6 premiers = les 5 ou 6 premiers des 6 critères de la Fiche VIP, sans doublons. <span style="color:#90a4ae;text-decoration:line-through">gris barré</span> = rouge écartable (cote 100 et + ou hausse +100 et + ; en plat cote 50 et +) : 3 à 5 % dans les 4 premiers, grisé seulement. Méth + VIP + Paires = seulement Méthodes, Points VIP et Score Paires. '
     +'Test 24/11–08/12, Trio complet dans la ligne : France 13 partants et + : 6 premiers 67 % (≈ 11 chevaux), Méth + VIP + Paires 6 : 51 % (≈ 9) contre 42 % pour les 4 premiers (≈ 9) · '
     +'France 12 partants ou moins : 6 premiers 88 % (≈ 9), Méth + VIP + Paires 6 : 75 % (≈ 8) · Étranger : 6 premiers 74 % (≈ 9), Méth + VIP + Paires 6 : 72 % (≈ 8).</div>';
   /* 09/12 : 6 premiers + 5 premiers de la colonne Class. des Numeros cles, et Class. 10 */
@@ -1086,6 +1347,65 @@ function afficherNote(P,E){E=E||[];var C=document.getElementById('NCMC');if(!C)r
   document.getElementById('NCM').innerHTML=h;
   var lg=document.getElementById('NCMLEG');if(lg)lg.addEventListener('toggle',function(){NCM_LEG=lg.open;});
   Array.prototype.forEach.call(document.querySelectorAll('#NCM tr.ncml'),function(tr){tr.onclick=function(e){if(e.target&&e.target.tagName==='INPUT')return;NCM_SEL=+tr.getAttribute('data-n');afficherNote(P,E);};});}
+/* 16/12 : ROUGES ECARTABLES GRISES (affichage seulement, aucun ecart automatique). Regle mesuree (test_rouges.py, archives 24/11-15/12) :
+   rouge ▲ (total evol >= +23 ou ZEturf > +200 %) ET (cote PMU >= 100 ou total evol >= +100 ; en plat : cote >= 50) -> 3 a 5 % dans les 4 premiers.
+   Grise et barre partout sur la page (pastilles, tableaux, listes de numeros), recalcule a chaque affichage. Hicham reste libre de l'ecarter. */
+var GA={},GA_TIP='Rouge écartable : cote 100 et + ou hausse +100 et + (en plat : cote 50 et +) — 3 à 5 % dans les 4 premiers. Grisé seulement : à toi de l\'écarter ou non.';
+function gaCalc(){var G={};try{var Lz=lignes(),pl=/PLAT/i.test(String((D.infos||{}).discipline||''));
+  Lz.P.forEach(function(o){if(o.cp==null||o.np)return;var up=(o.tev!=null&&o.tev>=23)||(o.ez!=null&&o.ez>2);
+    if(up&&(o.cp>=100||(o.tev!=null&&o.tev>=100)||(pl&&o.cp>=50)))G[String(o.num)]=1;});}catch(e){}return G;}
+function gaDom(){if(!document.body)return;GA=gaCalc();
+  var i,el,L=document.querySelectorAll('.gA');for(i=0;i<L.length;i++){var tt='';for(var q=L[i].firstChild;q;q=q.nextSibling){if(q.nodeType===3)tt+=q.nodeValue;}if(!GA[tt.trim()]){L[i].classList.remove('gA');L[i].removeAttribute('data-ga');}}
+  L=document.querySelectorAll('.gAt');for(i=0;i<L.length;i++)L[i].classList.remove('gAt');
+  L=document.querySelectorAll('span.gAw');for(i=0;i<L.length;i++){if(!GA[L[i].textContent.trim()])L[i].parentNode.replaceChild(document.createTextNode(L[i].textContent),L[i]);}
+  var vide=true;for(var k in GA){vide=false;break;}if(vide)return;
+  var A=document.body.getElementsByTagName('*');
+  for(i=0;i<A.length;i++){el=A[i];if(el.classList.contains('gA')||el.classList.contains('gAw'))continue;
+    var t='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3)t+=c.nodeValue;}t=t.trim();   /* texte propre (pastille avec petit badge comprise) */
+    if(!/^\d{1,2}$/.test(t)||!GA[t])continue;
+    if(el.classList.contains('crmb')||el.classList.contains('crms')||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){el.classList.add('gA');if(!el.title)el.title=GA_TIP;}}
+  L=document.querySelectorAll('input.cbe');for(i=0;i<L.length;i++){if(GA[L[i].getAttribute('data-n')]){var td=L[i].closest('td');if(td)td.classList.add('gAt');}}
+  var R=document.getElementById('REP');if(R){var W=document.createTreeWalker(R,NodeFilter.SHOW_TEXT,null),N=[],nd;while((nd=W.nextNode()))N.push(nd);
+    N.forEach(function(nd){var p=nd.parentNode;if(!p||(p.classList&&(p.classList.contains('gA')||p.classList.contains('gAw'))))return;
+      var v=nd.nodeValue;if(!/\d{1,2}\s-\s\d{1,2}/.test(v))return;var ch=false;
+      var h=v.replace(/\d{1,2}(?:\s-\s\d{1,2})+/g,function(seq){return seq.replace(/\d{1,2}/g,function(n){if(GA[n]){ch=true;return '\u0001'+n+'\u0002';}return n;});});
+      if(!ch)return;var f=document.createDocumentFragment();h.split(/(\u0001\d{1,2}\u0002)/).forEach(function(part){var m=/^\u0001(\d{1,2})\u0002$/.exec(part);
+        if(m){var sp=document.createElement('span');sp.className='gAw';sp.title=GA_TIP;sp.textContent=m[1];f.appendChild(sp);}else if(part)f.appendChild(document.createTextNode(part));});
+      p.replaceChild(f,nd);});}}
+var _aff0=afficher;afficher=function(){var r=_aff0.apply(this,arguments);try{gaDom();}catch(e){}return r;};
+setInterval(function(){try{gaDom();}catch(e){}},5000);
+/* 17/12 : carte "Difficulte de la course" (juste sous les Duos conseilles).
+   v2 : badge ABSOLU d'apres le taux attendu "5 premiers dans le Top 8" (>=45 % Facile, >=25 % Moyenne, sinon Difficile ; 8 partants ou moins = Facile)
+   + force du favori (solide / moyen / fragile) = niveau relatif a la discipline et au nombre de partants, d'apres les cotes PMU du moment */
+function diffHtml(L){var Z=D.dz;
+  if(!Z||!Z.g||D.zone!=='FRA')return '';
+  var v=(L||[]).filter(function(o){return !o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>1;});
+  if(v.length<4)return '';
+  var n=v.length,pb=n<=8?'<=8':(n<=11?'9-11':(n<=14?'12-14':'15+')),s=(Z.s||{})[pb];if(!s)return '';
+  var su=0,mx=0,fav=null;v.forEach(function(o){var i=1/o.cp;su+=i;if(i>mx){mx=i;fav=o;}});
+  var pm=mx/su,niv=pm>=s[1]?'F':(pm>=s[0]?'M':'D');
+  var T=function(k){return (Z.t||{})[pb+'|'+k]||null;},t=T(niv)||{},pc=function(x){return x==null?'—':x+' %';};
+  var ab=pb==='<=8'?'F':(t.t8==null?niv:(t.t8>=45?'F':(t.t8>=25?'M':'D')));
+  var LB={F:['🟢 Facile','#69f0ae','#0f2e14','#2e7d32'],M:['🟠 Moyenne','#ffca28','#33270a','#8d6e00'],D:['🔴 Difficile','#ff8a80','#3a1010','#b71c1c']};
+  var FV={F:['🟢 solide','#69f0ae'],M:['🟠 moyen','#ffca28'],D:['🔴 fragile','#ff8a80']};
+  var TR={'<=8':'de 8 partants ou moins','9-11':'de 9 à 11 partants','12-14':'de 12 à 14 partants','15+':'de 15 partants et plus'};
+  var GR={TROT:'trot',PLAT:'plat',OBSTACLE:'obstacle'};
+  var st=[['Le favori gagne',t.g],['Le favori est placé',t.p]];
+  if(n>=11){st.push(['Les 5 premiers dans le Top 8',t.t8]);st.push(['Les 5 premiers dans le Top 10',t.t10]);}
+  else if(n>=9){st.push(['Les 4 premiers dans le Top 6',t.t6]);st.push(['Les 5 premiers dans le Top 8',t.t8]);}
+  else st.push(['Les 4 premiers dans le Top 6',t.t6]);
+  var dis=String((D.infos||{}).discipline||''),cle=n>=9?'t8':'t6',lab=n>=9?'Top 8':'Top 6 (4 premiers)';
+  var h='<div style="margin:0;border:1px solid '+LB[ab][3]+';border-radius:12px;padding:10px 12px;background:#101722;max-width:440px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#FFD700;font-size:15px">🎯 Difficulté de la course</b>'
+    +'<span style="font-weight:bold;font-size:13px;padding:3px 10px;border-radius:20px;background:'+LB[ab][2]+';color:'+LB[ab][1]+';border:1px solid '+LB[ab][3]+'">'+LB[ab][0]+'</span></div>'
+    +'<div style="font-size:12.5px;color:#9fb3c8;margin:4px 0 8px">'+esc(dis)+(dis?' · ':'')+n+' partants · favori n°'+fav.num+' à '+fc(fav.cp)+' · mis à jour en direct</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">'
+    +st.map(function(x){return '<div style="background:#0b111a;border:1px solid #2b3240;border-radius:10px;padding:6px 9px"><div style="font-size:11.5px;color:#9fb3c8">'+x[0]+'</div><div style="font-size:19px;font-weight:bold;color:#fff">'+pc(x[1])+'</div></div>';}).join('')
+    +'</div><div style="margin-top:8px;font-size:15px;color:#e0e0e0;background:#0b111a;border:1px dashed #2b3240;border-radius:8px;padding:7px 10px">'
+    +'Favori : <b style="color:'+FV[niv][1]+'">'+FV[niv][0]+'</b> pour une course de '+(GR[Z.g]||'')+' '+TR[pb]
+    +'<br><span style="color:#b0bec5;font-size:13px">'+lab+' selon la force du favori : '+['F','M','D'].map(function(k){var q=T(k)||{};return (k===niv?'<b style="color:#e0e0e0">':'')+FV[k][0].split(' ')[1]+' '+pc(q[cle])+(k===niv?'</b>':'');}).join(' · ')+'</span></div>'
+    +'<div style="font-size:11.5px;color:#78909c;margin-top:6px">Échelle du badge (5 premiers dans le Top 8) : 🟢 Facile ≥ 45 % · 🟠 Moyenne 25 à 45 % · 🔴 Difficile &lt; 25 % (8 partants ou moins : Facile). Taux mesurés sur les courses françaises de même discipline et de même nombre de partants (12 derniers mois).</div></div>';
+  return h;}
 function afficher(){if(D.verrou)return;
   var R=lignes(),P=R.P,E=R.E,fav=P.slice().sort(par('cp'))[0];
   var bt=document.getElementById('btnTri');bt.className=TRIG?'on':'';bt.textContent='Tri global : '+(TRIG?'activé':'désactivé');
@@ -1144,8 +1464,12 @@ function afficher(){if(D.verrou)return;
   try{r+=ferFront(P,E);}catch(e){}
   try{r+=reducF(P,E);}catch(e){}
   try{r+=posTab(P,E);}catch(e){}
+  try{r+=tocNC(P,E);}catch(e){}
+  try{r+=crackJE(P,E);}catch(e){}
+  try{r+=pronoP(P,E);}catch(e){}
+  try{r+=ferG(P,E);}catch(e){}
   r+='</ul>';
-  document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});}afficherNote(P,E);
+  document.getElementById('REP').innerHTML=r+(CCV_H?'<div style="margin:10px 0 0;max-width:460px">'+CCV_H+'</div>':'');try{var pz=gid('POSD');if(pz)pz.addEventListener('toggle',function(){POS_OPEN=pz.open;});['RFg','RFb','FL10','FL20','FL50'].forEach(function(k){var e=gid(k+'D');if(e)e.addEventListener('toggle',function(){RF_OPEN[k]=e.open;});});}catch(e){}var crmE=document.getElementById('CRM');if(crmE){crmE.innerHTML=CRM_H;placer();var cd=gid('CLSD');if(cd)cd.addEventListener('toggle',function(){CLS_OPEN=cd.open;});var pd=gid('PCD');if(pd)pd.addEventListener('toggle',function(){PC_OPEN=pd.open;});var eg=gid('EVGD');if(eg)eg.addEventListener('toggle',function(){EVG_OPEN=eg.open;});}afficherNote(P,E);
   var VE=document.getElementById('VEI');
   if(!(D.veille&&D.veille.ordre&&D.veille.ordre.length)){VE.innerHTML='<div class="note" style="padding:0 14px">Pas de prono veille pour cette course (partants pas encore publiés par le PMU ou course hors programme).</div>';}
   else{var byN={};R.L.forEach(function(o){byN[String(o.num)]=o;});
@@ -1219,11 +1543,11 @@ function charger(){if(fini||D.verrou||CH_EC)return;CH_EC=true;var avS=!!sorec,av
   CH_OK=!!r[0]&&(!avS||!!r[1])&&(!D.site||!avZ||!!r[2]);
   CH_EC=false;afficher();planifier();}).catch(function(){CH_EC=false;planifier();});}
 var ARR0=(D.arrivee&&D.arrivee.length)?1:0,ARR_T=null,ARR_OFF=null;
-function arrPlan(){if(ARR_T)clearTimeout(ARR_T);var dep=depMs();if(dep&&Date.now()-dep>90*60000)return;ARR_T=setTimeout(arrLive,60000);}
+function arrPlan(){if(ARR_T)clearTimeout(ARR_T);var dep=depMs();if(dep&&Date.now()-dep>90*60000)return;ARR_T=setTimeout(arrLive,(dep&&Date.now()>dep)?30000:60000);}
 function arrAff(a,off){var el=gid('ARRL');if(!el)return;el.innerHTML='<div class="arrbox'+(off?'':' prov')+'"><div class="at">🏆 '+(off?'ARRIVÉE OFFICIELLE':'ARRIVÉE PROVISOIRE')+'</div><div class="an">'+a.join(' - ')+'</div></div>';}
 function arrLive(){if(ARR0||D.verrou)return;var dep=depMs();if(dep&&Date.now()<dep-60000){arrPlan();return;}
   lire('pmu').then(function(p){if(p&&p.arr&&p.arr.length){var a=p.arr.slice(0,6),off=!!p.off;
-    if(String(a)!==String(D.arrivee||[])||off!==ARR_OFF){D.arrivee=a;ARR_OFF=off;arrAff(a,off);try{afficher();}catch(e){}}if(off)return;}
+    if(String(a)!==String(D.arrivee||[])||off!==ARR_OFF){D.arrivee=a;ARR_OFF=off;arrAff(a,off);try{afficher();}catch(e){}try{rapAff();}catch(e){}}if(off)return;}
     arrPlan();});}
 function planifier(){if(fini)return;if(timer)clearTimeout(timer);var dep=depMs(),r=dep?dep-Date.now():null;timer=setTimeout(charger,(r!=null&&r<10*60000&&r>-FIGE)?10000:60000);}
 function nav(){
@@ -1266,7 +1590,7 @@ var REPRISE_A=0;
 function reprise(){if(document.hidden||D.verrou||!DEMARRE||fini)return;var t=Date.now();if(t-REPRISE_A<5000)return;REPRISE_A=t;
   if(timer)clearTimeout(timer);charger();majFiche();if(t-(window.CYC_DER||0)>60000){window.CYC_DER=t;majCycle();}}
 document.addEventListener('visibilitychange',reprise);window.addEventListener('pageshow',reprise);window.addEventListener('focus',reprise);
-function demarrer(){if(DEMARRE)return;DEMARRE=true;setTimeout(arrLive,10000);setTimeout(majFiche,8000);CYC_T=setTimeout(majCycle,300000);VR={};((D.veille&&D.veille.ordre)||[]).forEach(function(n,i){VR[String(n)]=i+1;});nav();afficher();charger();setInterval(chrono,1000);}
+function demarrer(){if(DEMARRE)return;DEMARRE=true;setTimeout(arrLive,1000);setTimeout(rapLive,1500);setTimeout(majFiche,8000);CYC_T=setTimeout(majCycle,300000);VR={};((D.veille&&D.veille.ordre)||[]).forEach(function(n,i){VR[String(n)]=i+1;});nav();afficher();charger();setInterval(chrono,1000);}
 window.CF_DEMARRER=function(p){p=p||{};for(var k in p){if(Object.prototype.hasOwnProperty.call(p,k))D[k]=p[k];}D.verrou=false;demarrer();};
 nav();if(!D.verrou)demarrer();
 document.addEventListener('change',function(e){var x=e.target;if(!x.classList||!x.classList.contains('cbe'))return;var n=x.getAttribute('data-n');if(x.checked)EC[n]=1;else delete EC[n];try{localStorage.setItem(ECK,JSON.stringify(EC));}catch(err){}afficher();});
