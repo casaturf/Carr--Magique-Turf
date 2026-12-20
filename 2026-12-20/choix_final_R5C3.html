@@ -507,7 +507,7 @@ function clsHtml(P,E){
     ['🏟️ Hippodrome',function(o){return o.h&&o.h.hc?o.h.hp/o.h.hc*1000+o.h.hc:null;},false],
     ['👤 Jockey',function(o){return o.h&&o.h.jv!=null?o.h.jv:null;},false],
     ['🎓 Entraîneur',function(o){return o.h&&o.h.ev!=null?o.h.ev:null;},false]];
-  var h='<details class="crcls" id="CLSD"'+(CLS_OPEN?' open':'')+'><summary>📊 Classements par critère <span>(du meilleur au moins bon)</span></summary><div class="crm crmc">';
+  var h=(function(){try{return t6Html(P,E);}catch(e){return '';}})()+'<details class="crcls" id="CLSD"'+(CLS_OPEN?' open':'')+'><summary>📊 Classements par critère <span>(du meilleur au moins bon)</span></summary><div class="crm crmc">';
   var NC=D.nc||{},PT=D.pt||[];if(D.nc||PT.length){var RC=NC.reco||{},EXn={},nEX=0;E.forEach(function(o){EXn[o.num]=1;nEX++;});
     var numsN=function(t){return String(t||'').split(/[^0-9]+/).filter(function(x){return x;}).map(Number);};
     var ordN=[];numsN(RC.t8).concat(NC.cc||[]).forEach(function(n){if(n>0&&ordN.indexOf(n)<0)ordN.push(n);});
@@ -1411,6 +1411,48 @@ function diffHtml(L){var Z=D.dz;
     +'Favori : <b style="color:'+FV[niv][1]+'">'+FV[niv][0]+'</b> pour une course de '+(GR[Z.g]||'')+' '+TR[pb]
     +'<br><span style="color:#b0bec5;font-size:13px">'+lab+' selon la force du favori : '+['F','M','D'].map(function(k){var q=T(k)||{};return (k===niv?'<b style="color:#e0e0e0">':'')+FV[k][0].split(' ')[1]+' '+pc(q[cle])+(k===niv?'</b>':'');}).join(' · ')+'</span></div>'
     +'<div style="font-size:11.5px;color:#78909c;margin-top:6px">Échelle du badge (5 premiers dans le Top 8) : 🟢 Facile ≥ 45 % · 🟠 Moyenne 25 à 45 % · 🔴 Difficile &lt; 25 % (8 partants ou moins : Facile). Taux mesurés sur les courses françaises de même discipline et de même nombre de partants (12 derniers mois).</div></div>';
+  return h;}
+var T6_OPEN=false;
+function t6Html(P,E){/* 20/12 : Ticket 6 chevaux + favori (backtest 606 courses France 28/11-18/12, 8 partants et + :
+  gagnant 74.6 %, 3 premiers 32.5 %, 4 premiers 18.2 %, 5 premiers 6.3 %). Base = 0 Contre, 3 meilleurs scores ;
+  1ere chance = 0 Contre ou Crack, 2 meilleurs ; Couvrir = le plus joue si TOTAL < 0 et Sorec <= -20 % ;
+  complete par les meilleurs scores Pour/Contre ; favori (cote PMU la plus basse) ajoute s'il n'y est pas. */
+  var L=(P||[]).concat(E||[]).filter(function(o){return !o.np;});if(L.length<5)return '';
+  var PC=pcSE(),AR=(D.arrivee||[]).map(Number),sc=function(o){var x=PC[o.num];return x?x.s:-99;},ncn=function(o){var x=PC[o.num];return x?x.c.length:99;};
+  var NT={};try{ncmNotes(P.concat(E||[])).forEach(function(t,i){NT[t.o.num]=i+1;});}catch(e){}
+  var ord=function(A){return A.slice().sort(function(a,b){return (sc(b)-sc(a))||((NT[a.num]||99)-(NT[b.num]||99))||(a.num-b.num);});};
+  var G=function(g){return L.filter(function(o){return o.groupe===g;});};
+  var tot=function(o){var a=[o.ep,o.es,o.ez].filter(function(x){return x!=null&&x===x;});return a.length>=2?a.reduce(function(s,x){return s+x;},0)*100:null;};
+  var base=ord(G('Base').filter(function(o){return ncn(o)===0;})).slice(0,3);
+  var pre=ord(G('1ere').filter(function(o){return ncn(o)===0||o.star;})).slice(0,2);
+  var feu=[],CV=G('Couvrir');
+  if(CV.length>=2){var M=CV.filter(function(o){return tot(o)!=null;}).sort(function(a,b){return (tot(a)-tot(b))||((a.cp||999)-(b.cp||999))||(a.num-b.num);});
+    if(M.length&&tot(M[0])<0&&M[0].es!=null&&M[0].es===M[0].es&&M[0].es<=-0.20)feu=[M[0]];}
+  if(base.length+pre.length+feu.length>6)base=base.slice(0,2);
+  var S=base.concat(pre,feu),pris=function(o){return S.some(function(x){return x.num===o.num;});};
+  var comp=ord(L).filter(function(o){return !pris(o);});
+  var ajout=[];while(S.length<6&&comp.length){var c=comp.shift();S.push(c);ajout.push(c);}
+  var fav=L.filter(function(o){return o.cp!=null&&o.cp===o.cp;}).sort(function(a,b){return (a.cp-b.cp)||(a.num-b.num);})[0]||null;
+  var favAj=fav&&!pris(fav);
+  var tk=S.map(function(o){return o.num;});if(favAj)tk.unshift(fav.num);
+  var B=base.slice(0,2).map(function(o){return o.num;});if(B.length<2)S.forEach(function(o){if(B.length<2&&B.indexOf(o.num)<0)B.push(o.num);});
+  var ass=tk.filter(function(n){return B.indexOf(n)<0;});
+  if(!favAj){var rv=comp.filter(function(o){return tk.indexOf(o.num)<0;})[0];if(rv)ass.push(rv.num);}
+  var bl=function(o,col){var ar=AR.indexOf(o.num)>=0&&AR.indexOf(o.num)<5;
+    return '<span style="display:inline-flex;width:32px;height:32px;border-radius:16px;align-items:center;justify-content:center;background:'+col+';color:#fff;font-weight:bold;font-size:15px;margin:0 4px 0 0;'+(ar?'box-shadow:0 0 0 3px #FFD700;':'')+'">'+o.num+'</span>';};
+  var lg=function(t,A,col,txt,x){return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1e2f38;flex-wrap:wrap"><b style="width:140px">'+t+'</b>'
+    +(A.length?A.map(function(o){return bl(o,col)+(x?x(o):'');}).join(''):'<span class="z">—</span>')+'<span style="color:#90a4ae;font-size:12px">'+txt+'</span></div>';};
+  var h='<details id="T6D" style="border:1px solid #00bcd4;border-radius:12px;background:#0f1d24;margin:12px 0"'+(T6_OPEN?' open':'')+' ontoggle="T6_OPEN=this.open">'
+    +'<summary style="cursor:pointer;padding:12px 14px;font-size:17px;font-weight:bold;color:#4dd0e1">🎟️ Ticket 6 chevaux + favori <span style="font-size:13px;color:#b0bec5;font-weight:normal">— '+tk.join(' · ')+'</span></summary><div style="padding:4px 14px 14px">';
+  h+=lg('🎯 Base',base,'#1565c0','0 Contre, meilleurs scores Pour / Contre');
+  h+=lg('⭐ 1ère chance',pre,'#2e7d32','0 Contre ou Crack ⭐');
+  h+=lg('💥 Couvrir',feu,'#ff6d00',feu.length?'le plus joué : TOTAL '+Math.round(tot(feu[0]))+' %, Sorec '+Math.round(feu[0].es*100)+' %':'pas de 🔥 retenu (TOTAL négatif et Sorec −20 % ou plus)',function(){return ' 🔥 ';});
+  if(ajout.length)h+=lg('Complément',ajout,'#455a64','meilleurs scores Pour / Contre restants');
+  h+=lg('Favori',fav?[fav]:[],'#6a1b9a',favAj?'pas dans les 6 → ajouté d\'office (cote '+fc(fav.cp)+')':'déjà dans les 6 (cote '+(fav?fc(fav.cp):'—')+')',function(){return favAj?' <span style="background:#6a1b9a;color:#fff;border-radius:9px;padding:2px 8px;font-size:12px;font-weight:bold">➕ favori</span> ':'';});
+  h+='<div style="margin-top:12px;background:#132a33;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.9">Quinté+ / Quarté+ combiné : <b style="color:#FFD700">'+tk.join(' - ')+'</b><br>Tiercé : bases <b style="color:#FFD700">'+B.join(' - ')+'</b> · associés <b style="color:#FFD700">'+ass.join(' - ')+'</b>';
+  if(AR.length>=5){var d5=AR.slice(0,5).filter(function(n){return tk.indexOf(n)>=0;}).length,t3=AR.slice(0,3),tok=B.every(function(n){return t3.indexOf(n)>=0;})&&t3.every(function(n){return B.indexOf(n)>=0||ass.indexOf(n)>=0;});
+    h+='<br><span style="color:'+(d5===5?'#69f0ae':'#ffca28')+';font-weight:bold">Résultat : '+d5+' des 5 premiers dans le ticket'+(d5===5?' ✅':'')+'</span> · Tiercé 2 bases '+(tok?'✅':'❌');}
+  h+='</div><div style="color:#b0bec5;font-size:12px;margin-top:10px;line-height:1.5">Règles : Base = chevaux à 0 Contre, les 3 meilleurs scores · 1ère chance = 0 Contre ou ⭐, les 2 meilleurs · Couvrir = 🔥 le plus joué, seulement si TOTAL négatif et Sorec −20 % ou plus · complété par les meilleurs scores Pour / Contre si moins de 6 · favori (cote PMU la plus basse) ajouté s\'il n\'y est pas. Anneau or = 5 premiers de l\'arrivée. Mis à jour en direct jusqu\'au départ.<br>Mesuré sur 606 courses françaises (28/11 → 18/12, 8 partants et +) : gagnant dans le ticket 74.6 % · 3 premiers 32.5 % · 4 premiers 18.2 % · 5 premiers 6.3 %.</div></div></details>';
   return h;}
 function afficher(){if(D.verrou)return;
   var R=lignes(),P=R.P,E=R.E,fav=P.slice().sort(par('cp'))[0];
