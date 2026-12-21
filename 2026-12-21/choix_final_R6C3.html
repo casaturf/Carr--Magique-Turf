@@ -304,7 +304,7 @@ function MZ(){return M('zeturf')||!!D.zaff;}
 var ECK='fvec_'+D.date+'_'+D.code,EC={};function lireEC(){try{EC=JSON.parse(localStorage.getItem(ECK)||'{}')||{};}catch(e){EC={};}}lireEC();(function(){try{var vk='tc_ec_'+D.date+'_'+D.code,v=JSON.parse(localStorage.getItem(vk)||'null');if(v){Object.keys(v).forEach(function(n){if(v[n])EC[n]=1;});localStorage.setItem(ECK,JSON.stringify(EC));localStorage.removeItem(vk);}}catch(e){}})();
 var CATC={'FAVORI':'#2196F3','BASE':'#4CAF50','OUTSIDER':'#FFC107','SURPRISE':'#FF9800','GROS LOT':'#F44336'},CATO={'FAVORI':0,'BASE':1,'OUTSIDER':2,'SURPRISE':3,'GROS LOT':4};
 function catD(o){return (o&&CATC[o.cat])?'<span class="catd" style="background:'+CATC[o.cat]+'" title="'+o.cat+'"></span>':'';}
-function cb(o){return o.np?catD(o)+String(o.num):'<input type="checkbox" class="cbe" title="Écarter" data-n="'+o.num+'"'+(o.ec?' checked':'')+'>'+catD(o)+o.num;}
+function cb(o){return o.np?catD(o)+String(o.num):'<input type="checkbox" class="cbe" title="Écarter" data-n="'+o.num+'"'+(o.ec?' checked':'')+'>'+catD(o)+(o.npDouteux?'<span title="non-partant douteux" style="color:#ff5252">⚠️</span>':'')+o.num;}
 function ce(o){return o.ec?' class="ec"':'';}
 function ouvRepetees(){var n={};if(!(sorec&&sorec.c))return n;for(var k in sorec.c){var v=sorec.c[k];if(v&&v[2]!=null&&v[3]!==0){var x=String(v[2]);n[x]=(n[x]||0)+1;}}return n;}
 function lignes(){
@@ -325,7 +325,11 @@ function lignes(){
     if(z&&z.sg!=null){if(PREMZ[c.num]){o.oz=PREMZ[c.num][0];o.zVue=PREMZ[c.num][1];}
       if((o.oz==null||o.oz===o.cz)&&z.ref!=null&&z.ref!==z.sg){o.oz=z.ref;o.zVue=null;o.zRef=true;}}
     o.ez=(o.cz!=null&&o.oz)?(o.cz-o.oz)/o.oz:null;
-    if(c.npPMU)o.np=true;
+    /* 21/12 : non-partant PMU (statut lu a la generation) mais cote encore active chez la Sorec / au PMU / chez ZEturf
+       = non-partant douteux : garde dans les calculs, marque ⚠️. Un numero present dans l'arrivee n'est jamais non-partant. */
+    var inArr=(D.arrivee||[]).map(Number).indexOf(Number(c.num))>=0;
+    if(c.npPMU){var act=D.zone!=='FRA'&&((p&&p[0]!=null&&p[3]!==0)||(s&&s[0]!=null&&s[3]!==0)||(z&&z.sg!=null));/* France : 190 non-partants PMU, 23 cotes encore actives, 0 a couru -> pas d'alerte en France */if(inArr)o.npRemis=true;else if(act)o.npDouteux=true;else o.np=true;}
+    if(o.np&&inArr){o.np=false;o.npRemis=true;}
     return o;});
   L.forEach(function(o){o.ec=!o.np&&!!EC[o.num];});
   var P=L.filter(function(o){return !o.np&&!o.ec;}),E=L.filter(function(o){return o.ec;});
@@ -1416,12 +1420,16 @@ function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham
  if(L.length<4)return '';
  var f=function(x){return x==null||x!==x?'—':(Math.round(x*10)/10).toString().replace('.',',');};
  var pct=function(x){return (x>0?'+':'')+Math.round(x*100)+' %';};
- var Hn=function(n,c){return '<span style="display:inline-flex;width:24px;height:24px;border-radius:12px;align-items:center;justify-content:center;font-weight:bold;font-size:12.5px;color:#fff;margin:0 2px;vertical-align:middle;background:'+c+'">'+n+'</span>';};
+ var DTn=P.concat(E).filter(function(o){return o.npDouteux;}).map(function(o){return Number(o.num);}),
+  wd=function(t){return DTn.length?String(t).replace(/\d+/g,function(x){return DTn.indexOf(Number(x))>=0?'⚠️'+x:x;}):t;};
+ var Hn=function(n,c){return (DTn.indexOf(Number(n))>=0?'<span style="color:#ff5252">⚠️</span>':'')+'<span style="display:inline-flex;width:24px;height:24px;border-radius:12px;align-items:center;justify-content:center;font-weight:bold;font-size:12.5px;color:#fff;margin:0 2px;vertical-align:middle;background:'+c+'">'+n+'</span>';};
  var H=[],T=[],h4=function(t){H.push('<div style="color:#ffd740;font-weight:bold;margin-top:8px">'+t+'</div>');T.push('');T.push(t.replace(/<[^>]+>/g,''));};
  var li=function(h,t){H.push('<div>'+h+'</div>');T.push(t);};
  var titre=(document.title||'').replace(/\s+/g,' ').trim();
  var dt=new Date(),hh=('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2);
  T.push('📝 Prono CMT — '+(D.code||'')+' · '+(D.date||'')+' · '+hh);
+ if(DTn.length){H.push('<div style="background:#4a0d0d;border:2px solid #ff1744;border-radius:8px;padding:6px 10px;margin:6px 0;color:#ffcdd2"><b style="color:#ff5252">⚠️ Non-partant douteux : n°'+DTn.join(', n°')+'</b> — annoncé non-partant par le PMU, mais cote encore active. Gardé dans les calculs : vérifie avant de jouer.</div>');
+  T.push('⚠️ Non-partant douteux : n°'+DTn.join(', n°')+' (annoncé non-partant par le PMU, cote encore active) : vérifier avant de jouer.');}
  H.push('<div style="color:#b0bec5;font-size:12px">'+(D.code||'')+' · '+(D.date||'')+' · '+hh+'</div>');
  /* 1. la course : difficulte (meme calcul que le bloc Difficulte de la page) */
  var fav=L.slice().sort(function(a,b){return (a.cp-b.cp)||(a.num-b.num);})[0];
@@ -1478,6 +1486,7 @@ function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham
    +'<br><span style="color:#90a4ae;font-size:12.5px">Mesuré à cote égale : outsider en forte baisse ≈ +2 points dans les 3 premiers ; musique en baisse : pas de pénalité, ne pas écarter pour ça.</span>',
    'Outsiders en forte baisse : '+jn(OU)+(hors.length&&TKn.length?' (hors ticket : '+hors.join(' - ')+')':'')+' · Musique en hausse : '+jn(MH)+' · en baisse : '+jn(MB));
  /* 6. pret a jouer */
+ if(t7&&DTn.length){t7=wd(t7);if(m8)m8=[m8[0],wd(m8[1]),wd(m8[2]),m8[3]];if(mt)mt=[mt[0],wd(mt[1]),wd(mt[2])];if(mg)mg=[mg[0],wd(mg[1])];}
  if(t7){h4('🎟️ Prêt à jouer');
   var y='<b style="color:#FFD700">';
   li('Quinté+ / Quarté+ : '+y+t7+'</b> <span style="color:#90a4ae;font-size:12.5px">('+t7.split(' - ').length+' chevaux)</span>'+(m8?'<br>Élargi : '+y+m8[1]+' - '+m8[2]+'</b> <span style="color:#90a4ae;font-size:12.5px">('+(t7.split(' - ').length+1)+' chevaux, ticket élargi)</span>':'')+(mt?'<br>Tiercé : bases '+y+mt[1]+'</b> · associés '+y+mt[2]+'</b>':'')+(mg?'<br>Grand carnet : '+y+mg[1].trim()+'</b> <span style="color:#90a4ae;font-size:12.5px">(8 chevaux, du meilleur au moins bon)</span>':''),
@@ -1485,7 +1494,7 @@ function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham
  /* 21/12 : veille Carre Magique x presse (Quinte seulement : D.presse lu dans presse_veille) */
  try{var VO=((D.veille||{}).ordre||[]).map(Number),PS=D.presse;
   if(PS&&PS.b&&VO.length>=8){var CB=VO.slice(0,3),CC=VO.slice(3,8),CO=VO.slice(8,14),PB=PS.b.map(Number),PCc=PS.c.map(Number),PO=(PS.o||[]).map(Number),
-    C8=CB.concat(CC),P8=PB.concat(PCc),GCn=mg?mg[1].trim().split(' - ').map(Number):[],AR5=(D.arrivee||[]).map(Number).slice(0,5);
+    C8=CB.concat(CC),P8=PB.concat(PCc),GCn=mg?mg[1].replace(/[^\d -]/g,'').trim().split(' - ').map(Number):[],AR5=(D.arrivee||[]).map(Number).slice(0,5);
    var bv=function(n){var c=C8.indexOf(n)>=0&&P8.indexOf(n)>=0,a=AR5.indexOf(n)>=0;return '<span style="display:inline-block;min-width:22px;text-align:center;border-radius:11px;padding:0 5px;margin:0 2px;font-weight:bold;color:#fff;background:'+(c?'#2e7d32':'#263238')+(a?';box-shadow:0 0 0 2px #FFD700':'')+'">'+n+'</span>';};
    var LV=function(t,A){return '<div style="font-size:12.5px">'+t+' '+(A.length?A.map(bv).join(''):'—')+'</div>';};
    var ro=function(n,A){var i=A.indexOf(n);return i<0?'<span style="color:#666">—</span>':(i<3?'🔑 Base ':(i<8?'🟡 Compl. ':'⚪ Outs. '))+(i+1);};
@@ -1515,7 +1524,11 @@ function afficher(){if(D.verrou)return;
   var tp='<tr><th>N°</th><th>Cheval</th><th>Cote matin</th><th>Cote actuelle</th><th>Évol %</th></tr>';
   P.slice().sort(ord('cp')).concat(E.slice().sort(ord('cp'))).forEach(function(o){tp+='<tr'+(o.ec?' class="ec"':(o===fav?' class="fav"':''))+'><td>'+cb(o)+'</td><td class="nom">'+esc(o.nom)+'</td><td>'+fc(o.ref)+'</td><td><b>'+fc(o.cp)+'</b></td><td>'+pc(o.ep)+'</td></tr>';});
   document.getElementById('tPMU').innerHTML=tp;
-  var AL=D.alertes||[],ae=document.getElementById('ALR');
+  var AL=(D.alertes||[]).slice();
+  P.concat(E).forEach(function(o){if(o.npDouteux)AL.unshift(['background:#4a0d0d;border:2px solid #ff1744;border-radius:8px;padding:8px 10px;margin:4px 0;color:#ffcdd2;font-weight:bold',
+    '⚠️ Non-partant douteux : n°'+o.num+' '+(o.nom||'')+' — annoncé non-partant par le PMU, mais sa cote est encore active ('+[o.cs!=null?'Sorec '+fc(o.cs):'',o.cp!=null?'PMU '+fc(o.cp):''].filter(Boolean).join(' · ')+'). Gardé dans les calculs : à vérifier avant de jouer.']);
+   else if(o.npRemis)AL.unshift(['background:#0f2416;border:1px solid #2e7d32;border-radius:8px;padding:6px 10px;margin:4px 0;color:#c8e6c9','✅ n°'+o.num+' '+(o.nom||'')+' présent dans l\'arrivée officielle : remis partant (il était annoncé non-partant).']);});
+  var ae=document.getElementById('ALR');
   ae.innerHTML=AL.length?'<div class="carte alr" style="margin:10px 0"><h2>🚨 Alertes clés</h2><div style="padding:10px 12px">'+AL.map(function(a){return '<div style="'+String(a[0]).replace(/"/g,'')+'">'+esc(a[1])+'</div>';}).join('')+'</div></div>':'';
   var ts='<tr><th>N°</th><th>Cheval</th><th>Cote ouv.</th><th>Cote actuelle</th><th>Évol %</th></tr>';
   P.slice().sort(ord('cs')).concat(E.slice().sort(ord('cs'))).forEach(function(o){ts+='<tr'+ce(o)+'><td>'+cb(o)+'</td><td class="nom">'+esc(o.nom)+'</td><td>'+fc(o.ouv)+(o.refVue?'<span title="1re cote vue à '+o.refVue+'" style="color:#ffa726"> *</span>':'')+(o.refPrec?'<span title="cote précédente Sorec (dernier saut)" style="color:#4fc3f7"> °</span>':'')+'</td><td><b>'+fc(o.cs)+'</b></td><td>'+pc(o.es)+'</td></tr>';});
