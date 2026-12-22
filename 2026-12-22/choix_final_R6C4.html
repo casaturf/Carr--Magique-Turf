@@ -1481,6 +1481,11 @@ function t6Html(P,E){/* 20/12 : Ticket 6 chevaux + favori (backtest 606 courses 
   h+='</div><div style="color:#b0bec5;font-size:12px;margin-top:10px;line-height:1.5">Règles : Base = chevaux à 0 Contre, les 3 meilleurs scores · 1ère chance = 0 Contre ou ⭐, les 2 meilleurs · Couvrir = 🔥 le plus joué, seulement si TOTAL négatif et Sorec −20 % ou plus · complété par les meilleurs scores Pour / Contre si moins de 6 · favori (cote PMU la plus basse) ajouté s\'il n\'y est pas. Anneau or = 5 premiers de l\'arrivée. Mis à jour en direct jusqu\'au départ.<br>Mesuré sur 606 courses françaises (28/11 → 18/12, 8 partants et +) : gagnant dans le ticket 74.6 % · 3 premiers 32.5 % · 4 premiers 18.2 % · 5 premiers 6.3 %.</div></div>'+DR+'</div></details>';
   return h;}
 var PR_OPEN=false,RD_M=7;
+/* 22/12 : bulle du reducteur (survol sur PC = title, toucher sur telephone = petite bulle 3 s) */
+function rdTip(el){try{var t=el.getAttribute('data-tip');if(!t)return;var b=document.getElementById('RDTIP');
+  if(!b){b=document.createElement('div');b.id='RDTIP';b.style.cssText='position:absolute;z-index:9999;background:#13294b;color:#fff;border:1px solid #4fc3f7;border-radius:6px;padding:4px 8px;font-size:12.5px;pointer-events:none;white-space:nowrap';document.body.appendChild(b);}
+  var r=el.getBoundingClientRect();b.textContent=t;b.style.left=Math.max(4,r.left+window.scrollX)+'px';b.style.top=(r.top+window.scrollY-30)+'px';b.style.display='block';
+  clearTimeout(rdTip.t);rdTip.t=setTimeout(function(){b.style.display='none';},3000);}catch(e){}}
 function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeur) = paires des favoris 1-4 x pivot 5e ou 6e,
   champ derriere les x = ligne 2 du Tableau des positions (positions 9-10-11-12-7-8), SANS l'autre pivot ; elimination par la droite.
   Prix Sorec : 24 Dh la paire (aller-retour). Mesure 435 courses France 12 partants et + (28/11-18/12) : [Quinte, au moins B4, au moins B3] */
@@ -1493,7 +1498,10 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
   var kOf=function(v){return K0.filter(function(n,i){return i<v&&n>0;}).length+(v>=7&&P[0]>0&&P[1]>0?1:0);};/* 22/12 : 7 derriere les x = 6 complements + l'autre pivot en 7e position (comme le classeur) */
   var prL=function(k){return 24*k*(k-1)/2;},prV=function(v){return 12*prL(kOf(v));},f=function(v){return v.toLocaleString('fr-FR');};
   /* 22/12 : anneau or = cheval de l'arrivee (meme incomplete / provisoire) */
-  var td=function(v,st){var ar=v>0&&AR.indexOf(Number(v))>=0;return '<td'+(v>0?' class="rdn"':'')+' style="text-align:center;min-width:22px;padding:2px 3px;font-style:italic;font-weight:bold;'+(st||'')+(ar?'box-shadow:inset 0 0 0 2px #FFD700;border-radius:4px;':'')+'"'+(ar?' title="Arrivée"':'')+'>'+v+'</td>';};
+  var OB={};L.forEach(function(o){OB[o.num]=o;});
+  var fc1=function(x){return x==null||x!==x?'—':String(Math.round(x*10)/10).replace('.',',');};
+  var tip=function(v,ar){var o=OB[v]||{};return 'n°'+v+' · Sorec '+fc1(o.sf?null:o.cs)+' · PMU '+fc1(o.cp)+(ar?' · Arrivée':'')+(EC[v]?' · Écarté par toi':'');};
+  var td=function(v,st){var ar=v>0&&AR.indexOf(Number(v))>=0,tt=v>0?tip(v,ar):'';return '<td'+(v>0?' class="rdn" title="'+tt+'" data-tip="'+tt+'" onclick="rdTip(this)"':'')+' style="text-align:center;min-width:22px;padding:2px 3px;font-style:italic;font-weight:bold;'+(v>0?'cursor:help;':'')+(st||'')+(ar?'box-shadow:inset 0 0 0 2px #FFD700;border-radius:4px;':'')+'">'+v+'</td>';};
   var X='<td style="text-align:center;color:#90a4ae;padding:0 2px">x</td>',G='background:#8bc34a;color:#10240a;';
   var t='<table style="border-collapse:separate;border-spacing:3px 4px;font-size:14px;margin-top:4px">';
   P.forEach(function(pv,pi){
