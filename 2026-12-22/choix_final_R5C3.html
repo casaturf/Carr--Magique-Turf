@@ -75,7 +75,7 @@ input.cbe{cursor:pointer;accent-color:#ff9800;margin-right:4px}
 .crml .crmn{margin-top:0}.crmn.pt .crmb{min-width:30px;height:30px;font-size:15px}
 .crm0{margin-top:8px;font-size:12px;color:#bdbdbd}.crms{display:inline-block;min-width:22px;padding:1px 5px;margin:0 3px;border-radius:10px;background:#3a3420;color:#ffd54f;text-align:center;font-weight:bold}
 .crms.ec{background:#ff9800;color:#3e2000;text-decoration:line-through}
-.gA{background:#37474f!important;color:#90a4ae!important;text-decoration:line-through!important;box-shadow:none!important;border-color:#546e7a!important}.gAt{color:#90a4ae!important;text-decoration:line-through}.gAw{color:#90a4ae;text-decoration:line-through}
+.gA.gar{box-shadow:inset 0 0 0 2px #FFD700!important}.gA{background:#37474f!important;color:#90a4ae!important;text-decoration:line-through!important;box-shadow:none!important;border-color:#546e7a!important}.gAt{color:#90a4ae!important;text-decoration:line-through}.gAw{color:#90a4ae;text-decoration:line-through}
 .ncmflex{display:flex;gap:18px;flex-wrap:wrap;padding:8px 14px;align-items:flex-start}.ncmtab{flex:1 1 1000px;overflow-x:auto}.ncmtab th{background:#00acc1;color:#fff;font-size:11px;padding:5px 6px;white-space:nowrap}.ncmtab td{white-space:nowrap}.ncmtab table{width:100%;border-collapse:collapse}
 .ncmtab td{padding:5px 8px;border-bottom:1px solid #222}.ncmrad{flex:0 1 400px;text-align:center;margin:0 auto}#NCM tr.ncml{cursor:pointer}#NCM tr.ncml:hover td{background-color:#1c2433}
 #NCM tr.sel td{box-shadow:inset 0 2px 0 #ffd54f,inset 0 -2px 0 #ffd54f}
@@ -1310,7 +1310,7 @@ function gaDom(){if(!document.body)return;GA=gaCalc();
   for(i=0;i<A.length;i++){el=A[i];if(el.classList.contains('gA')||el.classList.contains('gAw')||el.hasAttribute('data-noga'))continue;   /* 22/12 : data-noga = pas un numero de cheval (boutons du reducteur) */
     var t='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3)t+=c.nodeValue;}t=t.trim();   /* texte propre (pastille avec petit badge comprise) */
     if(!/^\d{1,2}$/.test(t)||!GA[t])continue;
-    if(el.classList.contains('crmb')||el.classList.contains('crms')||el.classList.contains('rdn')||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){el.classList.add('gA');if(!el.title)el.title=EC[t]?'Écarté par toi':GA_TIP;}}
+    if(el.classList.contains('crmb')||el.classList.contains('crms')||el.classList.contains('rdn')||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){el.classList.add('gA');if(/FFD700|255,\s*215,\s*0/i.test(el.getAttribute('style')||''))el.classList.add('gar');if(!el.title)el.title=EC[t]?'Écarté par toi':GA_TIP;}}
   L=document.querySelectorAll('input.cbe');for(i=0;i<L.length;i++){if(GA[L[i].getAttribute('data-n')]){var td=L[i].closest('td');if(td)td.classList.add('gAt');}}
   var R=document.getElementById('REP');if(R){var W=document.createTreeWalker(R,NodeFilter.SHOW_TEXT,null),N=[],nd;while((nd=W.nextNode()))N.push(nd);
     N.forEach(function(nd){var p=nd.parentNode;if(!p||(p.classList&&(p.classList.contains('gA')||p.classList.contains('gAw'))))return;
