@@ -1502,7 +1502,7 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
     +'<br>Champ (favoris 7-12) : <b style="color:#fff">'+K0.filter(function(n){return n>0;}).join(' - ')+'</b></div>'+bt
     +'<div style="color:#90a4ae;font-size:12px">Bases = ligne 1 du Tableau des positions · champ = ligne 2 + l\'autre pivot · vert foncé = ligne gagnante'+(RD_M<6?' · 0 = complément retiré (par la droite)':'')+'</div>'
     +'<div style="overflow-x:auto">'+t+'</div>'
-    +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+(RD_M+1)+' derrière les x · 12 lignes × '+((RD_M+1)*RD_M/2)+' comb. × 2 Dh = '+(12*(RD_M+1)*RD_M).toLocaleString('fr-FR')+' Dh</b> · Quinté <b>'+fr(s[1])+'</b> · au moins Bonus 4 '+fr(s[2])+' · au moins Bonus 3 '+fr(s[3])+'</div>'
+    +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+(RD_M+1)+' derrière les x · '+((RD_M+1)*RD_M/2)+' paires × 24 Dh (aller-retour) = '+(12*(RD_M+1)*RD_M).toLocaleString('fr-FR')+' Dh par ligne · 12 lignes = '+(144*(RD_M+1)*RD_M).toLocaleString('fr-FR')+' Dh</b><br>Quinté <b>'+fr(s[1])+'</b> · au moins Bonus 4 '+fr(s[2])+' · au moins Bonus 3 '+fr(s[3])+'</div>'
     +'<div style="color:#90a4ae;font-size:11.5px">Mesuré sur 435 courses France 12 partants et + (28/11–18/12) · un carnet ne paie que le désordre + bonus.</div>';}
 function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham) : reprend seulement les blocs deja calcules
   de la page (difficulte, plus joue par groupe, ticket, ticket 8, duos, 👔) et les taux mesures. Aucune regle nouvelle. */
