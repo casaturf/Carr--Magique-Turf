@@ -1488,7 +1488,8 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
   /* 22/12 : nombre REEL de chevaux derriere les x pour v (cases a 0 non comptees : cheval absent ou complement retire) */
   var kOf=function(v){return K0.filter(function(n,i){return i<v&&n>0;}).length+(v>=7&&P[0]>0&&P[1]>0?1:0);};/* 22/12 : 7 derriere les x = 6 complements + l'autre pivot en 7e position (comme le classeur) */
   var prL=function(k){return 24*k*(k-1)/2;},prV=function(v){return 12*prL(kOf(v));},f=function(v){return v.toLocaleString('fr-FR');};
-  var td=function(v,st){return '<td'+(v>0?' class="rdn"':'')+' style="text-align:center;min-width:22px;padding:2px 3px;font-style:italic;font-weight:bold;'+(st||'')+'">'+v+'</td>';};
+  /* 22/12 : anneau or = cheval de l'arrivee (meme incomplete / provisoire) */
+  var td=function(v,st){var ar=v>0&&AR.indexOf(Number(v))>=0;return '<td'+(v>0?' class="rdn"':'')+' style="text-align:center;min-width:22px;padding:2px 3px;font-style:italic;font-weight:bold;'+(st||'')+(ar?'box-shadow:inset 0 0 0 2px #FFD700;border-radius:4px;':'')+'"'+(ar?' title="Arrivée"':'')+'>'+v+'</td>';};
   var X='<td style="text-align:center;color:#90a4ae;padding:0 2px">x</td>',G='background:#8bc34a;color:#10240a;';
   var t='<table style="border-collapse:separate;border-spacing:3px 4px;font-size:14px;margin-top:4px">';
   P.forEach(function(pv,pi){
@@ -1497,7 +1498,7 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
       ok=AR.length===5&&bs.every(function(n){return AR.indexOf(n)>=0;})&&AR.filter(function(n){return bs.indexOf(n)<0;}).every(function(n){return ch.indexOf(n)>=0;}),
       sb=ok?'background:#1b5e20;border-radius:4px;color:#fff;':'';
       t+='<tr>'+td(F[a],sb)+X+td(F[b],sb)+X+td(pv,sb)+'<td style="width:24px;background:#8bc34a"></td>'+td(K[0])+td(K[1])
-        +K.slice(2).map(function(n){return td(n,G);}).join('')+td(op?'<span class="rdn" style="color:#ffb74d">'+op+'</span>':0)+'</tr>';}
+        +K.slice(2).map(function(n){return td(n,G);}).join('')+td(op||0,op?'color:#ffb74d;':'')+'</tr>';}
     if(pi===0)t+='<tr><td colspan="13" style="height:8px"></td></tr>';});
   t+='</table>';
   var pv=function(n){return '<span style="color:#ffb74d;font-weight:bold">'+n+'</span>';},s=M[RD_M],fr=function(x){return x.toFixed(1).replace('.',',')+' %';};
@@ -1506,7 +1507,7 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
     +'<div style="color:#b0bec5;font-size:12.5px">Favoris 1-4 : <b style="color:#fff">'+F.join(' · ')+'</b> · pivots 5e / 6e : '+pv(P[0])+' · '+pv(P[1])
     +'<br>Champ (favoris 7-12) : <b style="color:#fff">'+K0.filter(function(n){return n>0;}).join(' - ')+'</b>'
     +'<br>Prix des 12 lignes (24 Dh la paire, aller-retour) : '+[2,3,4,5,6,7].map(function(v){return v+' derrière les x = <b style="color:#fff">'+f(prV(v))+' Dh</b>';}).join(' · ')+'</div>'+bt
-    +'<div style="color:#90a4ae;font-size:12px">Bases = ligne 1 du Tableau des positions · champ = ligne 2 + l\'autre pivot en 7e position (<span style="color:#ffb74d">orange</span>), éliminé par la droite (0 = retiré) · vert foncé = ligne gagnante</div>'
+    +'<div style="color:#90a4ae;font-size:12px">Bases = ligne 1 du Tableau des positions · champ = ligne 2 + l\'autre pivot en 7e position (<span style="color:#ffb74d">orange</span>), éliminé par la droite (0 = retiré) · anneau or = arrivée · vert foncé = ligne gagnante</div>'
     +'<div style="overflow-x:auto">'+t+'</div>'
     +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+kOf(RD_M)+' derrière les x · '+(kOf(RD_M)*(kOf(RD_M)-1)/2)+' paires × 24 Dh = '+f(prL(kOf(RD_M)))+' Dh par ligne · 12 lignes = '+f(prV(RD_M))+' Dh</b><br>Quinté <b>'+fr(s[0])+'</b> · au moins Bonus 4 '+fr(s[1])+' · au moins Bonus 3 '+fr(s[2])+'</div>'
     +(fo.length<12?'<div style="color:#ffb74d;font-size:11.5px">'+fo.length+' partants : taux mesurés sur 12 partants et +, à titre indicatif · prix calculé sur les vrais chevaux derrière les x (les 0 ne comptent pas).</div>':'')
