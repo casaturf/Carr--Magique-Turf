@@ -1371,7 +1371,7 @@ function gaDom(){if(!document.body)return;GA=gaCalc();
   L=document.querySelectorAll('span.gAw');for(i=0;i<L.length;i++){if(!GA[L[i].textContent.trim()])L[i].parentNode.replaceChild(document.createTextNode(L[i].textContent),L[i]);}
   var vide=true;for(var k in GA){vide=false;break;}if(vide)return;
   var A=document.body.getElementsByTagName('*');
-  for(i=0;i<A.length;i++){el=A[i];if(el.classList.contains('gA')||el.classList.contains('gAw'))continue;
+  for(i=0;i<A.length;i++){el=A[i];if(el.classList.contains('gA')||el.classList.contains('gAw')||el.hasAttribute('data-noga'))continue;   /* 22/12 : data-noga = pas un numero de cheval (boutons du reducteur) */
     var t='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3)t+=c.nodeValue;}t=t.trim();   /* texte propre (pastille avec petit badge comprise) */
     if(!/^\d{1,2}$/.test(t)||!GA[t])continue;
     if(el.classList.contains('crmb')||el.classList.contains('crms')||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){el.classList.add('gA');if(!el.title)el.title=GA_TIP;}}
@@ -1501,7 +1501,7 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
     if(pi===0)t+='<tr><td colspan="12" style="height:8px"></td></tr>';});
   t+='</table>';
   var pv=function(n){return '<span style="color:#ffb74d;font-weight:bold">'+n+'</span>';},s=M[RD_M],fr=function(x){return x.toFixed(1).replace('.',',')+' %';};
-  var bt='<div style="margin:5px 0;font-size:12px"><span style="color:#90a4ae">Derrière les x : </span>'+[6,5,4,3,2].map(function(v){return '<button onclick="RD_M='+v+';afficher();" style="font-size:11.5px;border-radius:6px;padding:1px 7px;margin:1px;cursor:pointer;border:1px solid '+(v===RD_M?'#26a69a;background:#26a69a;color:#06201c':'#2c4a6e;background:#13294b;color:#4fc3f7')+';display:inline-flex;align-items:center;gap:5px">'+'<span style="display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:10px;background:#ffb74d;color:#2a1600;font-weight:bold">'+v+'</span><b>'+f(12*prL(v))+' Dh</b></button>';}).join('')+'</div>';
+  var bt='<div style="margin:5px 0;font-size:12px"><span style="color:#90a4ae">Derrière les x : </span>'+[6,5,4,3,2].map(function(v){return '<button onclick="RD_M='+v+';afficher();" style="font-size:11.5px;border-radius:6px;padding:1px 7px;margin:1px;cursor:pointer;border:1px solid '+(v===RD_M?'#26a69a;background:#26a69a;color:#06201c':'#2c4a6e;background:#13294b;color:#4fc3f7')+';display:inline-flex;align-items:center;gap:5px">'+'<span data-noga="1" style="display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:10px;background:#ffb74d;color:#2a1600;font-weight:bold">'+v+'</span><b>'+f(12*prL(v))+' Dh</b></button>';}).join('')+'</div>';
   return '<div style="color:#4dd0c4;font-weight:bold;font-size:15px">🧮 Réducteur 6 bases</div>'
     +'<div style="color:#b0bec5;font-size:12.5px">Favoris 1-4 : <b style="color:#fff">'+F.join(' · ')+'</b> · pivots 5e / 6e : '+pv(P[0])+' · '+pv(P[1])
     +'<br>Champ (favoris 7-12) : <b style="color:#fff">'+K0.filter(function(n){return n>0;}).join(' - ')+'</b>'
