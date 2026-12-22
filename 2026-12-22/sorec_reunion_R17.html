@@ -65,7 +65,7 @@
   }
   function maj(e){
     var now=Date.now(),dep=e._dep,btn=e.getAttribute('data-mode')==='btn',t,etat;
-    if(e._arr){etat='fin';var nA=+e.getAttribute('data-n')||(btn?3:5);var cc=e.closest?e.closest('.course-card'):null;if(!btn&&cc&&/Quint/i.test(cc.textContent||''))nA=Math.max(nA,5);t=btn?e._arr.slice(0,nA).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,nA).join(' - '));}
+    if(e._arr){etat='fin';var nA=+e.getAttribute('data-n')||(btn?3:5);t=btn?e._arr.slice(0,nA).join('-'):((e._off?'🏆 ':'🏁 arr. provisoire ')+e._arr.slice(0,nA).join(' - '));}
     else if(e._parti||(dep&&now>dep+3*60000)){etat='parti';t=btn?'partie':'🏁 Partie · arrivée en attente';}
     else if(dep&&dep-now<=60*60000&&dep-now>0){etat=(dep-now<=5*60000)?'vite':'bientot';t=btn?mmss(dep-now):('⏳ Départ dans '+mmss(dep-now));}
     else if(dep&&now>=dep){etat='vite';t=btn?'départ':'⏳ Départ imminent';}
