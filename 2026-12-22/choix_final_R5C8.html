@@ -1481,7 +1481,46 @@ function t6Html(P,E){/* 20/12 : Ticket 6 chevaux + favori (backtest 606 courses 
     h+='<div style="color:#90a4ae;font-size:12px;line-height:1.5;margin-top:4px">Mesuré sur 606 courses (8 partants et +) : ticket → ticket élargi (+1 cheval, 6,1 → 7,1 chevaux en moyenne) · gagnant 74.6 → 86.1 % · 3 premiers 32.5 → 50.2 % · 4 premiers 18.2 → 34.0 % · 5 premiers 6.3 → 20.0 %. Combinaisons : Quinté 21 → 56 · Quarté 35 → 70.</div>';}
   h+='</div><div style="color:#b0bec5;font-size:12px;margin-top:10px;line-height:1.5">Règles : Base = chevaux à 0 Contre, les 3 meilleurs scores · 1ère chance = 0 Contre ou ⭐, les 2 meilleurs · Couvrir = 🔥 le plus joué, seulement si TOTAL négatif et Sorec −20 % ou plus · complété par les meilleurs scores Pour / Contre si moins de 6 · favori (cote PMU la plus basse) ajouté s\'il n\'y est pas. Anneau or = 5 premiers de l\'arrivée. Mis à jour en direct jusqu\'au départ.<br>Mesuré sur 606 courses françaises (28/11 → 18/12, 8 partants et +) : gagnant dans le ticket 74.6 % · 3 premiers 32.5 % · 4 premiers 18.2 % · 5 premiers 6.3 %.</div></div>'+DR+'</div></details>';
   return h;}
-var PR_OPEN=false,RD_M=7;
+var PR_OPEN=false,RD_M=7,RD2_M=8;
+/* 22/12 : comptage du Ticket flash 50 = nombre de combinaisons (sur 50) qui contiennent chaque numero.
+   Mesure 434 courses France 12 partants et + : x50 75,7 % dans les 5 premiers, x40-49 65,5, x30-39 52,0, x20-29 47,4, x10-19 34,0, x1-9 19,3 */
+function flCompte(P,E,L){var d=document.createElement('div');d.innerHTML=reducF(P,E)||'';var ta=d.querySelector('#FL50');if(!ta)return '';
+  var T=ta.value||ta.textContent||'',c={},o=[];T.split('\n').forEach(function(t){t=t.trim();if(!t)return;t.split('-').forEach(function(x){x=+x;if(!x)return;if(!(x in c)){c[x]=0;o.push(x);}c[x]++;});});
+  if(!o.length)return '';var r=o.slice().sort(function(a,b){return (c[b]-c[a])||(o.indexOf(a)-o.indexOf(b));}),AR=(D.arrivee||[]).map(Number).slice(0,5);
+  var OB={};(L||[]).forEach(function(x){OB[x.num]=x;});var fc1=function(x){return x==null||x!==x?'—':String(Math.round(x*10)/10).replace('.',',');};
+  var h='<div style="color:#ffd54f;font-weight:bold;font-size:15px">📊 Comptage du Ticket flash 50</div><div style="color:#90a4ae;font-size:12px">Combinaisons (sur 50) qui contiennent chaque numéro · du plus présent au moins présent</div>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px">';
+  r.forEach(function(n,i){var k=c[n],col=k>=50?'#00e676':k>=40?'#7ee2a8':k>=30?'#ffd54f':k>=20?'#ffb74d':'#90a4ae',lab=k>=40?'base solide':k>=30?'une sur deux':'à couvrir',ar=AR.indexOf(n)>=0,o2=OB[n]||{};
+    var tt='n°'+n+' · Sorec '+fc1(o2.sf?null:o2.cs)+' · PMU '+fc1(o2.cp)+(ar?' · Arrivée':'');
+    h+='<tr style="border-bottom:1px solid #1f3a40"><td style="width:18px;color:#90a4ae;padding:3px">'+(i+1)+'</td><td style="padding:3px"><span title="'+tt+'" data-tip="'+tt+'" onclick="rdTip(this)" style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;font-weight:bold;background:#ffd54f;color:#111;cursor:help'+(ar?';box-shadow:0 0 0 2px #FFD700,0 0 0 4px #1b5e20':'')+'">'+n+'</span></td>'
+      +'<td style="width:42px;font-weight:bold;color:'+col+'">x'+k+'</td><td><span style="display:inline-block;height:8px;border-radius:4px;vertical-align:middle;width:'+Math.round(k*1.8)+'px;background:'+col+'"></span></td><td style="font-size:12px;color:'+col+'">'+lab+'</td></tr>';});
+  return h+'</table><div style="color:#90a4ae;font-size:11.5px;margin-top:4px">Mesuré sur 434 courses France 12 partants et + : <b style="color:#00e676">x50</b> 75,7 % dans les 5 premiers · <b style="color:#7ee2a8">x40-49</b> 65,5 % · <b style="color:#ffd54f">x30-39</b> 52,0 % · x20-29 47,4 % · x10-19 34,0 % · x1-9 19,3 % · le classement suit presque toujours l\'ordre des cotes.</div>';}
+/* 22/12 : reducteur bloc 2 = 3 des favoris 1-4 (4 lignes), champ = favoris 5, 6 puis ligne 2 du Tableau (9-10-11-12-7-8), elimination par la droite.
+   Mesure 435 courses France 12 partants et + : [Quinte, au moins B4, au moins B3] ; couvre les arrivees a 3 des favoris 1-4 (bloc 1 = exactement 2) */
+function reduc6b(L){var M={8:[27.1,65.7,89.9],7:[19.3,53.8,77.7],6:[11.5,37.7,62.5],5:[10.6,34.3,59.1],4:[8.3,28.3,53.6],3:[5.3,20.7,45.3],2:[2.8,13.1,36.1]};
+  var fo=L.slice().sort(function(a,b){return (a.cp-b.cp)||(a.num-b.num);}).map(function(o){return o.num;});if(fo.length<8)return '';
+  var pos=function(k){return fo[k-1]||0;},F=[1,2,3,4].map(pos),K0=[5,6,9,10,11,12,7,8].map(pos),AR=(D.arrivee||[]).map(Number).slice(0,5);
+  var K=K0.map(function(n,i){return i<RD2_M?n:0;}),ch=K.filter(function(n){return n>0;});
+  var kOf=function(v){return K0.filter(function(n,i){return i<v&&n>0;}).length;},prL=function(k){return 12*k*(k-1);},f=function(v){return v.toLocaleString('fr-FR');};
+  var OB={};L.forEach(function(o){OB[o.num]=o;});var fc1=function(x){return x==null||x!==x?'—':String(Math.round(x*10)/10).replace('.',',');};
+  var td=function(v,st){var ar=v>0&&AR.indexOf(Number(v))>=0,o=OB[v]||{},tt=v>0?'n°'+v+' · Sorec '+fc1(o.sf?null:o.cs)+' · PMU '+fc1(o.cp)+(ar?' · Arrivée':'')+(EC[v]?' · Écarté par toi':''):'';
+    return '<td'+(v>0?' class="rdn" title="'+tt+'" data-tip="'+tt+'" onclick="rdTip(this)"':'')+' style="text-align:center;min-width:20px;padding:2px 3px;font-style:italic;font-weight:bold;'+(v>0?'cursor:help;':'')+(st||'')+(ar?'box-shadow:inset 0 0 0 2px #FFD700;border-radius:4px;':'')+'">'+v+'</td>';};
+  var X='<td style="text-align:center;color:#90a4ae;padding:0 2px">x</td>',G='background:#8bc34a;color:#10240a;';
+  var t='<table style="border-collapse:separate;border-spacing:3px 4px;font-size:14px;margin-top:4px">';
+  [[0,1,2],[0,1,3],[0,2,3],[1,2,3]].forEach(function(q){var bs=q.map(function(i){return F[i];}),
+    ok=AR.length===5&&bs.every(function(n){return AR.indexOf(n)>=0;})&&AR.filter(function(n){return bs.indexOf(n)<0;}).every(function(n){return ch.indexOf(n)>=0;}),
+    sb=ok?'background:#1b5e20;border-radius:4px;color:#fff;':'';
+    t+='<tr>'+td(bs[0],sb)+X+td(bs[1],sb)+X+td(bs[2],sb)+'<td style="width:16px;background:#8bc34a"></td>'+K.map(function(n){return td(n,G);}).join('')+'</tr>';});
+  t+='</table>';var s=M[RD2_M],fr=function(x){return x.toFixed(1).replace('.',',')+' %';},k=kOf(RD2_M);
+  var bt='<div style="margin:5px 0;font-size:12px"><span style="color:#90a4ae">Derrière les x : </span>'+[8,7,6,5,4,3,2].map(function(v){return '<button onclick="RD2_M='+v+';afficher();" style="font-size:11.5px;border-radius:6px;padding:1px 7px;margin:1px;cursor:pointer;border:1px solid '+(v===RD2_M?'#26a69a;background:#26a69a;color:#06201c':'#2c4a6e;background:#13294b;color:#4fc3f7')+';display:inline-flex;align-items:center;gap:5px">'
+    +'<span data-noga="1" style="display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:10px;background:#ffb74d;color:#2a1600;font-weight:bold">'+v+'</span><b style="color:'+(v===RD2_M?'#06201c':'#4fc3f7')+'">'+f(4*prL(kOf(v)))+' Dh</b></button>';}).join('')+'</div>';
+  return '<div style="color:#4dd0c4;font-weight:bold;font-size:15px">🧮 Réducteur — bloc 2 : 3 des 4 premiers favoris</div>'
+    +'<div style="color:#b0bec5;font-size:12.5px">Favoris 1-4 : <b style="color:#fff">'+F.join(' · ')+'</b> (pris 3 par 3)<br>Champ (favoris 5-12) : <b style="color:#fff">'+K0.filter(function(n){return n>0;}).join(' - ')+'</b></div>'+bt
+    +'<div style="color:#90a4ae;font-size:12px">Bases = 3 des favoris 1-4 · champ = favoris 5 et 6 puis ligne 2 du Tableau, éliminé par la droite (0 = retiré) · anneau or = arrivée · vert foncé = ligne gagnante</div>'
+    +'<div style="overflow-x:auto">'+t+'</div>'
+    +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+k+' derrière les x · '+(k*(k-1)/2)+' paires × 24 Dh = '+f(prL(k))+' Dh par ligne · 4 lignes = '+f(4*prL(k))+' Dh</b><br>Quinté <b>'+fr(s[0])+'</b> · au moins Bonus 4 '+fr(s[1])+' · au moins Bonus 3 '+fr(s[2])+'</div>'
+    +(fo.length<12?'<div style="color:#ffb74d;font-size:11.5px">'+fo.length+' partants : taux mesurés sur 12 partants et +, à titre indicatif · prix sur les vrais chevaux derrière les x.</div>':'')
+    +'<div style="color:#90a4ae;font-size:11.5px">Mesuré sur 435 courses France 12 partants et + (28/11–18/12) · couvre les arrivées que le bloc 1 ne couvre pas · les deux blocs ensemble ≈ 54 % des Quintés.</div>';}
 /* 22/12 : bulle du reducteur (survol sur PC = title, toucher sur telephone = petite bulle 3 s) */
 function rdTip(el){try{var t=el.getAttribute('data-tip');if(!t)return;var b=document.getElementById('RDTIP');
   if(!b){b=document.createElement('div');b.id='RDTIP';b.style.cssText='position:absolute;z-index:9999;background:#13294b;color:#fff;border:1px solid #4fc3f7;border-radius:6px;padding:4px 8px;font-size:12.5px;pointer-events:none;white-space:nowrap';document.body.appendChild(b);}
@@ -1630,6 +1669,10 @@ function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham
    +'<div style="text-align:right"><span style="font-size:12px;background:#1565c0;color:#fff;border-radius:6px;padding:3px 10px;cursor:pointer" onclick="var t=document.getElementById(\'PRCT\');try{navigator.clipboard.writeText(t.value);}catch(e){t.style.display=\'block\';t.select();document.execCommand(\'copy\');t.style.display=\'none\';}this.textContent=\'✅ copié\';">📋 copier</span></div>'
    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;align-items:start"><div>'+H.join('')+'</div>'
    +'<div style="border:1px dashed #26a69a;border-radius:10px;background:#0d2229;padding:8px 10px">'+(function(){try{return reduc6(L);}catch(e){return '';}})()+'</div></div>'
+   +(function(){try{var c=flCompte(P,E,L),r2=reduc6b(L);if(!c&&!r2)return '';
+     return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;align-items:start;margin-top:12px">'
+       +(c?'<div style="border:1px dashed #26a69a;border-radius:10px;background:#0d2229;padding:8px 10px">'+c+'</div>':'')
+       +(r2?'<div style="border:1px dashed #26a69a;border-radius:10px;background:#0d2229;padding:8px 10px">'+r2+'</div>':'')+'</div>';}catch(e){return '';}})()
    +'<textarea id="PRCT" style="display:none">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea></div></details>';}
 function afficher(){if(D.verrou)return;
   var R=lignes(),P=R.P,E=R.E,fav=P.slice().sort(par('cp'))[0];
