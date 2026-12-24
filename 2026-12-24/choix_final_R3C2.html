@@ -1556,14 +1556,15 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
  var hset=[];Object.keys(d1).concat(Object.keys(d2)).forEach(function(k){k=+k;if(hset.indexOf(k)<0)hset.push(k);});hset.sort(function(a,b){return a-b;});
  var cites=hz('Cité 1er',top8,c1,null,true)+hz('Cité 2e',top8,c2,null,true)+'<div style="margin-top:8px;color:#b0bec5">Hors des 8 :</div>'+hz('Cité 1er',hset,d1,null,false,ECL)+hz('Cité 2e',hset,d2,null,false,ECL);
  var totaux=hz('Les 8',top8,c1,c2,true)+hz('Hors des 8',hset,d1,d2,false,ECL); var srt=function(L,A,B){return L.slice().sort(function(a,b){var ta=(A[a]||0)+(B[a]||0),tb=(A[b]||0)+(B[b]||0);return (tb-ta)||((A[b]||0)-(A[a]||0))||(a-b);});};
- var s6=srt(top8,c1,c2).slice(0,6),s2=srt(hset.filter(function(n){return !EC[n]&&((d1[n]||0)+(d2[n]||0))>0;}),d1,d2).slice(0,2);
- var pil=function(n,c){return '<span style="display:inline-block;min-width:30px;text-align:center;padding:3px 8px;margin:2px;border-radius:6px;font-weight:bold;font-size:15px;'+(RG[n]?'background:#1b5e20;color:#fff;':'background:'+c+';color:#fff;')+'">'+n+'</span>';};
+ var s6=srt(top8,c1,c2),s2=srt(hset.filter(function(n){return !EC[n]&&((d1[n]||0)+(d2[n]||0))>0;}),d1,d2).slice(0,2);
+ var fc=function(v){return v==null?'—':String(Math.round(v*10)/10).replace('.',',');};
+ var pil=function(n,c){return '<span class="df62" style="position:relative;display:inline-block;min-width:30px;text-align:center;padding:3px 8px;margin:2px;border-radius:6px;font-weight:bold;font-size:15px;cursor:help;'+(RG[n]?'background:#1b5e20;color:#fff;':'background:'+c+';color:#fff;')+'">'+n+'<span class="df62b">Cote PMU '+fc(O[n]&&O[n].cp)+'</span></span>';};
  var nA=s6.concat(s2).filter(function(n){return RG[n];}).length;
- totaux='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div>'+totaux+'</div><div style="flex:1 1 300px;max-width:520px;margin-top:4px;padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
-  '<div style="font-weight:bold;color:#e1bee7;margin-bottom:4px">🎯 6 premiers + 2 premiers casseurs</div>'+
+ totaux='<style>.df62 .df62b{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#fff8e1;color:#1a1330;font-size:12px;font-weight:bold;white-space:nowrap;padding:4px 8px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:50;pointer-events:none}.df62 .df62b:after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff8e1}.df62:hover .df62b,.df62:active .df62b{display:block}</style><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div>'+totaux+'</div><div style="flex:1 1 300px;max-width:520px;margin-top:4px;padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
+  '<div style="font-weight:bold;color:#e1bee7;margin-bottom:4px">🎯 Les 8 + 2 premiers casseurs</div>'+
   s6.map(function(n){return pil(n,'#37474f');}).join('')+'<span style="color:#b39ddb;margin:0 6px;font-weight:bold">+</span>'+s2.map(function(n){return pil(n,'#6a1b9a');}).join('')+
   (AR.length>=5?'<span style="margin-left:10px;color:#b0bec5;font-size:13px">'+nA+' / 5 dans l\'arrivée</span>':'')+
-  '<div style="font-size:11px;color:#90a4ae;margin-top:4px">6 premiers du Total « Les 8 » + 2 premiers du Total « Hors des 8 » (écartés exclus). À titre d\'information : mesuré sur 375 courses de 12 partants et +, les 5 dans ces 8 chevaux 11,7 % des courses (25,3 % pour la Conclusion en 8).</div></div></div>';
+  '<div style="font-size:11px;color:#90a4ae;margin-top:4px">Les 8 dans l\'ordre du Total + 2 premiers du Total « Hors des 8 » (écartés exclus). Curseur sur un numéro = sa cote. À titre d\'information : mesuré sur 375 courses de 12 partants et +, les 5 dans ces 10 chevaux 44,0 % des courses.</div></div></div>';
  /* classement global */
  var G1={},G2={};top8.forEach(function(n){G1[n]=c1[n];G2[n]=c2[n];});hset.forEach(function(n){G1[n]=(G1[n]||0)+(d1[n]||0);G2[n]=(G2[n]||0)+(d2[n]||0);});
  var tous=top8.concat(hset.filter(function(n){return !IN8[n];}));
