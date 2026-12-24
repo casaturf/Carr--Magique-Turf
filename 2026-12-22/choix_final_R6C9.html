@@ -1970,7 +1970,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)char
 (function(){
  var RO={};try{RO=JSON.parse(localStorage.getItem('tc_rid')||'{}')||{};}catch(e){RO={};}
  function garde(){try{localStorage.setItem('tc_rid',JSON.stringify(RO));}catch(e){}}
- var CSS='details.rid{border:1px solid #37474f;border-radius:10px;margin:10px 0;background:#0e1822}details.rid>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:bold;font-size:16px;color:#4dd0e1}details.rid>summary::-webkit-details-marker{display:none}details.rid>summary:before{content:"▸ ";color:#90a4ae}details.rid[open]>summary:before{content:"▾ "}details.rid>summary small{font-weight:normal;color:#b0bec5;font-size:12px;margin-left:6px}details.rid>.ridc{padding:0 8px 8px}';
+ var CSS='details.rid{border:1px solid #37474f;border-radius:10px;margin:10px 0;background:#0e1822}details.rid>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:bold;font-size:16px;color:#4dd0e1}details.rid>summary::-webkit-details-marker{display:none}details.rid>summary:before{content:"▸ ";color:#90a4ae}details.rid[open]>summary:before{content:"▾ "}details.rid>summary small{font-weight:normal;color:#b0bec5;font-size:12px;margin-left:6px}details.rid>.ridc{padding:0 8px 8px}.container details>summary:after{content:"👆 cliquer pour ouvrir";float:right;font-size:12px;font-weight:normal;color:#00142a;background:#4dd0e1;border-radius:12px;padding:2px 10px;margin-left:8px}.container details[open]>summary:after{content:"✖ fermer";background:#455a64;color:#fff}@media(max-width:600px){.container details>summary:after{content:"👆 ouvrir"}.container details[open]>summary:after{content:"✖"}}';
  function enveloppe(el,cle,titre,resume){
    if(!el||!el.parentNode)return null;
    if(el.parentNode.classList&&el.parentNode.classList.contains('ridc'))return el.parentNode.parentNode;
@@ -1987,8 +1987,10 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)char
    var gC=null,gM=null;document.querySelectorAll('.grille.g3').forEach(function(x){if(x.querySelector('.carte.pmu'))gC=x;else if(x.querySelector('.carte.ch'))gM=x;});
    if(gM)enveloppe(gM,'marches','🎲 Chance réelle · 📈 Synthèse des mouvements · 📶 Top variations');
    var ncm=t('#NCMC');if(ncm)enveloppe(ncm,'note','⭐ Note Carré Magique Turf',resumeNote());
-   var rep=t('.carte.rep:not(.vei)'),r2=t('#REP2');
-   if(rep&&r2&&!(r2.parentNode.classList&&r2.parentNode.classList.contains('ridc'))){var h=rep.querySelector(':scope > h2');if(h)h.style.display='none';enveloppe(r2,'reperes','💡 Repères (information)','favoris, alertes, conclusion CMT, méthodes');}
+   var rep=t('.carte.rep:not(.vei)'),crm=t('#CRM');
+   if(rep&&crm&&rep.contains(crm)){var nx=rep.nextSibling;rep.parentNode.insertBefore(crm,nx);crm.style.margin='0';}
+   if(rep){var h=rep.querySelector(':scope > h2');if(h)h.style.display='none';rep.style.border='none';rep.style.background='transparent';rep.style.boxShadow='none';rep.style.padding='0';
+     enveloppe(rep,'reperes','💡 Repères (information)','favoris, alertes, conclusion CMT');}
    var vei=t('.carte.rep.vei');if(vei){var b=(vei.querySelector('#VEI')||{}).textContent||'';var m=b.match(/Base\s*:\s*([\d\s\-]+)/);enveloppe(vei,'veille','🌙 Prono veille (sans cotes)',m?'base : '+m[1].trim():'');}
    var fic=t('.carte.fiche');if(fic)enveloppe(fic,'fiche','📋 Tableau complet par cheval','tri par colonne, Écarter');
    /* les 3 tableaux de cotes passent sous tous les rideaux */
