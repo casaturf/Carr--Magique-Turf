@@ -1596,7 +1596,7 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
  function ordre(k){if(k==='GRPS')return ALL.slice().sort(function(a,b){var ga=OG[a.groupe]!=null?OG[a.groupe]:3,gb=OG[b.groupe]!=null?OG[b.groupe]:3;return (ga-gb)||((rk[a.num]!=null?rk[a.num]:99)-(rk[b.num]!=null?rk[b.num]:99))||(a.num-b.num);}).map(function(o){return o.num;});return triK(k);}
  var c1={},c2={},d1={},d2={};top8.forEach(function(n){c1[n]=0;c2[n]=0;});
  var V='#00e676';
- function nb(n,cls){var a=RG[n]?'<b style="color:'+V+'">'+n+'</b>':(EC[n]?'<s style="color:#ff9800">'+n+'</s>':String(n));return a;}
+ function nb(n,cls){var a=RG[n]?'<b style="color:'+V+'">'+n+'</b>':(EC[n]?'<s style="color:#78909c">'+n+'</s>':String(n));return a;}
  var B0='border:1px solid #263238;padding:5px 8px;';var TD='style="'+B0+'text-align:left"',TH='style="'+B0+'background:#00acc1;color:#00222a;text-align:left"';
  var TDC='style="'+B0+'text-align:center;width:44px;min-width:44px"',THC=function(x){return 'style="'+B0+'background:#00acc1;color:#00222a;text-align:center;width:44px;min-width:44px;'+(x||'')+'"';},TDL0='style="'+B0+'text-align:left;width:70px;min-width:70px;white-space:nowrap"',THL0='style="'+B0+'background:#00acc1;color:#00222a;text-align:left;width:70px;min-width:70px;white-space:nowrap"';
  var TBS='style="border-collapse:collapse;font-size:13px;margin:4px 0;width:auto;table-layout:fixed"';
@@ -1607,15 +1607,20 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
    var n4=0;L.slice(0,4).forEach(function(n){if(AR.slice(0,4).indexOf(n)>=0)n4++;});
    crit+='<tr><td '+TD+'>'+c[1]+'</td><td '+TD+'><b>'+L.map(function(n){return nb(n);}).join(' - ')+'</b></td><td style="'+B0+'text-align:left;color:#b0bec5">'+(H.map(function(n){return nb(n);}).join(' - ')||'—')+'</td>'+(AR.length>=4?'<td style="'+B0+'text-align:center">'+n4+' / 4</td>':'')+'</tr>';});
  crit+='</table><div style="font-size:11px;color:#90a4ae">Même tri que les colonnes du Tableau complet (à égalité : plus petit numéro d\'abord). Écartés barrés.</div>';
- function hz(titre,liste,A,B,tous){var o=liste.slice().sort(function(a,b){var ta=(A[a]||0)+(B?(B[a]||0):0),tb=(A[b]||0)+(B?(B[b]||0):0);return (tb-ta)||(B?((A[b]||0)-(A[a]||0)):0)||(a-b);});
-   if(!tous)o=o.filter(function(n){return (A[n]||0)+(B?(B[n]||0):0)>0;});if(!o.length)return '';
-   var r='<table '+TBS+'><tr><th '+THL0+'>'+titre+'</th>'+o.map(function(n){return '<th '+THC()+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+'</th>';}).join('')+'</tr>';
-   if(B){r+='<tr><td '+TDL0+'>1er</td>'+o.map(function(n){return '<td '+TDC+'>'+(A[n]||0)+'</td>';}).join('')+'</tr><tr><td '+TDL0+'>2e</td>'+o.map(function(n){return '<td '+TDC+'>'+(B[n]||0)+'</td>';}).join('')+'</tr><tr><td '+TDL0+'><b>Total</b></td>'+o.map(function(n){return '<td '+TDC+'><b>'+((A[n]||0)+(B[n]||0))+'</b></td>';}).join('')+'</tr>';}
-   else r+='<tr><td '+TDL0+'>Fois</td>'+o.map(function(n){return '<td '+TDC+'>'+(A[n]||0)+'</td>';}).join('')+'</tr>';
+ function hz(titre,liste,A,B,tous,ecs){var o=liste.slice().sort(function(a,b){var ta=(A[a]||0)+(B?(B[a]||0):0),tb=(A[b]||0)+(B?(B[b]||0):0);return (tb-ta)||(B?((A[b]||0)-(A[a]||0)):0)||(a-b);});
+   if(!tous)o=o.filter(function(n){return (A[n]||0)+(B?(B[n]||0):0)>0;});ecs=ecs||[];if(!o.length&&!ecs.length)return '';
+   var GR='background:#37474f;color:#90a4ae;';
+   var cellN=function(n,ec){return ec?'<th '+THC(GR)+'><s>'+n+'</s></th>':'<th '+THC()+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+'</th>';};
+   var cellV=function(v,ec,b){return '<td '+TDC+'>'+(ec?'<span style="color:#78909c">—</span>':(b?'<b>'+v+'</b>':v))+'</td>';};
+   var r='<table '+TBS+'><tr><th '+THL0+'>'+titre+'</th>'+o.map(function(n){return cellN(n,0);}).join('')+ecs.map(function(n){return cellN(n,1);}).join('')+'</tr>';
+   var ligne=function(lab,f,b){return '<tr><td '+TDL0+'>'+lab+'</td>'+o.map(function(n){return cellV(f(n),0,b);}).join('')+ecs.map(function(){return cellV(0,1);}).join('')+'</tr>';};
+   if(B)r+=ligne('1er',function(n){return A[n]||0;})+ligne('2e',function(n){return B[n]||0;})+ligne('<b>Total</b>',function(n){return (A[n]||0)+(B[n]||0);},1);
+   else r+=ligne('Fois',function(n){return A[n]||0;});
    return r+'</table>';}
+ var ECL=ALL.filter(function(o){return EC[o.num];}).map(function(o){return o.num;}).sort(function(a,b){return a-b;});
  var hset=[];Object.keys(d1).concat(Object.keys(d2)).forEach(function(k){k=+k;if(hset.indexOf(k)<0)hset.push(k);});hset.sort(function(a,b){return a-b;});
- var cites=hz('Cité 1er',top8,c1,null,true)+hz('Cité 2e',top8,c2,null,true)+'<div style="margin-top:8px;color:#b0bec5">Hors des 8 :</div>'+hz('Cité 1er',hset,d1,null,false)+hz('Cité 2e',hset,d2,null,false);
- var totaux=hz('Les 8',top8,c1,c2,true)+hz('Hors des 8',hset,d1,d2,false);
+ var cites=hz('Cité 1er',top8,c1,null,true)+hz('Cité 2e',top8,c2,null,true)+'<div style="margin-top:8px;color:#b0bec5">Hors des 8 :</div>'+hz('Cité 1er',hset,d1,null,false,ECL)+hz('Cité 2e',hset,d2,null,false,ECL);
+ var totaux=hz('Les 8',top8,c1,c2,true)+hz('Hors des 8',hset,d1,d2,false,ECL);
  /* classement global */
  var G1={},G2={};top8.forEach(function(n){G1[n]=c1[n];G2[n]=c2[n];});hset.forEach(function(n){G1[n]=(G1[n]||0)+(d1[n]||0);G2[n]=(G2[n]||0)+(d2[n]||0);});
  var tous=top8.concat(hset.filter(function(n){return !IN8[n];}));
@@ -1623,8 +1628,9 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
  var red12={};cot.slice(0,12).forEach(function(n){red12[n]=1;});var g8={};tous.slice(0,8).forEach(function(n){g8[n]=1;});
  var elim=ALL.length>12?cot.filter(function(n){return !red12[n]&&!g8[n]&&!EC[n];}).sort(function(a,b){return a-b;}):[];
  var EL={};elim.forEach(function(n){EL[n]=1;});
- var glob='<table '+TBS+'><tr><th '+THL0+'>Rang</th>'+tous.map(function(n,i){return '<td '+TDC+'>'+(i+1)+'</td>';}).join('')+'</tr><tr><th '+THL0+'>N°</th>'+tous.map(function(n){var st=IN8[n]?'box-shadow:inset 0 0 0 3px #FFD700;':(EL[n]?'background:#4a1418;color:#ffb3b3;':'');return '<th '+THC(st)+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+(IN8[n]?'★':(EL[n]?'✖':''))+'</th>';}).join('')+'</tr><tr><td '+TDL0+'>Total</td>'+tous.map(function(n){return '<td '+TDC+'><b>'+(G1[n]+G2[n])+'</b></td>';}).join('')+'</tr></table><div style="font-size:11px;color:#90a4ae">★ cadre doré = base en 8 (à égalité, elle passe devant) · ✖ rouge = à éliminer. À titre d\'information : mesuré sur 467 courses, ce classement seul fait moins bien que la cote.</div>';
- var hc=cot.filter(function(n){return !IN8[n]&&!EC[n];});var comp=hc.length?hc[0]:null;var g1h=tous.filter(function(n){return !IN8[n];})[0];
+ var tousE=tous.concat(ALL.filter(function(o){return EC[o.num];}).map(function(o){return o.num;}));
+ var glob='<table '+TBS+'><tr><th '+THL0+'>Rang</th>'+tousE.map(function(n,i){return '<td '+TDC+'>'+(EC[n]?'—':(i+1))+'</td>';}).join('')+'</tr><tr><th '+THL0+'>N°</th>'+tousE.map(function(n){if(EC[n])return '<th '+THC('background:#37474f;color:#90a4ae;')+'><s style="color:#78909c">'+n+'</s></th>';var st=IN8[n]?'box-shadow:inset 0 0 0 3px #FFD700;':(EL[n]?'background:#4a1418;color:#ffb3b3;':'');return '<th '+THC(st)+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+(IN8[n]?'★':(EL[n]?'✖':''))+'</th>';}).join('')+'</tr><tr><td '+TDL0+'>Total</td>'+tousE.map(function(n){return '<td '+TDC+'><b>'+(EC[n]?'—':(G1[n]+G2[n]))+'</b></td>';}).join('')+'</tr></table><div style="font-size:11px;color:#90a4ae">★ cadre doré = base en 8 (à égalité, elle passe devant) · ✖ rouge = à éliminer · barré gris = écarté. À titre d\'information : mesuré sur 467 courses, ce classement seul fait moins bien que la cote.</div>';
+ var hc=cot.filter(function(n){return !IN8[n]&&!EC[n];});var comp=hc.length?hc[0]:null;var ecAv=comp?cot.slice(0,cot.indexOf(comp)).filter(function(n){return EC[n];}):cot.filter(function(n){return EC[n];});var g1h=tous.filter(function(n){return !IN8[n];})[0];
  /* tri par categorie */
  var CATS=[['FAVORI','🔵 Favoris','#2196F3'],['BASE','🟢 Bases','#4CAF50'],['OUTSIDER','🟡 Outsiders','#FFC107'],['SURPRISE','🟠 Surprises','#FF9800'],['GROS LOT','🔴 Gros lots','#F44336']];
  var MVL={CB:['Consensus baisse','#00e676'],CH:['Consensus hausse','#ff8a80'],DV:['Divergence','#ffcc80'],SF:['Sorec faible','#90a4ae']};
@@ -1641,8 +1647,8 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
    ctrl='<div style="margin-top:6px">Contrôle après course : Quarté '+(q4?'✅':'❌')+' · Quinté '+(q5?'✅':'❌')+(comp?' · avec le 9e ('+comp+') : Quinté '+(AR.slice(0,5).every(function(n){return S[n]||n===comp;})?'✅':'❌'):'')+'</div>';}
  var DS='style="margin:6px 0;border:1px solid #37474f;border-radius:8px;padding:4px 10px;background:#0b1520"',SM='style="cursor:pointer;font-weight:bold;color:#4dd0e1;padding:4px 0"';
  var res='<div style="padding:8px 0"><div style="font-size:15px">🎯 <b>Base en 8</b> : <b style="font-size:20px;letter-spacing:1px">'+top8.map(function(n){return nb(n);}).join(' - ')+'</b></div>'+
-   (comp?'<div style="margin-top:4px">➕ <b>Complément (9e cheval)</b> : <b style="font-size:18px">'+nb(comp)+'</b> <span style="color:#90a4ae;font-size:12px">meilleure cote hors des 8'+(g1h&&g1h!==comp?' · 1er du global hors des 8 : '+g1h:'')+'</span></div>':'')+
-   (ALL.length>12?'<div style="margin-top:6px;padding:6px 10px;border:1px solid #ff5252;border-radius:8px;background:#2a0d10">✖ <b>À éliminer</b> (hors réducteur 12 et hors top 8 global) : <b style="font-size:18px">'+(elim.map(function(n){return nb(n);}).join(' - ')||'aucun')+'</b><div style="font-size:11px;color:#ffab91">Mesuré sur 346 courses de 13 partants et + : ces chevaux arrivent dans les 5 seulement 9,4 % du temps ; aucun d\'eux dans les 5 dans 82 % des courses.</div></div>':'')+ctrl+'</div>';
+   (comp?'<div style="margin-top:4px">➕ <b>Complément (9e cheval)</b> : '+ecAv.map(function(n){return '<s style="color:#78909c;font-size:16px">'+n+'</s> ';}).join('')+'<b style="font-size:18px">'+nb(comp)+'</b> <span style="color:#90a4ae;font-size:12px">meilleure cote hors des 8'+(g1h&&g1h!==comp?' · 1er du global hors des 8 : '+g1h:'')+'</span></div>':'')+
+   (ALL.length>12?'<div style="margin-top:6px;padding:6px 10px;border:1px solid #ff5252;border-radius:8px;background:#2a0d10">✖ <b>À éliminer</b> (hors réducteur 12 et hors top 8 global) : <b style="font-size:18px">'+(elim.map(function(n){return nb(n);}).join(' - ')||'aucun')+'</b><div style="font-size:11px;color:#ffab91">Mesuré sur 346 courses de 13 partants et + : ces chevaux arrivent dans les 5 seulement 9,4 % du temps ; aucun d\'eux dans les 5 dans 82 % des courses.</div></div>':'')+(E.length?'<div style="margin-top:4px;font-size:13px">🚫 Écartés (barrés, retirés des calculs) : '+E.map(function(o){return '<s style="color:#78909c">'+o.num+'</s>';}).join(' - ')+'</div>':'')+ctrl+'</div>';
  var sous=function(k,t,c){return '<details data-dk="'+k+'" '+DS+(DFO[k]?' open':'')+'><summary '+SM+'>'+t+'</summary>'+c+'</details>';};
  return '<details class="crcls dfil" id="DFIL" data-dk="main"'+(DFO.main?' open':'')+' style="border:2px solid #7e57c2;border-radius:10px;padding:6px 12px;margin:10px 0;background:#120e1f"><summary style="cursor:pointer;font-size:16px;font-weight:bold;color:#b39ddb">🧮 Double Filtre <span style="font-weight:normal;color:#e0e0e0;font-size:13px">— à éliminer : <b>'+(elim.join(' - ')||'aucun')+'</b> · base : <b>'+top8.join(' - ')+'</b></span></summary>'+
    res+sous('cat','🎨 Tri par catégorie puis Total évol',catH)+sous('conc','🎯 Conclusion en 8',conc)+sous('crit','📊 Les 22 critères (8 + hors des 8)',crit)+sous('cite','🧮 Cité 1er / Cité 2e',cites)+sous('tot','➕ Total cité 1er + 2e',totaux)+sous('glob','🏆 Classement global',glob)+'</details>';
@@ -1960,4 +1966,39 @@ document.addEventListener('change',function(e){var x=e.target;if(!x.classList||!
 window.addEventListener('storage',function(e){if(e.key===ECK){lireEC();afficher();}});
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='btnTri'){TRIG=!TRIG;garderTri();afficher();return;}var th=t&&t.closest&&t.closest('#tFIC th.tri');if(!th)return;var k=th.getAttribute('data-k');if(TRI.k!==k){TRI={k:k,d:1};}else if(TRI.d===1){TRI.d=-1;}else{TRI={k:null,d:1};}garderTri();afficher();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)charger();});
-</script></body></html>
+</script><script>/* 24/12 : RIDEAUX — chaque methode dans un rideau ferme sous « Cotes au depart » ; l'etat ouvert/ferme est garde dans le navigateur */
+(function(){
+ var RO={};try{RO=JSON.parse(localStorage.getItem('tc_rid')||'{}')||{};}catch(e){RO={};}
+ function garde(){try{localStorage.setItem('tc_rid',JSON.stringify(RO));}catch(e){}}
+ var CSS='details.rid{border:1px solid #37474f;border-radius:10px;margin:10px 0;background:#0e1822}details.rid>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:bold;font-size:16px;color:#4dd0e1}details.rid>summary::-webkit-details-marker{display:none}details.rid>summary:before{content:"▸ ";color:#90a4ae}details.rid[open]>summary:before{content:"▾ "}details.rid>summary small{font-weight:normal;color:#b0bec5;font-size:12px;margin-left:6px}details.rid>.ridc{padding:0 8px 8px}';
+ function enveloppe(el,cle,titre,resume){
+   if(!el||!el.parentNode)return null;
+   if(el.parentNode.classList&&el.parentNode.classList.contains('ridc'))return el.parentNode.parentNode;
+   var d=document.createElement('details');d.className='rid';d.setAttribute('data-rk',cle);if(RO[cle])d.open=true;
+   var s=document.createElement('summary');s.innerHTML=titre+(resume?'<small>'+resume+'</small>':'');
+   var c=document.createElement('div');c.className='ridc';
+   el.parentNode.insertBefore(d,el);d.appendChild(s);d.appendChild(c);c.appendChild(el);
+   d.addEventListener('toggle',function(){RO[cle]=d.open?1:0;garde();});
+   return d;}
+ function t(sel){var e=document.querySelector(sel);return e;}
+ function resumeNote(){var r=[];document.querySelectorAll('#NCM table tbody tr, #NCM table tr').forEach(function(tr){if(r.length>=5)return;var td=tr.querySelectorAll('td');if(td.length>2){var n=(td[1].textContent||'').replace(/\D/g,'');if(n&&r.indexOf(n)<0)r.push(n);}});return r.length?'top 5 : '+r.join(' - '):'';}
+ function ranger(){
+   if(!document.getElementById('RIDCSS')){var st=document.createElement('style');st.id='RIDCSS';st.textContent=CSS;document.head.appendChild(st);}
+   var gC=null,gM=null;document.querySelectorAll('.grille.g3').forEach(function(x){if(x.querySelector('.carte.pmu'))gC=x;else if(x.querySelector('.carte.ch'))gM=x;});
+   if(gM)enveloppe(gM,'marches','🎲 Chance réelle · 📈 Synthèse des mouvements · 📶 Top variations');
+   var ncm=t('#NCMC');if(ncm)enveloppe(ncm,'note','⭐ Note Carré Magique Turf',resumeNote());
+   var rep=t('.carte.rep:not(.vei)'),r2=t('#REP2');
+   if(rep&&r2&&!(r2.parentNode.classList&&r2.parentNode.classList.contains('ridc'))){var h=rep.querySelector(':scope > h2');if(h)h.style.display='none';enveloppe(r2,'reperes','💡 Repères (information)','favoris, alertes, conclusion CMT, méthodes');}
+   var vei=t('.carte.rep.vei');if(vei){var b=(vei.querySelector('#VEI')||{}).textContent||'';var m=b.match(/Base\s*:\s*([\d\s\-]+)/);enveloppe(vei,'veille','🌙 Prono veille (sans cotes)',m?'base : '+m[1].trim():'');}
+   var fic=t('.carte.fiche');if(fic)enveloppe(fic,'fiche','📋 Tableau complet par cheval','tri par colonne, Écarter');
+   /* les 3 tableaux de cotes passent sous tous les rideaux */
+   var cot=gC,dfic=document.querySelector('details.rid[data-rk="fiche"]');
+   if(cot&&dfic&&!cot.getAttribute('data-bas')){cot.setAttribute('data-bas','1');dfic.parentNode.insertBefore(cot,dfic.nextSibling);
+     var tt=document.createElement('div');tt.id='COTT';tt.style.cssText='margin:16px 0 4px;font-size:16px;font-weight:bold;color:#4dd0e1';tt.textContent='💹 Cotes en direct — PMU · Sorec · ZEturf';cot.parentNode.insertBefore(tt,cot);}
+ }
+ if(typeof window.afficher==='function'){var A=window.afficher;window.afficher=function(){var r=A.apply(this,arguments);try{ranger();}catch(e){}return r;};}
+ if(document.readyState!=='loading')ranger();else document.addEventListener('DOMContentLoaded',ranger);
+ setTimeout(function(){try{ranger();}catch(e){}},1500);
+})();
+</script>
+</body></html>
