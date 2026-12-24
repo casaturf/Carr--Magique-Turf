@@ -512,7 +512,7 @@ function clsHtml(P,E){
     ['👤 Jockey',function(o){return o.h&&o.h.jv!=null?o.h.jv:null;},false],
     ['🎓 Entraîneur',function(o){return o.h&&o.h.ev!=null?o.h.ev:null;},false]];
   var T6S=(function(){try{return t6Html(P,E);}catch(e){return '';}})();
-  var h=(function(){try{return pronoHtml(P,E,T6S);}catch(e){return '';}})()+T6S+'<details class="crcls" id="CLSD"'+(CLS_OPEN?' open':'')+'><summary>📊 Classements par critère <span>(du meilleur au moins bon)</span></summary><div class="crm crmc">';
+  var h=dfHtml(P,E)+(function(){try{return pronoHtml(P,E,T6S);}catch(e){return '';}})()+T6S+'<details class="crcls" id="CLSD"'+(CLS_OPEN?' open':'')+'><summary>📊 Classements par critère <span>(du meilleur au moins bon)</span></summary><div class="crm crmc">';
   var NC=D.nc||{},PT=D.pt||[];if(D.nc||PT.length){var RC=NC.reco||{},EXn={},nEX=0;E.forEach(function(o){EXn[o.num]=1;nEX++;});
     var numsN=function(t){return String(t||'').split(/[^0-9]+/).filter(function(x){return x;}).map(Number);};
     var ordN=[];numsN(RC.t8).concat(NC.cc||[]).forEach(function(n){if(n>0&&ordN.indexOf(n)<0)ordN.push(n);});
@@ -1562,6 +1562,91 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
     +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+kOf(RD_M)+' derrière les x · '+(kOf(RD_M)*(kOf(RD_M)-1)/2)+' paires × 24 Dh = '+f(prL(kOf(RD_M)))+' Dh par ligne · 12 lignes = '+f(prV(RD_M))+' Dh</b><br>Quinté <b>'+fr(s[0])+'</b> · au moins Bonus 4 '+fr(s[1])+' · au moins Bonus 3 '+fr(s[2])+'</div>'
     +(fo.length<12?'<div style="color:#ffb74d;font-size:11.5px">'+fo.length+' partants : taux mesurés sur 12 partants et +, à titre indicatif · prix calculé sur les vrais chevaux derrière les x (les 0 ne comptent pas).</div>':'')
     +'<div style="color:#90a4ae;font-size:11.5px">Mesuré sur 435 courses France 12 partants et + (28/11–18/12) · un carnet ne paie que le désordre + bonus.</div>';}
+function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). Reprend les colonnes du Tableau complet (vt/COLS_T),
+  la conclusion en 8 et le classement global cite 1er + 2e. Aucun appel reseau, calcul local a chaque rafraichissement. */
+ try{
+ P=P||[];E=E||[];
+ var ALL=P.concat(E).filter(function(o){return !o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>0;});
+ if(ALL.length<5)return '';
+ var EC={};E.forEach(function(o){EC[o.num]=1;});
+ var OKP=ALL.filter(function(o){return !EC[o.num];});
+ var grand=ALL.length>=12;
+ var BINS=[3,5,8,12,18,30,60,1e9],CH12=[0.786,0.647,0.597,0.473,0.39,0.315,0.217,0.104],CHM=[0.932,0.818,0.68,0.543,0.512,0.313,0.341,0.12];
+ function chc(cp){for(var i=0;i<BINS.length;i++){if(cp<BINS[i])return (grand?CH12:CHM)[i];}return 0.1;}
+ var AR=(D.arrivee||[]).map(function(x){return +x;}).filter(function(x){return x>0;});
+ var RG={};AR.slice(0,5).forEach(function(n,i){RG[n]=i+1;});
+ var O={};ALL.forEach(function(o){O[o.num]=o;});
+ var sc={};OKP.forEach(function(o){sc[o.num]=chc(o.cp);});
+ var forces=[];
+ if(grand){['BASE','OUTSIDER'].forEach(function(cat){var G=OKP.filter(function(o){return o.cat===cat&&o.tev!=null;});
+   if(G.length){G.sort(function(a,b){return (a.tev-b.tev)||(a.cp-b.cp);});sc[G[0].num]+=0.05;forces.push(G[0].num);}});}
+ var cand=OKP.map(function(o){return o.num;}).sort(function(a,b){return (sc[b]-sc[a])||(O[a].cp-O[b].cp)||(a-b);});
+ var top8=cand.slice(0,8);
+ forces.forEach(function(L){if(top8.indexOf(L)<0){var lib=top8.filter(function(n){return forces.indexOf(n)<0;});if(lib.length){top8.splice(top8.indexOf(lib[lib.length-1]),1);top8.push(L);}}});
+ top8.sort(function(a,b){return (sc[b]-sc[a])||(O[a].cp-O[b].cp)||(a-b);});
+ var IN8={};top8.forEach(function(n){IN8[n]=1;});
+ var cot=ALL.slice().sort(function(a,b){return (a.cp-b.cp)||(a.num-b.num);}).map(function(o){return o.num;});
+ /* tri des colonnes du Tableau complet, meme regle que la page */
+ var DESC={chM:1,score:1,h90:1,hhi:1,hjv:1,hev:1};
+ function triK(k){var d=DESC[k]?-1:1;return ALL.slice().sort(function(a,b){var x=vt(a,k),y=vt(b,k);if(x==null&&y==null)return a.num-b.num;if(x==null)return 1;if(y==null)return -1;return ((x-y)*d)||(a.num-b.num);}).map(function(o){return o.num;});}
+ var rk={};try{ncmNotes(P).forEach(function(t,i){rk[t.o.num]=i;});}catch(e){}
+ var COLS=[['cp','Cote PMU'],['cat','Catégorie'],['chM','Chance moy.'],['cz','Cote ZEturf'],['cs','Cote Sorec'],['grp','Groupe'],['tev','Total évol'],['GRPS','Groupes (classement de la page)'],['ep','Évol PMU'],['mv','Mouvement'],['es','Évol Sorec'],['ez','Évol ZEturf'],['rec','Record'],['vr','Veille'],['score','Musique'],['hdp','Dern. place'],['h90','90 j (C/V/P)'],['hhi','Hippo (C/V/P)'],['hjv','Jockey %V'],['hev','Entr. %V'],['outs','Outsider ↓'],['star','Crack']];
+ function ordre(k){if(k==='GRPS')return ALL.slice().sort(function(a,b){var ga=OG[a.groupe]!=null?OG[a.groupe]:3,gb=OG[b.groupe]!=null?OG[b.groupe]:3;return (ga-gb)||((rk[a.num]!=null?rk[a.num]:99)-(rk[b.num]!=null?rk[b.num]:99))||(a.num-b.num);}).map(function(o){return o.num;});return triK(k);}
+ var c1={},c2={},d1={},d2={};top8.forEach(function(n){c1[n]=0;c2[n]=0;});
+ var V='#00e676';
+ function nb(n,cls){var a=RG[n]?'<b style="color:'+V+'">'+n+'</b>':(EC[n]?'<s style="color:#ff9800">'+n+'</s>':String(n));return a;}
+ var B0='border:1px solid #263238;padding:5px 8px;';var TD='style="'+B0+'text-align:left"',TH='style="'+B0+'background:#00acc1;color:#00222a;text-align:left"';
+ var TDC='style="'+B0+'text-align:center;width:44px;min-width:44px"',THC=function(x){return 'style="'+B0+'background:#00acc1;color:#00222a;text-align:center;width:44px;min-width:44px;'+(x||'')+'"';},TDL0='style="'+B0+'text-align:left;width:70px;min-width:70px;white-space:nowrap"',THL0='style="'+B0+'background:#00acc1;color:#00222a;text-align:left;width:70px;min-width:70px;white-space:nowrap"';
+ var TBS='style="border-collapse:collapse;font-size:13px;margin:4px 0;width:auto;table-layout:fixed"';
+ var crit='<table style="border-collapse:collapse;font-size:13px;margin:6px 0;width:auto"><tr><th '+TH+'>Critère</th><th '+TH+'>Ordre des 8</th><th '+TH+'>Partants hors des 8</th>'+(AR.length>=4?'<th '+TH+'>4 premiers de l\'arrivée dans ses 4 premiers</th>':'')+'</tr>';
+ COLS.forEach(function(c){var od=ordre(c[0]);var L=od.filter(function(n){return IN8[n];}),H=od.filter(function(n){return !IN8[n];}),Hc=H.filter(function(n){return !EC[n];});
+   if(L.length){c1[L[0]]++;if(L.length>1)c2[L[1]]++;}
+   if(Hc.length){d1[Hc[0]]=(d1[Hc[0]]||0)+1;if(Hc.length>1)d2[Hc[1]]=(d2[Hc[1]]||0)+1;}
+   var n4=0;L.slice(0,4).forEach(function(n){if(AR.slice(0,4).indexOf(n)>=0)n4++;});
+   crit+='<tr><td '+TD+'>'+c[1]+'</td><td '+TD+'><b>'+L.map(function(n){return nb(n);}).join(' - ')+'</b></td><td style="'+B0+'text-align:left;color:#b0bec5">'+(H.map(function(n){return nb(n);}).join(' - ')||'—')+'</td>'+(AR.length>=4?'<td style="'+B0+'text-align:center">'+n4+' / 4</td>':'')+'</tr>';});
+ crit+='</table><div style="font-size:11px;color:#90a4ae">Même tri que les colonnes du Tableau complet (à égalité : plus petit numéro d\'abord). Écartés barrés.</div>';
+ function hz(titre,liste,A,B,tous){var o=liste.slice().sort(function(a,b){var ta=(A[a]||0)+(B?(B[a]||0):0),tb=(A[b]||0)+(B?(B[b]||0):0);return (tb-ta)||(B?((A[b]||0)-(A[a]||0)):0)||(a-b);});
+   if(!tous)o=o.filter(function(n){return (A[n]||0)+(B?(B[n]||0):0)>0;});if(!o.length)return '';
+   var r='<table '+TBS+'><tr><th '+THL0+'>'+titre+'</th>'+o.map(function(n){return '<th '+THC()+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+'</th>';}).join('')+'</tr>';
+   if(B){r+='<tr><td '+TDL0+'>1er</td>'+o.map(function(n){return '<td '+TDC+'>'+(A[n]||0)+'</td>';}).join('')+'</tr><tr><td '+TDL0+'>2e</td>'+o.map(function(n){return '<td '+TDC+'>'+(B[n]||0)+'</td>';}).join('')+'</tr><tr><td '+TDL0+'><b>Total</b></td>'+o.map(function(n){return '<td '+TDC+'><b>'+((A[n]||0)+(B[n]||0))+'</b></td>';}).join('')+'</tr>';}
+   else r+='<tr><td '+TDL0+'>Fois</td>'+o.map(function(n){return '<td '+TDC+'>'+(A[n]||0)+'</td>';}).join('')+'</tr>';
+   return r+'</table>';}
+ var hset=[];Object.keys(d1).concat(Object.keys(d2)).forEach(function(k){k=+k;if(hset.indexOf(k)<0)hset.push(k);});hset.sort(function(a,b){return a-b;});
+ var cites=hz('Cité 1er',top8,c1,null,true)+hz('Cité 2e',top8,c2,null,true)+'<div style="margin-top:8px;color:#b0bec5">Hors des 8 :</div>'+hz('Cité 1er',hset,d1,null,false)+hz('Cité 2e',hset,d2,null,false);
+ var totaux=hz('Les 8',top8,c1,c2,true)+hz('Hors des 8',hset,d1,d2,false);
+ /* classement global */
+ var G1={},G2={};top8.forEach(function(n){G1[n]=c1[n];G2[n]=c2[n];});hset.forEach(function(n){G1[n]=(G1[n]||0)+(d1[n]||0);G2[n]=(G2[n]||0)+(d2[n]||0);});
+ var tous=top8.concat(hset.filter(function(n){return !IN8[n];}));
+ tous.sort(function(a,b){return ((G1[b]+G2[b])-(G1[a]+G2[a]))||((IN8[a]?0:1)-(IN8[b]?0:1))||(G1[b]-G1[a])||(a-b);});
+ var red12={};cot.slice(0,12).forEach(function(n){red12[n]=1;});var g8={};tous.slice(0,8).forEach(function(n){g8[n]=1;});
+ var elim=ALL.length>12?cot.filter(function(n){return !red12[n]&&!g8[n]&&!EC[n];}).sort(function(a,b){return a-b;}):[];
+ var EL={};elim.forEach(function(n){EL[n]=1;});
+ var glob='<table '+TBS+'><tr><th '+THL0+'>Rang</th>'+tous.map(function(n,i){return '<td '+TDC+'>'+(i+1)+'</td>';}).join('')+'</tr><tr><th '+THL0+'>N°</th>'+tous.map(function(n){var st=IN8[n]?'box-shadow:inset 0 0 0 3px #FFD700;':(EL[n]?'background:#4a1418;color:#ffb3b3;':'');return '<th '+THC(st)+'>'+(RG[n]?'<span style="background:#1b5e20;color:#fff;padding:1px 6px;border-radius:4px">'+n+'</span>':n)+(IN8[n]?'★':(EL[n]?'✖':''))+'</th>';}).join('')+'</tr><tr><td '+TDL0+'>Total</td>'+tous.map(function(n){return '<td '+TDC+'><b>'+(G1[n]+G2[n])+'</b></td>';}).join('')+'</tr></table><div style="font-size:11px;color:#90a4ae">★ cadre doré = base en 8 (à égalité, elle passe devant) · ✖ rouge = à éliminer. À titre d\'information : mesuré sur 467 courses, ce classement seul fait moins bien que la cote.</div>';
+ var hc=cot.filter(function(n){return !IN8[n]&&!EC[n];});var comp=hc.length?hc[0]:null;var g1h=tous.filter(function(n){return !IN8[n];})[0];
+ /* tri par categorie */
+ var CATS=[['FAVORI','🔵 Favoris','#2196F3'],['BASE','🟢 Bases','#4CAF50'],['OUTSIDER','🟡 Outsiders','#FFC107'],['SURPRISE','🟠 Surprises','#FF9800'],['GROS LOT','🔴 Gros lots','#F44336']];
+ var MVL={CB:['Consensus baisse','#00e676'],CH:['Consensus hausse','#ff8a80'],DV:['Divergence','#ffcc80'],SF:['Sorec faible','#90a4ae']};
+ var GRL={'Base':'Base','1ere':'1ère chance','Couvrir':'à couvrir'};
+ var catH='';CATS.forEach(function(c){var G=ALL.filter(function(o){return o.cat===c[0];});if(!G.length)return;
+   G.sort(function(a,b){return ((a.tev==null?1e9:a.tev)-(b.tev==null?1e9:b.tev))||(a.num-b.num);});var t=0;
+   catH+='<div style="margin-top:8px;font-weight:bold"><span style="display:inline-block;width:11px;height:11px;border-radius:6px;background:'+c[2]+'"></span> '+c[1]+'</div><table style="border-collapse:collapse;font-size:13px;width:auto"><tr><th '+TH+'>N°</th><th '+TH+'>Cheval</th><th '+TH+'>Groupe</th><th '+TH+'>Cote PMU</th><th '+TH+'>Total évol</th><th '+TH+'>Mouvement</th>'+(AR.length?'<th '+TH+'>Arrivée</th>':'')+'</tr>';
+   G.forEach(function(o){t+=o.tev||0;var m=MVL[o.mv];catH+='<tr><td '+TD+'><b>'+nb(o.num)+'</b></td><td '+TD+'>'+(o.nom||'')+'</td><td '+TD+'>'+(GRL[o.groupe]||o.groupe||'')+'</td><td '+TD+'>'+String(o.cp).replace('.',',')+'</td><td '+TD+'>'+(o.tev==null?'—':(o.tev>0?'+':'')+String(o.tev).replace('.',','))+'</td><td '+TD+(m?' style="color:'+m[1]+'"':'')+'>'+(m?m[0]:'—')+'</td>'+(AR.length?'<td '+TD+'>'+(RG[o.num]?'<b style="color:'+V+'">'+(RG[o.num]===1?'1er':RG[o.num]+'e')+'</b>':'—')+'</td>':'')+'</tr>';});
+   catH+='<tr><td '+TD+' colspan="4"><i>Total du groupe</i></td><td '+TD+'><i>'+(Math.round(t*10)/10).toString().replace('.',',')+'</i></td><td '+TD+(AR.length?' colspan="2"':'')+'></td></tr></table>';});
+ /* conclusion */
+ var conc='<table style="border-collapse:collapse;font-size:13px;width:auto"><tr><th '+TH+'>Rang</th><th '+TH+'>N°</th><th '+TH+'>Catégorie</th><th '+TH+'>Cote PMU</th><th '+TH+'>Chance top 5</th></tr>'+top8.map(function(n,i){var o=O[n];return '<tr><td '+TD+'>'+(i+1)+'</td><td '+TD+'><b>'+nb(n)+'</b>'+(forces.indexOf(n)>=0?' ⭐':'')+'</td><td '+TD+'>'+String(o.cat||'').toLowerCase()+'</td><td '+TD+'>'+String(o.cp).replace('.',',')+'</td><td '+TD+'>'+Math.round(sc[n]*100)+' %</td></tr>';}).join('')+'</table>'+
+   '<div style="font-size:11px;color:#90a4ae">'+(grand?'12 partants et + : les 8 meilleures chances par la cote PMU, avec le cheval le plus en baisse (Total évol) des Bases et des Outsiders (⭐). Mesuré sur 456 courses France : Quarté 40,4 / 42,1 % contre 37,3 / 40,4 % pour la cote seule.':'Moins de 12 partants : les 8 meilleures chances par la cote PMU (Quarté 84,5 %, Quinté 72,3 % mesurés).')+'</div>';
+ var ctrl='';if(AR.length>=5){var S={};top8.forEach(function(n){S[n]=1;});var q4=AR.slice(0,4).every(function(n){return S[n];}),q5=AR.slice(0,5).every(function(n){return S[n];});
+   ctrl='<div style="margin-top:6px">Contrôle après course : Quarté '+(q4?'✅':'❌')+' · Quinté '+(q5?'✅':'❌')+(comp?' · avec le 9e ('+comp+') : Quinté '+(AR.slice(0,5).every(function(n){return S[n]||n===comp;})?'✅':'❌'):'')+'</div>';}
+ var DS='style="margin:6px 0;border:1px solid #37474f;border-radius:8px;padding:4px 10px;background:#0b1520"',SM='style="cursor:pointer;font-weight:bold;color:#4dd0e1;padding:4px 0"';
+ var res='<div style="padding:8px 0"><div style="font-size:15px">🎯 <b>Base en 8</b> : <b style="font-size:20px;letter-spacing:1px">'+top8.map(function(n){return nb(n);}).join(' - ')+'</b></div>'+
+   (comp?'<div style="margin-top:4px">➕ <b>Complément (9e cheval)</b> : <b style="font-size:18px">'+nb(comp)+'</b> <span style="color:#90a4ae;font-size:12px">meilleure cote hors des 8'+(g1h&&g1h!==comp?' · 1er du global hors des 8 : '+g1h:'')+'</span></div>':'')+
+   (ALL.length>12?'<div style="margin-top:6px;padding:6px 10px;border:1px solid #ff5252;border-radius:8px;background:#2a0d10">✖ <b>À éliminer</b> (hors réducteur 12 et hors top 8 global) : <b style="font-size:18px">'+(elim.map(function(n){return nb(n);}).join(' - ')||'aucun')+'</b><div style="font-size:11px;color:#ffab91">Mesuré sur 346 courses de 13 partants et + : ces chevaux arrivent dans les 5 seulement 9,4 % du temps ; aucun d\'eux dans les 5 dans 82 % des courses.</div></div>':'')+ctrl+'</div>';
+ var sous=function(t,c){return '<details '+DS+'><summary '+SM+'>'+t+'</summary>'+c+'</details>';};
+ return '<details class="crcls dfil" id="DFIL" style="border:2px solid #7e57c2;border-radius:10px;padding:6px 12px;margin:10px 0;background:#120e1f"><summary style="cursor:pointer;font-size:16px;font-weight:bold;color:#b39ddb">🧮 Double Filtre <span style="font-weight:normal;color:#e0e0e0;font-size:13px">— à éliminer : <b>'+(elim.join(' - ')||'aucun')+'</b> · base : <b>'+top8.join(' - ')+'</b></span></summary>'+
+   res+sous('🎨 Tri par catégorie puis Total évol',catH)+sous('🎯 Conclusion en 8',conc)+sous('📊 Les 22 critères (8 + hors des 8)',crit)+sous('🧮 Cité 1er / Cité 2e',cites)+sous('➕ Total cité 1er + 2e',totaux)+sous('🏆 Classement global',glob)+'</details>';
+ }catch(e){return '';}
+}
+
 function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham) : reprend seulement les blocs deja calcules
   de la page (difficulte, plus joue par groupe, ticket, ticket 8, duos, 👔) et les taux mesures. Aucune regle nouvelle. */
  P=P||[];E=E||[];var L=P.concat(E).filter(function(o){return !o.np&&o.cp!=null&&o.cp===o.cp&&o.cp>0;});
