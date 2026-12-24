@@ -1562,6 +1562,8 @@ function reduc6(L){/* 22/12 : reducteur 6 bases de Hicham (format de son classeu
     +'<div style="margin-top:6px;font-size:13px"><b style="color:#FFD700">'+kOf(RD_M)+' derrière les x · '+(kOf(RD_M)*(kOf(RD_M)-1)/2)+' paires × 24 Dh = '+f(prL(kOf(RD_M)))+' Dh par ligne · 12 lignes = '+f(prV(RD_M))+' Dh</b><br>Quinté <b>'+fr(s[0])+'</b> · au moins Bonus 4 '+fr(s[1])+' · au moins Bonus 3 '+fr(s[2])+'</div>'
     +(fo.length<12?'<div style="color:#ffb74d;font-size:11.5px">'+fo.length+' partants : taux mesurés sur 12 partants et +, à titre indicatif · prix calculé sur les vrais chevaux derrière les x (les 0 ne comptent pas).</div>':'')
     +'<div style="color:#90a4ae;font-size:11.5px">Mesuré sur 435 courses France 12 partants et + (28/11–18/12) · un carnet ne paie que le désordre + bonus.</div>';}
+var DFO={};try{DFO=JSON.parse(localStorage.getItem('tc_dfo')||'{}')||{};}catch(e){DFO={};}
+document.addEventListener('toggle',function(e){var t=e.target;if(!t||!t.getAttribute)return;var k=t.getAttribute('data-dk');if(!k)return;DFO[k]=t.open?1:0;try{localStorage.setItem('tc_dfo',JSON.stringify(DFO));}catch(x){}},true);
 function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). Reprend les colonnes du Tableau complet (vt/COLS_T),
   la conclusion en 8 et le classement global cite 1er + 2e. Aucun appel reseau, calcul local a chaque rafraichissement. */
  try{
@@ -1641,9 +1643,9 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
  var res='<div style="padding:8px 0"><div style="font-size:15px">🎯 <b>Base en 8</b> : <b style="font-size:20px;letter-spacing:1px">'+top8.map(function(n){return nb(n);}).join(' - ')+'</b></div>'+
    (comp?'<div style="margin-top:4px">➕ <b>Complément (9e cheval)</b> : <b style="font-size:18px">'+nb(comp)+'</b> <span style="color:#90a4ae;font-size:12px">meilleure cote hors des 8'+(g1h&&g1h!==comp?' · 1er du global hors des 8 : '+g1h:'')+'</span></div>':'')+
    (ALL.length>12?'<div style="margin-top:6px;padding:6px 10px;border:1px solid #ff5252;border-radius:8px;background:#2a0d10">✖ <b>À éliminer</b> (hors réducteur 12 et hors top 8 global) : <b style="font-size:18px">'+(elim.map(function(n){return nb(n);}).join(' - ')||'aucun')+'</b><div style="font-size:11px;color:#ffab91">Mesuré sur 346 courses de 13 partants et + : ces chevaux arrivent dans les 5 seulement 9,4 % du temps ; aucun d\'eux dans les 5 dans 82 % des courses.</div></div>':'')+ctrl+'</div>';
- var sous=function(t,c){return '<details '+DS+'><summary '+SM+'>'+t+'</summary>'+c+'</details>';};
- return '<details class="crcls dfil" id="DFIL" style="border:2px solid #7e57c2;border-radius:10px;padding:6px 12px;margin:10px 0;background:#120e1f"><summary style="cursor:pointer;font-size:16px;font-weight:bold;color:#b39ddb">🧮 Double Filtre <span style="font-weight:normal;color:#e0e0e0;font-size:13px">— à éliminer : <b>'+(elim.join(' - ')||'aucun')+'</b> · base : <b>'+top8.join(' - ')+'</b></span></summary>'+
-   res+sous('🎨 Tri par catégorie puis Total évol',catH)+sous('🎯 Conclusion en 8',conc)+sous('📊 Les 22 critères (8 + hors des 8)',crit)+sous('🧮 Cité 1er / Cité 2e',cites)+sous('➕ Total cité 1er + 2e',totaux)+sous('🏆 Classement global',glob)+'</details>';
+ var sous=function(k,t,c){return '<details data-dk="'+k+'" '+DS+(DFO[k]?' open':'')+'><summary '+SM+'>'+t+'</summary>'+c+'</details>';};
+ return '<details class="crcls dfil" id="DFIL" data-dk="main"'+(DFO.main?' open':'')+' style="border:2px solid #7e57c2;border-radius:10px;padding:6px 12px;margin:10px 0;background:#120e1f"><summary style="cursor:pointer;font-size:16px;font-weight:bold;color:#b39ddb">🧮 Double Filtre <span style="font-weight:normal;color:#e0e0e0;font-size:13px">— à éliminer : <b>'+(elim.join(' - ')||'aucun')+'</b> · base : <b>'+top8.join(' - ')+'</b></span></summary>'+
+   res+sous('cat','🎨 Tri par catégorie puis Total évol',catH)+sous('conc','🎯 Conclusion en 8',conc)+sous('crit','📊 Les 22 critères (8 + hors des 8)',crit)+sous('cite','🧮 Cité 1er / Cité 2e',cites)+sous('tot','➕ Total cité 1er + 2e',totaux)+sous('glob','🏆 Classement global',glob)+'</details>';
  }catch(e){return '';}
 }
 
