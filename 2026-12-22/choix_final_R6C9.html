@@ -597,22 +597,22 @@ function vcHtml(ALL,EC,RG,O){try{
  var vo=VO.filter(function(n){return IN[n];});nums.slice().sort(function(a,b){return a-b;}).forEach(function(n){if(vo.indexOf(n)<0)vo.push(n);});
  var cut=function(L){return [L.slice(0,6),L.slice(6,8),L.slice(8)];},V=cut(vo),K=cut(co);
  var pl=function(L){if(!L.length)return '<span style="color:#78909c">—</span>';return L.map(function(n){var o=O[n],st=RG[n]?'color:#00e676;font-weight:bold':(EC[n]?'color:#78909c':'color:#eceff1');var x=EC[n]&&!RG[n]?'<s>'+n+'</s>':String(n);return '<span class="df62" style="position:relative;cursor:help;'+st+'">'+x+cotesBul(o)+'</span>';}).join('<span style="color:#78909c"> - </span>');};
- var td='padding:5px 5px;border:1px solid #2c2c44;text-align:center;font-size:12.5px';
+ var td='padding:6px 6px;border:1px solid #2c2c44;text-align:center;font-size:15px';
  var rows='',noms=['6 bases','7e - 8e','Reste'];
  for(var i=0;i<3;i++){var com=V[i].filter(function(n){return K[i].indexOf(n)>=0;});
   rows+='<tr><td style="'+td+';font-weight:bold;color:#b39ddb;white-space:nowrap">'+noms[i]+'</td><td style="'+td+'">'+pl(V[i])+'</td><td style="'+td+'">'+pl(K[i])+'</td><td style="'+td+';background:rgba(0,230,118,.08)">'+pl(com)+'</td><td style="'+td+'">'+pl(V[i].filter(function(n){return com.indexOf(n)<0;}))+'</td><td style="'+td+'">'+pl(K[i].filter(function(n){return com.indexOf(n)<0;}))+'</td></tr>';}
- var th='padding:5px 6px;border:1px solid #2c2c44;font-size:12px;background:#311b92;color:#fff';
+ var th='padding:6px 6px;border:1px solid #2c2c44;font-size:13.5px;background:#311b92;color:#fff';
  var col=etat==='direct'?'#ff5252':(etat==='fige'?'#ffd54f':'#ffb74d');
  return '<div style="padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
-  '<div style="font-weight:bold;color:#e1bee7;margin-bottom:2px">🌙 Veille vs Cotes</div>'+
+  '<div style="font-weight:bold;color:#e1bee7;margin-bottom:2px;font-size:17px">🌙 Veille vs Cotes</div>'+
   '<div style="font-size:12px;font-weight:bold;color:'+col+';margin-bottom:6px">'+lib+'</div>'+
   (function(){var c6=V[0].filter(function(n){return K[0].indexOf(n)>=0;}),c78=V[1].filter(function(n){return K[1].indexOf(n)>=0;}),TC=c6.concat(c78).filter(function(n){return !EC[n];});
    var pf=c6.length+' + '+c78.length,ms=(c6.length===5&&c78.length===1)?' <span style="font-weight:normal;color:#b0bec5;font-size:11px">(mesuré sur 37 courses : les 5 dans ces 6 chevaux 10,8 % des courses, 6 meilleures cotes 2,7 %)</span>':'';
    var B6=c6.filter(function(n){return !EC[n];}),X78=c78.filter(function(n){return !EC[n];}),GA0=(function(){try{return gaCalc()||{};}catch(e){return {};}})(),GT=V[2].filter(function(n){return K[2].indexOf(n)>=0&&!GA0[String(n)];});
-   return '<div style="margin:0 0 6px;padding:5px 8px;border:1px solid #2e7d32;border-radius:6px;background:rgba(46,125,50,.15);font-size:13px;font-weight:bold;color:#c8e6c9">🎯 Tous les communs (6 bases + 7e-8e) : '+(TC.length?pl(TC):'—')+' <span style="color:#a5d6a7">· profil '+pf+'</span>'+ms+
-    '<div style="margin-top:4px;font-size:12.5px">🔑 Bases possibles (communs 6 bases) : '+(B6.length?pl(B6):'—')+'</div>'+
-    '<div style="font-size:12.5px">↪️ Derrière les x seulement (commun 7e-8e) : '+(X78.length?pl(X78):'—')+'</div>'+
-    '<div style="font-size:12.5px">🎲 Gros tocards (communs Reste, hors rouges écartables) : '+(GT.length?pl(GT):'—')+'</div>'+
+   return '<div style="margin:0 0 6px;padding:5px 8px;border:1px solid #2e7d32;border-radius:6px;background:rgba(46,125,50,.15);font-size:15px;font-weight:bold;color:#c8e6c9">🎯 Tous les communs (6 bases + 7e-8e) : '+(TC.length?pl(TC):'—')+' <span style="color:#a5d6a7">· profil '+pf+'</span>'+ms+
+    '<div style="margin-top:4px;font-size:14.5px">🔑 Bases possibles (communs 6 bases) : '+(B6.length?pl(B6):'—')+'</div>'+
+    '<div style="font-size:14.5px">↪️ Derrière les x seulement (commun 7e-8e) : '+(X78.length?pl(X78):'—')+'</div>'+
+    '<div style="font-size:14.5px">🎲 Gros tocards (communs Reste, hors rouges écartables) : '+(GT.length?pl(GT):'—')+'</div>'+
     '<div style="font-size:10.5px;font-weight:normal;color:#a5d6a7;margin-top:2px">Mesuré sur 457 courses de 12 partants et + : commun 6 bases gagnant 14,8 %, 3 premiers 38,2 % · commun 7e-8e gagnant 4,8 %, 3 premiers 21,1 %, 5 premiers 36,1 % · communs Reste dans les 5 : aucun 48,8 % des courses, 1 seul 38,7 %, 2 : 11,6 %, 3 et + : 0,9 %.</div></div>';})()+
   '<table style="border-collapse:collapse;width:100%"><tr><th style="'+th+'">Ligne</th><th style="'+th+';background:#4a148c">Prono veille</th><th style="'+th+';background:#0d47a1">Cotes PMU</th><th style="'+th+';background:#1b5e20">Communs</th><th style="'+th+'">Reste veille</th><th style="'+th+'">Reste cotes</th></tr>'+rows+'</table>'+
   '<div style="font-size:11px;color:#90a4ae;margin-top:5px">6 bases, 7e - 8e et reste du prono veille comparés aux mêmes lignes des cotes PMU, quel que soit le nombre de partants. Le bon résultat se lit à 5 min du départ. À titre d\'information : mesuré sur 457 courses de 12 partants et +, les communs des 6 arrivent dans les 5 dans 55,9 % des cas (6 cotes seules 49,5 %, 6 veille seuls 25,0 %).</div></div>';
@@ -1678,7 +1678,7 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
  var fc=function(v){return v==null?'—':String(Math.round(v*10)/10).replace('.',',');};
  var pil=function(n,c){return '<span class="df62" style="position:relative;display:inline-block;min-width:30px;text-align:center;padding:3px 8px;margin:2px;border-radius:6px;font-weight:bold;font-size:15px;cursor:help;'+(RG[n]?'background:#1b5e20;color:#fff;':'background:'+c+';color:#fff;')+'">'+n+cotesBul(O[n])+'</span>';};
  var nA=s6.concat(s2).filter(function(n){return RG[n];}).length;
- totaux='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div>'+totaux+'</div><div style="flex:1 1 300px;max-width:640px;display:flex;flex-direction:column;gap:10px"><div style="margin-top:4px;padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
+ totaux='<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div>'+totaux+'</div><div style="flex:1 1 300px;min-width:300px;display:flex;flex-direction:column;gap:10px"><div style="margin-top:4px;padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
   '<div style="font-weight:bold;color:#e1bee7;margin-bottom:4px">🎯 Les 8 + 2 premiers casseurs</div>'+
   s6.map(function(n){return pil(n,'#37474f');}).join('')+'<span style="color:#b39ddb;margin:0 6px;font-weight:bold">+</span>'+s2.map(function(n){return pil(n,'#6a1b9a');}).join('')+
   (AR.length>=5?'<span style="margin-left:10px;color:#b0bec5;font-size:13px">'+nA+' / 5 dans l\'arrivée</span>':'')+
