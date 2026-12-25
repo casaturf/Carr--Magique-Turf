@@ -1023,6 +1023,12 @@ function crackJE(P,E){/* 11/12 : parmi les 12 favoris au depart (+ ferrure en at
     +'<div style="font-size:12px;font-weight:normal;color:#9fb3c8;margin-left:22px">(reste jockey : '+(rJ.length?rJ.join(' - '):'—')+' · reste entraîneurs : '+(rE.length?rE.join(' - '):'—')+')</div></li>';}
 /* 13/12 : RAPPORTS DEFINITIFS PMU + SOREC en direct (champ "rap" du fichier direct PMU, envoye par rapports_live_push.py) */
 var RAP=null,RAP_T=null,RAP_OPEN={S:false,P:false};
+/* 25/12 : arrivee PMU a moins de 5 numeros (course sans Quinte PMU) -> 5e numero pris dans la combinaison Quinte+ des rapports Sorec, si ses premiers numeros correspondent */
+var ARR_S5=0;
+function sorec5(A){A=(A||[]).map(Number);if(A.length>=5||A.length<3||!RAP||!RAP.s)return null;var r=null;
+  RAP.s.forEach(function(b){if(r||!/quint/i.test(b.j||''))return;(b.l||[]).forEach(function(l){if(r)return;var x=String(l[0]||'').split(/[^0-9]+/).filter(Boolean).map(Number);
+    if(x.length===5&&A.every(function(n,i){return x[i]===n;}))r=x;});});return r;}
+function arrSorec5(){var x=sorec5(D.arrivee);if(!x)return;D.arrivee=x;ARR_S5=1;arrAff(x,ARR_OFF===null?true:ARR_OFF);try{afficher();}catch(e){}}
 function rapNb(v,dh){var x=Number(v);if(!(x===x))return esc(v);var t=x.toFixed(2).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return t.join(',')+(dh?' Dh':' €');}
 function rapTab(blocs,dh){var h='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr style="color:#8aa"><th style="text-align:left;padding:3px 8px">Jeu</th><th style="text-align:left;padding:3px 8px">Combinaison</th><th style="text-align:right;padding:3px 8px">Rapport'+(dh?' (Dh)':' (€)')+'</th></tr>';
   (blocs||[]).forEach(function(b){(b.l||[]).forEach(function(l,i){var lib=(l.length>2&&l[2]&&l[2]!==b.j)?' <small style="color:#9fb3c8">('+esc(l[2])+')</small>':'';
@@ -1040,7 +1046,7 @@ function rapAff(){var el=gid('RAPL');if(!el)return;var R=RAP||{},h='';/* 16/12 :
   el.innerHTML=h;['S','P'].forEach(function(k){var d=gid('RAPD'+k);if(d)d.addEventListener('toggle',function(){RAP_OPEN[k]=d.open;});});}
 function rapFini(){return RAP&&RAP.p&&RAP.p.length&&((RAP.s&&RAP.s.length)||RAP.s_abs);}
 function rapLive(){if(D.verrou)return;if(RAP_T)clearTimeout(RAP_T);
-  lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP))RAP=p.rap;try{rapAff();}catch(e){}
+  lire('pmu').then(function(p){if(p&&p.rap&&JSON.stringify(p.rap)!==JSON.stringify(RAP)){RAP=p.rap;try{arrSorec5();}catch(e){}}try{rapAff();}catch(e){}
     if(rapFini())return;var dep=depMs();if(dep&&(Date.now()<dep-60000||Date.now()-dep<240*60000))RAP_T=setTimeout(rapLive,Date.now()>dep?30000:60000);});}
 var POS_OPEN=false,RF_OPEN={FL10:true},RF_EC=false;try{RF_EC=localStorage.getItem('cmt_rf_ec')==='1';}catch(e){}
 function ferTag(o){/* 09/12 : etiquettes ferrure (trot) + avis entraineur, information */
@@ -1962,9 +1968,9 @@ function charger(){if(fini||D.verrou||CH_EC)return;CH_EC=true;var avS=!!sorec,av
   CH_EC=false;afficher();planifier();}).catch(function(){CH_EC=false;planifier();});}
 var ARR0=(D.arrivee&&D.arrivee.length)?1:0,ARR_T=null,ARR_OFF=null;
 function arrPlan(){if(ARR_T)clearTimeout(ARR_T);var dep=depMs();if(dep&&Date.now()-dep>90*60000)return;ARR_T=setTimeout(arrLive,(dep&&Date.now()>dep)?30000:60000);}
-function arrAff(a,off){var el=gid('ARRL');if(!el)return;el.innerHTML='<div class="arrbox'+(off?'':' prov')+'"><div class="at">🏆 '+(off?'ARRIVÉE OFFICIELLE':'ARRIVÉE PROVISOIRE')+'</div><div class="an">'+a.join(' - ')+'</div></div>';}
+function arrAff(a,off){var el=gid('ARRL');if(!el)return;el.innerHTML='<div class="arrbox'+(off?'':' prov')+'"><div class="at">🏆 '+(off?'ARRIVÉE OFFICIELLE':'ARRIVÉE PROVISOIRE')+'</div><div class="an">'+a.join(' - ')+'</div>'+(ARR_S5&&a.length>=5?'<div style="font-size:11px;color:#ffb74d;margin-top:2px">5e place : arrivée Sorec (le PMU n\'en publie que 4)</div>':'')+'</div>';}
 function arrLive(){if(ARR0||D.verrou)return;var dep=depMs();if(dep&&Date.now()<dep-60000){arrPlan();return;}
-  lire('pmu').then(function(p){if(p&&p.arr&&p.arr.length){var a=p.arr.slice(0,6),off=!!p.off;
+  lire('pmu').then(function(p){if(p&&p.arr&&p.arr.length){var a=p.arr.slice(0,6),off=!!p.off;if(p.rap&&!RAP)RAP=p.rap;if(a.length<5){var x5=sorec5(a);if(x5){a=x5;ARR_S5=1;}}
     if(String(a)!==String(D.arrivee||[])||off!==ARR_OFF){D.arrivee=a;ARR_OFF=off;arrAff(a,off);try{afficher();}catch(e){}try{rapAff();}catch(e){}}if(off)return;}
     arrPlan();});}
 function planifier(){if(fini)return;if(timer)clearTimeout(timer);var dep=depMs(),r=dep?dep-Date.now():null;timer=setTimeout(charger,(r!=null&&r<10*60000&&r>-FIGE)?10000:60000);}
