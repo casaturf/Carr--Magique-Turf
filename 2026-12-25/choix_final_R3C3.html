@@ -541,6 +541,9 @@ function vcHtml(ALL,EC,RG,O){try{
  return '<div style="padding:8px 10px;border:1px solid #7e57c2;border-radius:8px;background:#1a1330">'+
   '<div style="font-weight:bold;color:#e1bee7;margin-bottom:2px">🌙 Veille vs Cotes</div>'+
   '<div style="font-size:12px;font-weight:bold;color:'+col+';margin-bottom:6px">'+lib+'</div>'+
+  (function(){var c6=V[0].filter(function(n){return K[0].indexOf(n)>=0;}),c78=V[1].filter(function(n){return K[1].indexOf(n)>=0;}),TC=c6.concat(c78).filter(function(n){return !EC[n];});
+   var pf=c6.length+' + '+c78.length,ms=(c6.length===5&&c78.length===1)?' <span style="font-weight:normal;color:#b0bec5;font-size:11px">(mesuré sur 37 courses : les 5 dans ces 6 chevaux 10,8 % des courses, 6 meilleures cotes 2,7 %)</span>':'';
+   return '<div style="margin:0 0 6px;padding:5px 8px;border:1px solid #2e7d32;border-radius:6px;background:rgba(46,125,50,.15);font-size:13px;font-weight:bold;color:#c8e6c9">🎯 Tous les communs (6 bases + 7e-8e) : '+(TC.length?pl(TC):'—')+' <span style="color:#a5d6a7">· profil '+pf+'</span>'+ms+'</div>';})()+
   '<table style="border-collapse:collapse;width:100%"><tr><th style="'+th+'">Ligne</th><th style="'+th+';background:#4a148c">Prono veille</th><th style="'+th+';background:#0d47a1">Cotes PMU</th><th style="'+th+';background:#1b5e20">Communs</th><th style="'+th+'">Reste veille</th><th style="'+th+'">Reste cotes</th></tr>'+rows+'</table>'+
   '<div style="font-size:11px;color:#90a4ae;margin-top:5px">6 bases, 7e - 8e et reste du prono veille comparés aux mêmes lignes des cotes PMU, quel que soit le nombre de partants. Le bon résultat se lit à 5 min du départ. À titre d\'information : mesuré sur 457 courses de 12 partants et +, les communs des 6 arrivent dans les 5 dans 55,9 % des cas (6 cotes seules 49,5 %, 6 veille seuls 25,0 %).</div></div>';
 }catch(e){return '';}}
