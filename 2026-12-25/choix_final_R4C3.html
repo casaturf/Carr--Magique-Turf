@@ -1900,7 +1900,7 @@ function charger(){if(fini||D.verrou||CH_EC)return;CH_EC=true;var avS=!!sorec,av
   if(D.site){if(r[2])zet=r[2];else if(!zet&&D.zdep)zet=D.zdep;}
   CH_OK=!!r[0]&&(!avS||!!r[1])&&(!D.site||!avZ||!!r[2]);
   CH_EC=false;afficher();planifier();}).catch(function(){CH_EC=false;planifier();});}
-var ARR0=(D.arrivee&&D.arrivee.length)?1:0,ARR_T=null,ARR_OFF=null;
+var ARR0=(D.arrivee&&D.arrivee.length>=5)?1:0,ARR_T=null,ARR_OFF=null;/* 25/12 : arrivee de la page a moins de 5 numeros (provisoire) -> on continue de relire l'arrivee en direct jusqu'a l'officielle */
 function arrPlan(){if(ARR_T)clearTimeout(ARR_T);var dep=depMs();if(dep&&Date.now()-dep>90*60000)return;ARR_T=setTimeout(arrLive,(dep&&Date.now()>dep)?30000:60000);}
 function arrAff(a,off){var el=gid('ARRL');if(!el)return;el.innerHTML='<div class="arrbox'+(off?'':' prov')+'"><div class="at">🏆 '+(off?'ARRIVÉE OFFICIELLE':'ARRIVÉE PROVISOIRE')+'</div><div class="an">'+a.join(' - ')+'</div>'+(ARR_S5&&a.length>=5?'<div style="font-size:11px;color:#ffb74d;margin-top:2px">5e place : arrivée Sorec (le PMU n\'en publie que 4)</div>':'')+'</div>';}
 function arrLive(){if(ARR0||D.verrou)return;var dep=depMs();if(dep&&Date.now()<dep-60000){arrPlan();return;}
