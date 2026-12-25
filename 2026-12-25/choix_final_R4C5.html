@@ -1339,10 +1339,13 @@ function afficherNote(P,E){E=E||[];var C=document.getElementById('NCMC');if(!C)r
 /* 16/12 : ROUGES ECARTABLES GRISES (affichage seulement, aucun ecart automatique). Regle mesuree (test_rouges.py, archives 24/11-15/12) :
    rouge ▲ (total evol >= +23 ou ZEturf > +200 %) ET (cote PMU >= 100 ou total evol >= +100 ; en plat : cote >= 50) -> 3 a 5 % dans les 4 premiers.
    Grise et barre partout sur la page (pastilles, tableaux, listes de numeros), recalcule a chaque affichage. Hicham reste libre de l'ecarter. */
+var GA_TIP2='⚠️ Écartable (très sûr) : cote PMU et ZEturf 50 et + et en hausse sur les 3 marchés — mesuré sur 457 courses : 1 course sur 10 où un tel cheval arrive dans les 5. Grisé seulement : à toi de l\'écarter ou non.';
 var GA={},GA_TIP='Rouge écartable : cote 100 et + ou hausse +100 et + (en plat : cote 50 et +) — 3 à 5 % dans les 4 premiers. Grisé seulement : à toi de l\'écarter ou non.';
 function gaCalc(){var G={};try{var Lz=lignes(),pl=/PLAT/i.test(String((D.infos||{}).discipline||''));
   Lz.P.forEach(function(o){if(o.cp==null||o.np)return;var up=(o.tev!=null&&o.tev>=23)||(o.ez!=null&&o.ez>2);
-    if(up&&(o.cp>=100||(o.tev!=null&&o.tev>=100)||(pl&&o.cp>=50)))G[String(o.num)]=1;});}catch(e){}return G;}
+    if(up&&(o.cp>=100||(o.tev!=null&&o.tev>=100)||(pl&&o.cp>=50)))G[String(o.num)]=1;
+    /* 25/12 : regle "tres sur" mesuree (457 courses 12+) : cote PMU et ZEturf >= 50 ET cote en hausse sur les 3 marches -> 1,1 cheval/course, course abimee 9,8 % */
+    else if(o.cp>=50&&o.cz!=null&&o.cz>=50&&o.ep!=null&&o.ep>0&&o.es!=null&&o.es>0&&o.ez!=null&&o.ez>0)G[String(o.num)]=2;});}catch(e){}return G;}
 function gaDom(){if(!document.body)return;GA=gaCalc();
   /* 22/12 (Hicham) : les chevaux qu'il ecarte sont aussi gris barres partout dans la page, comme les rouges ecartables */
   try{for(var ek in EC){if(EC[ek])GA[String(ek)]=1;}}catch(e){}
@@ -1354,14 +1357,14 @@ function gaDom(){if(!document.body)return;GA=gaCalc();
   for(i=0;i<A.length;i++){el=A[i];if(el.classList.contains('gA')||el.classList.contains('gAw')||el.hasAttribute('data-noga'))continue;   /* 22/12 : data-noga = pas un numero de cheval (boutons du reducteur) */
     var t='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3)t+=c.nodeValue;}t=t.trim();   /* texte propre (pastille avec petit badge comprise) */
     if(!/^\d{1,2}$/.test(t)||!GA[t])continue;
-    if(el.classList.contains('crmb')||el.classList.contains('crms')||el.classList.contains('rdn')||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){el.classList.add('gA');if(/FFD700|255,\s*215,\s*0/i.test(el.getAttribute('style')||''))el.classList.add('gar');if(!el.title)el.title=EC[t]?'Écarté par toi':GA_TIP;}}
+    if(el.classList.contains('crmb')||el.classList.contains('crms')||el.classList.contains('rdn')||el.classList.contains('df62')||(el.parentElement&&el.parentElement.classList.contains('df62'))||parseFloat(getComputedStyle(el).borderTopLeftRadius)>=6){   /* 25/12 : numeros du Double Filtre (bulle de cotes) grises aussi */el.classList.add('gA');if(/FFD700|255,\s*215,\s*0|1b5e20|00e676/i.test(el.getAttribute('style')||''))el.classList.add('gar');if(!el.title)el.title=EC[t]?'Écarté par toi':(GA[t]===2?GA_TIP2:GA_TIP);}}
   L=document.querySelectorAll('input.cbe');for(i=0;i<L.length;i++){if(GA[L[i].getAttribute('data-n')]){var td=L[i].closest('td');if(td)td.classList.add('gAt');}}
   var R=document.getElementById('REP');if(R){var W=document.createTreeWalker(R,NodeFilter.SHOW_TEXT,null),N=[],nd;while((nd=W.nextNode()))N.push(nd);
     N.forEach(function(nd){var p=nd.parentNode;if(!p||(p.classList&&(p.classList.contains('gA')||p.classList.contains('gAw'))))return;
       var v=nd.nodeValue;if(!/\d{1,2}\s-\s\d{1,2}/.test(v))return;var ch=false;
       var h=v.replace(/\d{1,2}(?:\s-\s\d{1,2})+/g,function(seq){return seq.replace(/\d{1,2}/g,function(n){if(GA[n]){ch=true;return '\u0001'+n+'\u0002';}return n;});});
       if(!ch)return;var f=document.createDocumentFragment();h.split(/(\u0001\d{1,2}\u0002)/).forEach(function(part){var m=/^\u0001(\d{1,2})\u0002$/.exec(part);
-        if(m){var sp=document.createElement('span');sp.className='gAw';sp.title=GA_TIP;sp.textContent=m[1];f.appendChild(sp);}else if(part)f.appendChild(document.createTextNode(part));});
+        if(m){var sp=document.createElement('span');sp.className='gAw';sp.title=GA[m[1]]===2?GA_TIP2:GA_TIP;sp.textContent=m[1];f.appendChild(sp);}else if(part)f.appendChild(document.createTextNode(part));});
       p.replaceChild(f,nd);});}}
 var _aff0=afficher;afficher=function(){var r=_aff0.apply(this,arguments);try{gaDom();}catch(e){}return r;};
 setInterval(function(){try{gaDom();}catch(e){}},5000);
