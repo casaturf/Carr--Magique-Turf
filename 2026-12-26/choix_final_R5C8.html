@@ -597,6 +597,15 @@ function pmuHtml(ALL,RG,O){try{/* 26/12 : 3 pronos (sans cote = modele PMU histo
    ctl='<div style="font-size:12px;color:#a5d6a7;margin-top:6px">✅ Contrôle après course (chevaux de l\'arrivée sur 5) — sans cote : '+t(sans)+(okC?' · avec cote : '+t(avec)+' · combiné : '+t(comb):'')+'</div>';}
  return '<div style="margin-top:12px;padding:8px 10px;border:1px solid #26a69a;border-radius:8px;background:#0e1f1d;max-width:560px">'+
   '<div style="font-weight:bold;color:#80cbc4;font-size:15px">🧮 Trois pronos — sans cote · avec cote · combiné</div>'+
+  /* 26/12 : indice d'accord cote / sans cote (communs des deux top 8), mesure sur 643 + 3 962 courses */
+  (okC?(function(){var s8=sans.slice(0,8),a8=avec.slice(0,8),k=s8.filter(function(n){return a8.indexOf(n)>=0;}).length;
+    var nv=k>=8?['🟢','TRÈS FORT','#00e676']:k==7?['🟢','FORT','#69f0ae']:k==6?['🟡','MOYEN','#ffd54f']:k==5?['🟠','FAIBLE','#ffb74d']:['🔴','TRÈS FAIBLE','#ff8a80'];
+    return '<div style="margin:8px 0 4px;padding:8px 10px;border:1px solid '+nv[2]+';border-radius:8px;background:#0c1a10">'+
+     '<div style="font-weight:bold;font-size:14px;color:'+nv[2]+'">'+nv[0]+' Accord cote / sans cote : '+k+' sur 8 — '+nv[1]+'</div>'+
+     '<div style="font-size:12px;color:#cfd8dc;margin-top:4px">Les deux top 8 ont '+k+' chevaux en commun (voir 🤝 Communs plus bas).</div>'+
+     '<div style="margin-top:6px;font-size:11px;color:#b0bec5">📏 Mesuré : les 5 de l\'arrivée sont dans le top 8 sans cote — '+
+     '<b style="color:#00e676">8/8 : 25 %</b> · <b style="color:#69f0ae">7/8 : 23 %</b> · <b style="color:#ffd54f">6/8 : 13 %</b> · <b style="color:#ffb74d">5/8 : 10 %</b> · <b style="color:#ff8a80">4/8 ou moins : 4 %</b> (643 courses de 12 partants et +). '+
+     'Même résultat avec la presse sur 3 962 courses (7/8 : 21-26 %, 8/8 : 24-31 %, moyenne 17 %).</div></div>';})():'')+
   lg('1) Sans cote','modèle PMU historique (avis entraîneur, ferrure, repos, driver, musique, gains…)',sans,'#80cbc4')+
   (okC?lg('2) Avec cote','ordre des cotes PMU',avec,'#90caf9')+lg('3) Combiné','cote + sans cote',comb,'#ffd54f')+(function(){
     var s8=sans.slice(0,8),a8=avec.slice(0,8),cm=comb.filter(function(n){return s8.indexOf(n)>=0&&a8.indexOf(n)>=0;}),nc=comb.filter(function(n){return (s8.indexOf(n)>=0)!==(a8.indexOf(n)>=0);});
