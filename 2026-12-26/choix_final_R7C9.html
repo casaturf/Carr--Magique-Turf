@@ -611,7 +611,17 @@ function pmuHtml(ALL,RG,O){try{/* 26/12 : 3 pronos (sans cote = modele PMU histo
   /* 26/12 : indice d'accord cote / sans cote (communs des deux top 8), mesure sur 643 + 3 962 courses */
   (okC?(function(){var s8=sans.slice(0,8),a8=avec.slice(0,8),k=s8.filter(function(n){return a8.indexOf(n)>=0;}).length;
     var nv=k>=8?['🟢','TRÈS FORT','#00e676']:k==7?['🟢','FORT','#69f0ae']:k==6?['🟡','MOYEN','#ffd54f']:k==5?['🟠','FAIBLE','#ffb74d']:['🔴','TRÈS FAIBLE','#ff8a80'];
-    return '<div style="margin:8px 0 4px;padding:8px 10px;border:1px solid '+nv[2]+';border-radius:8px;background:#0c1a10">'+
+    /* 26/12 : petit rideau Guide en haut du bloc, niveau de la course surligne */
+    var GL=[[8,'🟢 TRÈS FORT','8 sur 8','#00e676','Les deux classements retiennent les mêmes 8 chevaux : la course la plus lisible. Les 5 de l\'arrivée sont dans ces 8 chevaux 1 fois sur 4 (25-31 %), et au moins 4 des 5 dans 77 % des courses. Il n\'y a pas de non commun : pour couvrir le 5e, ajouter derrière les x les 9e et 10e de la cote.'],
+       [7,'🟢 FORT','7 sur 8','#69f0ae','7 chevaux en commun + 2 non communs (un de la cote, un du sans cote). Les 5 dans le top 8 : 23 %. Avec les 2 non communs (9 chevaux) : 42 %. Au moins 4 des 5 dans le top 8 : 66 %. Les 2 non communs arrivent aussi souvent l\'un que l\'autre (30 % / 28 %) : garder les deux derrière les x.'],
+       [6,'🟡 MOYEN','6 sur 8','#ffd54f','6 chevaux en commun + 4 non communs. Les 5 dans le top 8 : 13 %. Avec les non communs (10 chevaux) : 41 %. Au moins 4 des 5 dans le top 8 : 57 %. Course moyenne : élargir le champ.'],
+       [5,'🟠 FAIBLE','5 sur 8','#ffb74d','Seulement 5 chevaux en commun. Les 5 dans le top 8 : 10 %. Avec les non communs (11 chevaux) : 57 %. Au moins 4 des 5 dans le top 8 : 47 %. Course difficile : il faut un champ large.'],
+       [4,'🔴 TRÈS FAIBLE','4 sur 8 ou moins','#ff8a80','La cote et le sans cote ne sont pas d\'accord. Les 5 dans le top 8 : 4 %. Course piège : prudence, jeu large ou petite mise.']];
+    var gk=k>=8?8:(k<=4?4:k);
+    var GUI='<details style="margin:6px 0 2px;border:1px solid #455a64;border-radius:6px;padding:3px 8px;background:#101c22"><summary style="cursor:pointer;font-size:12.5px;color:#b0bec5;font-weight:bold">📖 Guide — que veut dire chaque niveau d\'accord ?</summary><div style="margin:4px 0 2px">'+
+       GL.map(function(x){var on=x[0]===gk;return '<div style="font-size:11.5px;line-height:1.45;margin:3px 0;padding:4px 6px;border-radius:6px;'+(on?'border:1px solid '+x[3]+';background:rgba(255,255,255,.05)':'border:1px solid transparent')+'"><b style="color:'+x[3]+'">'+x[1]+'</b> <span style="color:#90a4ae">('+x[2]+')</span>'+(on?' <b style="color:'+x[3]+'">← cette course</b>':'')+' = <span style="color:#cfd8dc">'+x[4]+'</span></div>';}).join('')+
+       '<div style="font-size:10.5px;color:#78909c;margin-top:3px">Mesuré sur 643 à 3 962 courses de 12 partants et + (mai → déc. 2026). À titre d\'information : une course reste une course.</div></div></details>';
+    return GUI+'<div style="margin:8px 0 4px;padding:8px 10px;border:1px solid '+nv[2]+';border-radius:8px;background:#0c1a10">'+
      '<div style="font-weight:bold;font-size:14px;color:'+nv[2]+'">'+nv[0]+' Accord cote / sans cote : '+k+' sur 8 — '+nv[1]+'</div>'+
      '<div style="font-size:12px;color:#cfd8dc;margin-top:4px">Les deux top 8 ont '+k+' chevaux en commun (voir 🤝 Communs plus bas).</div>'+
      '<div style="margin-top:6px;font-size:11px;color:#b0bec5">📏 Mesuré : les 5 de l\'arrivée sont dans le top 8 sans cote — '+
