@@ -42,7 +42,7 @@
     <div class="header-index">
         <div class="logo-section">
             <img src="logo.png" alt="Carr&eacute; Magique Turf" class="logo">
-            <input type="date" class="date-picker" value="2026-12-26" onchange="window.location.href='../'+this.value+'/index.html'">
+            <input type="date" class="date-picker" value="2026-12-26" onchange="(function(v){var d=new Date(),p=function(x){return ('0'+x).slice(-2);},t=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());window.location.href=(v>t||(v===t&&d.getHours()<4))?'/veille.html?j='+v:'../'+v+'/index.html';})(this.value)">
         </div>
         <div class="title-section">
             <h1 class="title">Pronostics PMU</h1>
