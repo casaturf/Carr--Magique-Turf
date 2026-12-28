@@ -72,11 +72,13 @@ function dev(){var K='cmt_device_id',id=null;try{id=localStorage.getItem(K);}cat
   try{localStorage.setItem(K,id);}catch(e){}try{sessionStorage.setItem(K,id);}catch(e){}try{document.cookie=K+'='+encodeURIComponent(id)+'; expires='+new Date(Date.now()+365*864e5).toUTCString()+'; path=/; SameSite=Strict';}catch(e){}}
  return id;}
 function fp(){var s=[navigator.userAgent,navigator.language,screen.width+'x'+screen.height,new Date().getTimezoneOffset()].join('|'),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return 'fp_'+h.toString(16);}
-function pi(n,big){return '<span style="display:inline-block;text-align:center;margin:2px;border-radius:5px;font-weight:bold;'+(big?'min-width:26px;padding:2px 6px;font-size:14px;background:#37474f;color:#fff':'min-width:22px;padding:1px 5px;font-size:12px;background:#263238;color:#b0bec5')+'">'+n+'</span>';}
+function pi(n,big){return '<span class="cmt-num cmt-pill" data-n="'+n+'" style="display:inline-block;text-align:center;margin:2px;border-radius:5px;font-weight:bold;'+(big?'min-width:26px;padding:2px 6px;font-size:14px;background:#37474f;color:#fff':'min-width:22px;padding:1px 5px;font-size:12px;background:#263238;color:#b0bec5')+'">'+n+'</span>';}
 function voir(L){var ok={};[].forEach.call(document.querySelectorAll('table tbody tr td:first-child'),function(td){var n=parseInt(td.textContent,10);if(n)ok[n]=1;});
  if(Object.keys(ok).length)L=L.filter(function(n){return ok[n];});
  g('pvv-t').textContent='💎 PRONO VEILLE VIP — sans cote';g('pvv-f').style.display='none';
- g('pvv-l').innerHTML='<div style="font-weight:bold;color:#80cbc4;font-size:13px">Top 8 veille sans cotes</div>'+L.slice(0,8).map(function(n){return pi(n,1);}).join('')+'<span style="color:#78909c;margin:0 5px;font-weight:bold">|</span>'+L.slice(8).map(function(n){return pi(n,0);}).join('');}
+ g('pvv-l').innerHTML='<div style="font-weight:bold;color:#80cbc4;font-size:13px">Top 8 veille sans cotes</div>'+L.slice(0,8).map(function(n){return pi(n,1);}).join('')+'<span style="color:#78909c;margin:0 5px;font-weight:bold">|</span>'+L.slice(8).map(function(n){return pi(n,0);}).join('');
+ /* 28/12 : les numeros ecartes / non-partants coches sur la page sont aussi marques dans le prono veille */
+ try{window.dispatchEvent(new StorageEvent('storage',{key:'fvec_'+J+'_'+C}));}catch(e){}}
 function lire(code){fetch(W+'/api/fiche/get',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,deviceId:dev(),date:J,rc:'R99C99'})})
  .then(function(r){return r.json();}).then(function(x){if(x&&x.ok){var L=x.payload&&x.payload.p&&x.payload.p[C];if(L&&L.length){m('');voir(L);}else m('Prono pas disponible pour cette course.');}else{ri(KC);m((x&&x.error)||'Accès refusé.');}})
  .catch(function(){m('Erreur de connexion. Réessayez.');});}
