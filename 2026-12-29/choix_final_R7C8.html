@@ -1769,6 +1769,50 @@ function grpHtml(ALL,EC,RG){try{/* 28/12 : Groupes du jour (Base / 1ere chance /
  return '<div style="padding:8px 12px;border:1px solid #7e57c2;border-radius:10px;background:#16122a"><div style="font-weight:bold;color:#b39ddb;font-size:14.5px;margin-bottom:4px">🗂️ Groupes du jour <span style="font-weight:normal;color:#90a4ae;font-size:11px">— dans chaque groupe : du mieux coté au moins coté (PMU)</span></div>'+h
   +'<div style="font-size:10.5px;color:#90a4ae;margin-top:4px">Mesuré sur 296 courses françaises de 12 partants et + : part des chevaux de chaque groupe dans les 5 de l\'arrivée. 📉 = « À couvrir » en baisse de 20 % ou plus au PMU et au ZEturf.'+(AZ?' Smiley = avis des partants du Quinté (vert positif · jaune neutre · rouge négatif).':'')+'</div></div>';
 }catch(e){return '';}}
+/* 29/12 : REDUCTEUR (toutes les combinaisons) - l'abonne choisit combien de numeros (6 a 13) puis les ecrit un par case ;
+   calcul dans le navigateur, rien n'est envoye. Element cree une seule fois puis replace dans #REDPH a chaque mise a jour
+   de la page (ce qui est ecrit n'est jamais efface). */
+var REDEL=null,RED_TXT='';
+function redComb(a,k){var r=[];(function f(s,c){if(c.length===k){r.push(c.slice());return;}for(var i=s;i<a.length;i++){c.push(a[i]);f(i+1,c);c.pop();}})(0,[]);return r;}
+function redCases(){if(!REDEL)return;var B=REDEL.querySelector('.xred-b'),N=+REDEL.querySelector('.xred-k').value,
+  V=[].map.call(B.querySelectorAll('input'),function(x){return x.value;}),h='';
+  var NB=+REDEL.querySelector('.xred-s').value;
+  for(var i=0;i<N;i++)h+='<input inputmode="numeric" maxlength="2" autocomplete="off" title="'+(i<NB?'Base '+(i+1):'Numéro '+(i+1-NB))+'" value="'+(V[i]||'').replace(/[^0-9]/g,'')+'" style="width:38px;text-align:center;background:'+(i<NB?'#3b0d0d':'#0b0e13')+';border:'+(i<NB?'2px solid #ff5252':'1px solid #ffb300')+';color:'+(i<NB?'#ff8a80':'#ffd54f')+';font-size:16px;font-weight:bold;padding:5px 0;border-radius:7px">'+(i===NB-1?'<span style="color:#ff8a80;font-weight:bold;align-self:center;margin:0 4px">+</span>':'');
+  B.innerHTML=h;[].forEach.call(B.querySelectorAll('input'),function(x,i,a){x.addEventListener('input',function(){x.value=x.value.replace(/[^0-9]/g,'').slice(0,2);
+    if(x.value.length===2&&a[i+1])a[i+1].focus();redCalc();});
+    x.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!x.value&&a[i-1]){a[i-1].focus();}});});
+  redCalc();}
+function redCalc(){if(!REDEL)return;var q=function(x){return REDEL.querySelector(x);};
+  var N=+q('.xred-k').value,brut=[].map.call(q('.xred-b').querySelectorAll('input'),function(x){return +x.value;}).filter(function(x){return x>0;}),
+    L=brut.filter(function(x,i,s){return s.indexOf(x)===i;}),dbl=brut.length-L.length;
+  var k=+q('.xred-j').value,A=(q('.xred-a').value.match(/\d+/g)||[]).map(Number).slice(0,k),R=q('.xred-r'),G=q('.xred-g'),B=q('.xred-c');q('.xred-o').textContent='';
+  if(L.length<N||dbl){RED_TXT='';B.style.display='none';G.innerHTML='';
+    R.innerHTML=dbl?'<b style="color:#ff8a80">Numéro écrit deux fois</b> : corrige la case en double.':(L.length?'<b>'+L.length+' / '+N+'</b> numéros écrits.':'Écris tes '+N+' numéros, un par case.');return;}
+  var NB=Math.min(+q('.xred-s').value,k-1),BS=L.slice(0,NB),C=redComb(L.slice(NB),k-NB).map(function(c){return BS.concat(c);}),full=A.length===k,w=-1;RED_TXT=C.map(function(c){return c.join('-');}).join('\n');B.style.display='inline-block';
+  G.innerHTML=C.map(function(c,i){var ok=full&&A.every(function(x){return c.indexOf(x)>=0;});if(ok&&w<0)w=i;
+    return '<div style="padding:2px 6px;border-bottom:1px solid #1e2430;'+(ok?'background:#1b3d1f;color:#9cff9c;font-weight:bold':'')+'"><span style="color:#78909c;display:inline-block;width:34px">'+(i+1)+'.</span>'+(NB?'<span style="color:#ff8a80;font-weight:bold">'+c.slice(0,NB).join('-')+'</span>-':'')+c.slice(NB).join('-')+'</div>';}).join('');
+  R.innerHTML=(NB?'<b style="color:#ff8a80">'+(NB>1?NB+' bases':'1 base')+' : '+BS.join('-')+'</b> + '+(L.length-NB)+' numéros · ':'')+'<b style="color:#ffd54f">'+L.length+' numéros</b> → <b style="color:#ffd54f">'+C.length.toLocaleString('fr-FR')+' combinaisons</b> en désordre'+(k===5?' · Multi en 5 à 20 Dh : <b style="color:#ffd54f">'+(C.length*20).toLocaleString('fr-FR')+' Dh</b>':'')+(full?(w>=0?' · arrivée trouvée : ligne <b style="color:#ffd54f">'+(w+1)+'</b>':' · arrivée <b style="color:#ff8a80">non couverte</b>'):'');}
+function redCopier(){if(!RED_TXT||!REDEL)return;var ok=function(){REDEL.querySelector('.xred-o').textContent='✓ '+RED_TXT.split('\n').length.toLocaleString('fr-FR')+' combinaisons copiées';};
+  var vieux=function(){var t=document.createElement('textarea');t.value=RED_TXT;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(RED_TXT).then(ok,vieux);else vieux();}catch(e){vieux();}}
+function redMonter(){var ph=document.getElementById('REDPH');if(!ph)return;
+  if(!REDEL){REDEL=document.createElement('div');var opt='';for(var n=6;n<=13;n++)opt+='<option value="'+n+'"'+(n===8?' selected':'')+'>'+n+' numéros</option>';
+    REDEL.innerHTML='<details open style="padding:8px 12px;border:1px solid #ffb300;border-radius:10px;background:#11151c"><summary style="cursor:pointer;font-weight:bold;color:#ffca28;font-size:14.5px">🧮 Réducteur <span style="font-weight:normal;color:#90a4ae;font-size:11px">— toutes les combinaisons de tes numéros</span></summary>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px"><span style="font-size:12px;color:#90a4ae">Je joue</span>'
+      +'<select class="xred-k" style="background:#0b0e13;border:1px solid #ffb300;color:#ffd54f;font-size:13px;font-weight:bold;padding:5px;border-radius:8px">'+opt+'</select>'
+      +'<span style="font-size:12px;color:#90a4ae">en</span><select class="xred-j" style="background:#0b0e13;border:1px solid #4fc3f7;color:#4fc3f7;font-size:13px;padding:5px;border-radius:8px"><option value="5" selected>Quinté / Multi en 5</option><option value="4">Quarté / Multi en 4</option><option value="3">Tiercé / Trio</option><option value="2">Jumelé</option></select>'
+      +'<select class="xred-s" style="background:#0b0e13;border:1px solid #ff5252;color:#ff8a80;font-size:13px;font-weight:bold;padding:5px;border-radius:8px"><option value="0" selected>Sans base</option><option value="1">1 base</option><option value="2">2 bases</option><option value="3">3 bases</option></select></div>'
+      +'<div style="font-size:11px;color:#90a4ae">Avec des bases : écris-les dans les premières cases (en rouge) ; elles sont dans toutes les combinaisons.</div>'
+      +'<div class="xred-b" style="display:flex;flex-wrap:wrap;gap:5px;margin:6px 0"></div>'
+      +'<div class="xred-r" style="font-size:12.5px;color:#b0bec5"></div>'
+      +'<button class="xred-c" type="button" style="display:none;margin:6px 0 0;background:#ffb300;color:#000;font-weight:bold;border:0;border-radius:8px;padding:5px 12px;cursor:pointer">📋 Copier les combinaisons</button> <span class="xred-o" style="color:#00e676;font-size:12.5px"></span>'
+      +'<div style="margin-top:6px;font-size:12.5px">Vérifier une arrivée : <input class="xred-a" inputmode="numeric" autocomplete="off" placeholder="ex. 12-16-9-5-14" style="width:150px;background:#0b0e13;border:1px solid #00e676;color:#00e676;font-size:14px;font-weight:bold;padding:3px 8px;border-radius:8px"></div>'
+      +'<div class="xred-g" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 10px;margin-top:6px;font-family:Consolas,monospace;font-size:12.5px;white-space:nowrap;max-height:420px;overflow:auto"></div>'
+      +'<div style="font-size:10.5px;color:#78909c;margin-top:6px">Calcul fait dans ton navigateur : rien n\'est envoyé ni enregistré.</div></details>';
+    REDEL.querySelector('.xred-a').addEventListener('input',redCalc);REDEL.querySelector('.xred-j').addEventListener('change',redCalc);
+    REDEL.querySelector('.xred-k').addEventListener('change',redCases);REDEL.querySelector('.xred-s').addEventListener('change',redCases);REDEL.querySelector('.xred-j').addEventListener('change',redCases);REDEL.querySelector('.xred-c').addEventListener('click',redCopier);redCases();}
+  if(REDEL.parentNode!==ph){var f=document.activeElement,de=REDEL.contains(f)?f:null,ss=de&&de.selectionStart,se=de&&de.selectionEnd;
+    ph.appendChild(REDEL);if(de){try{de.focus();de.setSelectionRange(ss,se);}catch(e){}}}}
 function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). Reprend les colonnes du Tableau complet (vt/COLS_T),
   la conclusion en 8 et le classement global cite 1er + 2e. Aucun appel reseau, calcul local a chaque rafraichissement. */
  try{
@@ -1835,7 +1879,7 @@ function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). R
   '<div style="font-weight:bold;color:#e1bee7;margin-bottom:4px">🎯 Les 8 + 2 premiers casseurs</div>'+
   s6.map(function(n){return pil(n,'#37474f');}).join('')+'<span style="color:#b39ddb;margin:0 6px;font-weight:bold">+</span>'+s2.map(function(n){return pil(n,'#6a1b9a');}).join('')+
   (AR.length>=5?'<span style="margin-left:10px;color:#b0bec5;font-size:13px">'+nA+' / 5 dans l\'arrivée</span>':'')+
-  '<div style="font-size:11px;color:#90a4ae;margin-top:4px">Les 8 dans l\'ordre du Total + 2 premiers du Total « Hors des 8 » (écartés exclus).  À titre d\'information : mesuré sur 375 courses de 12 partants et +, les 5 dans ces 10 chevaux 44,0 % des courses.</div></div>'+vcHtml(ALL,EC,RG,O)+grpHtml(ALL,EC,RG)+'</div></div>';
+  '<div style="font-size:11px;color:#90a4ae;margin-top:4px">Les 8 dans l\'ordre du Total + 2 premiers du Total « Hors des 8 » (écartés exclus).  À titre d\'information : mesuré sur 375 courses de 12 partants et +, les 5 dans ces 10 chevaux 44,0 % des courses.</div></div>'+vcHtml(ALL,EC,RG,O)+grpHtml(ALL,EC,RG)+'<div id="REDPH"></div></div></div>';
  /* classement global */
  var G1={},G2={};top8.forEach(function(n){G1[n]=c1[n];G2[n]=c2[n];});hset.forEach(function(n){G1[n]=(G1[n]||0)+(d1[n]||0);G2[n]=(G2[n]||0)+(d2[n]||0);});
  var tous=top8.concat(hset.filter(function(n){return !IN8[n];}));
@@ -1982,7 +2026,7 @@ function pronoHtml(P,E,T6S){/* 21/12 : PRONO CMT redige (test local, pour Hicham
        +(c?'<div style="border:1px dashed #26a69a;border-radius:10px;background:#0d2229;padding:8px 10px">'+c+'</div>':'')
        +(r2?'<div style="border:1px dashed #26a69a;border-radius:10px;background:#0d2229;padding:8px 10px">'+r2+'</div>':'')+'</div>';}catch(e){return '';}})()
    +'<textarea id="PRCT" style="display:none">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea></div></details>';}
-function afficher(){if(D.verrou)return;
+function afficher(){if(D.verrou)return;try{setTimeout(redMonter,0);}catch(e){}
   var R=lignes(),P=R.P,E=R.E,fav=P.slice().sort(par('cp'))[0];
   var bt=document.getElementById('btnTri');bt.className=TRIG?'on':'';bt.textContent='Tri global : '+(TRIG?'activé':'désactivé');
   var tp='<tr><th>N°</th><th>Cheval</th><th>Cote matin</th><th>Cote actuelle</th><th>Évol %</th></tr>';
