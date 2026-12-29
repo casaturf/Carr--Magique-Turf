@@ -623,7 +623,7 @@ function pmuHtml(ALL,RG,O){try{/* 26/12 : 3 pronos (sans cote = modele PMU histo
  var avec=nums.filter(function(n){return C[n];}).sort(function(a,b){return (C[a]-C[b])||(a-b);});var okC=avec.length>=0.6*nums.length;
  sans.forEach(function(n){if(avec.indexOf(n)<0)avec.push(n);});
  var ia={},ib={};avec.forEach(function(n,i){ia[n]=i;});sans.forEach(function(n,i){ib[n]=i;});
- var comb=nums.slice().sort(function(a,b){return (ia[a]+ib[a])-(ia[b]+ib[b])||((C[a]||999)-(C[b]||999));});RED_LST={sans:sans.slice(),avec:okC?avec.slice():[],comb:okC?comb.slice():[],cnc:[]};/* 29/12 : listes reprises par le reducteur */
+ var comb=nums.slice().sort(function(a,b){return (ia[a]+ib[a])-(ia[b]+ib[b])||((C[a]||999)-(C[b]||999));});RED_LST={sans:sans.slice(),avec:okC?avec.slice():[],comb:okC?comb.slice():[],cnc:[],sel:okC?comb.slice():[],selK:(nums.length<=11?8:(nums.length<=14?10:12))};/* 29/12 : listes reprises par le reducteur */
  var pi=function(n,big){var st=RG[n]?'background:#1b5e20;color:#fff;':(big?'background:#37474f;color:#fff;':'background:#263238;color:#b0bec5;');
    return '<span class="df62" style="position:relative;display:inline-block;min-width:'+(big?26:22)+'px;text-align:center;padding:'+(big?'2px 6px':'1px 5px')+';margin:2px;border-radius:5px;font-weight:bold;font-size:'+(big?14:12)+'px;cursor:help;'+st+'">'+n+cotesBul(O[n])+'</span>';};
  var lg=function(tit,sub,L,col){return '<div style="margin-top:6px"><div style="font-weight:bold;color:'+col+';font-size:13.5px">'+tit+' <span style="font-weight:normal;color:#90a4ae;font-size:11px">'+sub+'</span></div>'+
@@ -1779,9 +1779,10 @@ function redComb(a,k){var r=[];(function f(s,c){if(c.length===k){r.push(c.slice(
 var RED_LST={};
 function redSans(m){m=m||'sans';var NP={},GX={};(D.chevaux||[]).forEach(function(c){if(c.np||c.npPMU)NP[+c.num]=1;});try{lireEC();}catch(e){}try{GX=gaCalc()||{};}catch(e){GX={};}
   var L=(RED_LST[m]&&RED_LST[m].length)?RED_LST[m]:(m==='sans'?((D.pmu||{}).sans||[]):[]);
-  return L.map(Number).filter(function(n){return n>0&&!NP[n]&&!(EC&&EC[n])&&!GX[String(n)];}).slice(0,13);}
+  return L.map(Number).filter(function(n){return n>0&&!NP[n]&&!(EC&&EC[n])&&!GX[String(n)];}).slice(0,m==='sel'?(RED_LST.selK||12):13);}
 function redRemplir(){if(!REDEL)return;var m=REDEL.querySelector('.xred-m').value;if(m==='man')return;
-  var L0=redSans(m),K=REDEL.querySelector('.xred-k');if(L0.length>=6&&L0.length<+K.value){K.value=String(L0.length);redCases();return;}/* liste plus courte que les cases : nombre de numeros ajuste */
+  var L0=redSans(m),K=REDEL.querySelector('.xred-k');if(m==='sel'&&L0.length>=6&&String(L0.length)!==K.value){K.value=String(L0.length);redCases();return;}/* Selection selon les partants : 8, 10 ou 12 numeros selon la regle */
+  if(L0.length>=6&&L0.length<+K.value){K.value=String(L0.length);redCases();return;}/* liste plus courte que les cases : nombre de numeros ajuste */
   var L=L0,a=REDEL.querySelectorAll('.xred-b input');[].forEach.call(a,function(x,i){clearTimeout(x._t);x.value=L[i]!=null?L[i]:'';});redCalc();}
 function redCases(){if(!REDEL)return;var B=REDEL.querySelector('.xred-b'),N=+REDEL.querySelector('.xred-k').value,
   V=[].map.call(B.querySelectorAll('input'),function(x){return x.value;}),h='';
@@ -1836,7 +1837,7 @@ function redMonter(){var ph=document.getElementById('REDPH');if(!ph)return;
   if(!REDEL){REDEL=document.createElement('div');var opt='';for(var n=6;n<=13;n++)opt+='<option value="'+n+'"'+(n===8?' selected':'')+'>'+n+' numéros</option>';
     REDEL.innerHTML='<details open style="padding:8px 12px;border:1px solid #ffb300;border-radius:10px;background:#11151c"><summary style="cursor:pointer;font-weight:bold;color:#ffca28;font-size:14.5px">🧮 Réducteur <span style="font-weight:normal;color:#90a4ae;font-size:11px">— toutes les combinaisons de tes numéros</span></summary>'
       +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px"><span style="font-size:12px;color:#90a4ae">Numéros</span>'
-      +'<select class="xred-m" style="background:#0b0e13;border:1px solid #81c784;color:#81c784;font-size:13px;font-weight:bold;padding:5px;border-radius:8px"><option value="man" selected>✍️ Manuel</option><option value="sans"'+(((D.pmu||{}).sans||[]).length?'':' disabled')+'>1) Sans cote (modèle PMU historique)</option><option value="avec">2) Avec cote (ordre des cotes PMU)</option><option value="comb">3) Combiné (cote + sans cote)</option><option value="cnc">🤝 Communs + Non communs (combiné)</option></select>'
+      +'<select class="xred-m" style="background:#0b0e13;border:1px solid #81c784;color:#81c784;font-size:13px;font-weight:bold;padding:5px;border-radius:8px"><option value="man" selected>✍️ Manuel</option><option value="sans"'+(((D.pmu||{}).sans||[]).length?'':' disabled')+'>1) Sans cote (modèle PMU historique)</option><option value="avec">2) Avec cote (ordre des cotes PMU)</option><option value="comb">3) Combiné (cote + sans cote)</option><option value="cnc">🤝 Communs + Non communs (combiné)</option><option value="sel">🎯 Sélection selon les partants</option></select>'
       +'<span style="font-size:12px;color:#90a4ae">Je joue</span>'
       +'<select class="xred-k" style="background:#0b0e13;border:1px solid #ffb300;color:#ffd54f;font-size:13px;font-weight:bold;padding:5px;border-radius:8px">'+opt+'</select>'
       +'<span style="font-size:12px;color:#90a4ae">en</span><select class="xred-j" style="background:#0b0e13;border:1px solid #4fc3f7;color:#4fc3f7;font-size:13px;padding:5px;border-radius:8px"><option value="5" selected>Quinté / Multi en 5</option><option value="4">Quarté / Multi en 4</option><option value="3">Tiercé / Trio</option><option value="2">Jumelé</option></select>'
