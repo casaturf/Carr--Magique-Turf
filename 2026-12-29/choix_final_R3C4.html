@@ -1747,22 +1747,27 @@ function redCalc(){if(!REDEL)return;var q=function(x){return REDEL.querySelector
     MXB=Math.min(k,A5.length),CNT={},M=C.map(function(c){var m=A5.length?c.filter(function(x){return A5.indexOf(x)>=0;}).length:-1;CNT[m]=(CNT[m]||0)+1;return m;});
   /* 29/12 : arrivee dans l'ordre reel - plus haut niveau atteint par chaque ticket : il contient les j premiers de l'arrivee
      (5 premiers = Quinte desordre, 4 premiers = Bonus 4, 3 premiers = Bonus 3 ...), du plus haut au plus bas, sans doublon */
-  var JMIN=k<=2?2:3,JMAX=Math.min(k,A5.length),CR={},RK=C.map(function(c){for(var j=JMAX;j>=JMIN;j--){var ok=true;for(var t=0;t<j;t++)if(c.indexOf(A5[t])<0){ok=false;break;}if(ok){CR[j]=(CR[j]||0)+1;return j;}}return 0;});
-  if(RED_F!=null&&(typeof RED_F==='number'?!(CNT[RED_F]>0):!(CR[+String(RED_F).slice(1)]>0)))RED_F=null;
+  var JMIN=k<=2?2:3,JMAX=Math.min(k,A5.length),CR={},NORD=0,ORD=C.map(function(c){var o=A5.length>=k&&c.length===k;for(var t=0;o&&t<k;t++)if(c[t]!==A5[t])o=false;if(o)NORD++;return o;}),
+    RK=C.map(function(c){for(var j=JMAX;j>=JMIN;j--){var ok=true;for(var t=0;t<j;t++)if(c.indexOf(A5[t])<0){ok=false;break;}if(ok){CR[j]=(CR[j]||0)+1;return j;}}return 0;});
+  /* 29/12 : ticket ecrit exactement dans l'ordre de l'arrivee = ORDRE (compte a part du desordre) */
+  var nR=function(j){return (CR[j]||0)-(j===k?NORD:0);};
+  if(RED_F!=null&&(typeof RED_F==='number'?!(CNT[RED_F]>0):RED_F==='o'?!NORD:!(nR(+String(RED_F).slice(1))>0)))RED_F=null;
   var COLB={5:'#00e676',4:'#9ccc65',3:'#ffd54f',2:'#ffb74d',1:'#90a4ae',0:'#607d8b'};
   T.innerHTML=A5.length?'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:12.5px"><span style="color:#90a4ae;align-self:center">Tickets avec :</span>'
     +(function(){var h='';for(var m=MXB;m>=0;m--){var n=CNT[m]||0;h+='<span class="xred-f" data-m="'+m+'" style="cursor:'+(n?'pointer':'default')+';padding:2px 8px;border-radius:12px;border:1px solid '+COLB[m]+';color:'+COLB[m]+';'+(RED_F===m?'background:'+COLB[m]+';color:#000;':'')+(n?'':'opacity:.45;')+'font-weight:bold">'+m+' bon'+(m>1?'s':'')+' : '+n+'</span>';}return h;})()
     +(RED_F!=null?'<span class="xred-f" data-m="x" style="cursor:pointer;color:#90a4ae;align-self:center;text-decoration:underline">tout afficher</span>':'')+'</div>'
     +(JMAX>=JMIN?'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;font-size:12.5px"><span style="color:#90a4ae;align-self:center">Dans l\'ordre de l\'arrivée :</span>'
-      +(function(){var h='';for(var j=JMAX;j>=JMIN;j--){var n=CR[j]||0,lab=j+' premiers'+(k===5&&j===5?' (désordre)':(k===5||k===4)&&j<k?' (bonus '+j+')':''),on=RED_F==='r'+j;
+      +(function(){var h='';if(JMAX===k&&A5.length>=k){var on0=RED_F==='o';h+='<span class="xred-f" data-m="o" style="cursor:'+(NORD?'pointer':'default')+';padding:2px 8px;border-radius:12px;border:1px solid #00e676;color:'+(on0?'#000':'#00e676')+';'+(on0?'background:#00e676;':'')+(NORD?'':'opacity:.45;')+'font-weight:bold">'+k+' premiers dans l\'ordre : '+NORD+'</span>';}
+        for(var j=JMAX;j>=JMIN;j--){var n=(CR[j]||0)-(j===k?NORD:0),lab=j+' premiers'+(j===k?' en désordre':(k===5||k===4)&&j<k?' (bonus '+j+')':''),on=RED_F==='r'+j;
         h+='<span class="xred-f" data-m="r'+j+'" style="cursor:'+(n?'pointer':'default')+';padding:2px 8px;border-radius:12px;border:1px solid #ffd54f;color:'+(on?'#000':'#ffd54f')+';'+(on?'background:#ffd54f;':'')+(n?'':'opacity:.45;')+'font-weight:bold">'+lab+' : '+n+'</span>';}return h;})()+'</div>':''):'';
   [].forEach.call(T.querySelectorAll('.xred-f'),function(e){e.addEventListener('click',function(){var m=e.getAttribute('data-m');if(m==='x')RED_F=null;
-    else if(m.charAt(0)==='r'){if(!(CR[+m.slice(1)]>0))return;RED_F=RED_F===m?null:m;}else{m=+m;if(!(CNT[m]>0))return;RED_F=RED_F===m?null:m;}redCalc();});});
+    else if(m==='o'){if(!NORD)return;RED_F=RED_F==='o'?null:'o';}
+    else if(m.charAt(0)==='r'){if(!(nR(+m.slice(1))>0))return;RED_F=RED_F===m?null:m;}else{m=+m;if(!(CNT[m]>0))return;RED_F=RED_F===m?null:m;}redCalc();});});
   G.innerHTML=C.map(function(c,i){var ok=full&&A.every(function(x){return c.indexOf(x)>=0;});if(ok&&w<0)w=i;
-    if(RED_F!=null&&(typeof RED_F==='number'?M[i]!==RED_F:RK[i]!==+String(RED_F).slice(1)))return '';
+    if(RED_F!=null&&(typeof RED_F==='number'?M[i]!==RED_F:RED_F==='o'?!ORD[i]:(RK[i]!==+String(RED_F).slice(1)||(RK[i]===k&&ORD[i]))))return '';
     return '<div style="padding:2px 6px;border-bottom:1px solid #1e2430;'+(ok?'background:#1b3d1f;color:#9cff9c;font-weight:bold':'')+'"><span style="color:#78909c;display:inline-block;width:34px">'+(i+1)+'.</span>'+c.map(function(x,j){return A5.indexOf(x)>=0?'<span style="color:#00e676;font-weight:bold">'+x+'</span>':(j<NB?'<span style="color:#ff8a80;font-weight:bold">'+x+'</span>':x);}).join('-')
       +(M[i]>=0?' <span style="font-size:10.5px;font-weight:bold;color:'+COLB[M[i]]+'">('+M[i]+')</span>':'')
-      +(RK[i]?' <span title="contient les '+RK[i]+' premiers de l\'arrivée" style="font-size:10px;font-weight:bold;color:#000;background:#ffd54f;border-radius:4px;padding:0 3px">'+RK[i]+'P</span>':'')+'</div>';}).join('');
+      +(ORD[i]?' <span title="les '+k+' premiers dans l\'ordre exact de l\'arrivée" style="font-size:10px;font-weight:bold;color:#000;background:#00e676;border-radius:4px;padding:0 3px">ORDRE</span>':(RK[i]?' <span title="contient les '+RK[i]+' premiers de l\'arrivée" style="font-size:10px;font-weight:bold;color:#000;background:#ffd54f;border-radius:4px;padding:0 3px">'+RK[i]+'P</span>':''))+'</div>';}).join('');
   R.innerHTML=(NB?'<b style="color:#ff8a80">'+(NB>1?NB+' bases':'1 base')+' : '+BS.join('-')+'</b> + '+(L.length-NB)+' numéros · ':'')+'<b style="color:#ffd54f">'+L.length+' numéros</b> → <b style="color:#ffd54f">'+C.length.toLocaleString('fr-FR')+' combinaisons</b> en désordre'+({5:[['Multi en 5',20],['Quinté en 5',12]],4:[['Multi en 4',20],['Quarté+',10],['Quarté',6]],3:[['Tiercé',12],['Trio',12]],2:[['Jumelé G/P',12]]}[k]||[]).map(function(m){return ' · '+m[0]+' à '+m[1]+' Dh : <b style="color:#ffd54f">'+(C.length*m[1]).toLocaleString('fr-FR')+' Dh</b>';}).join('')+(full?(w>=0?' · arrivée trouvée : ligne <b style="color:#ffd54f">'+(w+1)+'</b>':' · arrivée <b style="color:#ff8a80">non couverte</b>'):'');}
 function redCopier(){if(!RED_TXT||!REDEL)return;var ok=function(){REDEL.querySelector('.xred-o').textContent='✓ '+RED_TXT.split('\n').length.toLocaleString('fr-FR')+' combinaisons copiées';};
   var vieux=function(){var t=document.createElement('textarea');t.value=RED_TXT;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);};
