@@ -1772,7 +1772,7 @@ function grpHtml(ALL,EC,RG){try{/* 28/12 : Groupes du jour (Base / 1ere chance /
 /* 29/12 : REDUCTEUR (toutes les combinaisons) - l'abonne choisit combien de numeros (6 a 13) puis les ecrit un par case ;
    calcul dans le navigateur, rien n'est envoye. Element cree une seule fois puis replace dans #REDPH a chaque mise a jour
    de la page (ce qui est ecrit n'est jamais efface). */
-var REDEL=null,RED_TXT='';
+var REDEL=null,RED_TXT='',RED_F=null;
 function redComb(a,k){var r=[];(function f(s,c){if(c.length===k){r.push(c.slice());return;}for(var i=s;i<a.length;i++){c.push(a[i]);f(i+1,c);c.pop();}})(0,[]);return r;}
 /* 29/12 : remplissage automatique depuis « 1) Sans cote » (modele PMU historique) : les N premiers, sans les non-partants
    ni les chevaux que l'abonne a ecartes (remplaces par les suivants). */
@@ -1800,11 +1800,23 @@ function redCalc(){if(!REDEL)return;var q=function(x){return REDEL.querySelector
   var N=+q('.xred-k').value,brut=[].map.call(q('.xred-b').querySelectorAll('input'),function(x){return +x.value;}).filter(function(x){return x>0;}),
     L=brut.filter(function(x,i,s){return s.indexOf(x)===i;}),dbl=brut.length-L.length;
   var k=+q('.xred-j').value,A=(q('.xred-a').value.match(/\d+/g)||[]).map(Number).slice(0,k),R=q('.xred-r'),G=q('.xred-g'),B=q('.xred-c');q('.xred-o').textContent='';
-  if(L.length<N||dbl){RED_TXT='';B.style.display='none';G.innerHTML='';
+  var T=q('.xred-t');
+  if(L.length<N||dbl){RED_TXT='';B.style.display='none';G.innerHTML='';T.innerHTML='';
     R.innerHTML=dbl?'<b style="color:#ff8a80">Numéro écrit deux fois</b> : corrige la case en double.':(L.length?'<b>'+L.length+' / '+N+'</b> numéros écrits.':'Écris tes '+N+' numéros, un par case.');return;}
   var NB=Math.min(+q('.xred-s').value,k-1),BS=L.slice(0,NB),C=redComb(L.slice(NB),k-NB).map(function(c){return BS.concat(c);}),full=A.length===k,w=-1;RED_TXT=C.map(function(c){return c.join('-');}).join('\n');B.style.display='inline-block';
+  /* 29/12 : arrivee ecrite -> nombre de bons numeros de chaque ticket + resume par nombre de bons (clic = filtre) */
+  var A5=(q('.xred-a').value.match(/\d+/g)||[]).map(Number).filter(function(x,i,s){return x>0&&s.indexOf(x)===i;}).slice(0,5),
+    MXB=Math.min(k,A5.length),CNT={},M=C.map(function(c){var m=A5.length?c.filter(function(x){return A5.indexOf(x)>=0;}).length:-1;CNT[m]=(CNT[m]||0)+1;return m;});
+  if(RED_F!=null&&!(CNT[RED_F]>0))RED_F=null;
+  var COLB={5:'#00e676',4:'#9ccc65',3:'#ffd54f',2:'#ffb74d',1:'#90a4ae',0:'#607d8b'};
+  T.innerHTML=A5.length?'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:12.5px"><span style="color:#90a4ae;align-self:center">Tickets avec :</span>'
+    +(function(){var h='';for(var m=MXB;m>=0;m--){var n=CNT[m]||0;h+='<span class="xred-f" data-m="'+m+'" style="cursor:'+(n?'pointer':'default')+';padding:2px 8px;border-radius:12px;border:1px solid '+COLB[m]+';color:'+COLB[m]+';'+(RED_F===m?'background:'+COLB[m]+';color:#000;':'')+(n?'':'opacity:.45;')+'font-weight:bold">'+m+' bon'+(m>1?'s':'')+' : '+n+'</span>';}return h;})()
+    +(RED_F!=null?'<span class="xred-f" data-m="x" style="cursor:pointer;color:#90a4ae;align-self:center;text-decoration:underline">tout afficher</span>':'')+'</div>':'';
+  [].forEach.call(T.querySelectorAll('.xred-f'),function(e){e.addEventListener('click',function(){var m=e.getAttribute('data-m');if(m==='x')RED_F=null;else{m=+m;if(!(CNT[m]>0))return;RED_F=RED_F===m?null:m;}redCalc();});});
   G.innerHTML=C.map(function(c,i){var ok=full&&A.every(function(x){return c.indexOf(x)>=0;});if(ok&&w<0)w=i;
-    return '<div style="padding:2px 6px;border-bottom:1px solid #1e2430;'+(ok?'background:#1b3d1f;color:#9cff9c;font-weight:bold':'')+'"><span style="color:#78909c;display:inline-block;width:34px">'+(i+1)+'.</span>'+(NB?'<span style="color:#ff8a80;font-weight:bold">'+c.slice(0,NB).join('-')+'</span>-':'')+c.slice(NB).join('-')+'</div>';}).join('');
+    if(RED_F!=null&&M[i]!==RED_F)return '';
+    return '<div style="padding:2px 6px;border-bottom:1px solid #1e2430;'+(ok?'background:#1b3d1f;color:#9cff9c;font-weight:bold':'')+'"><span style="color:#78909c;display:inline-block;width:34px">'+(i+1)+'.</span>'+c.map(function(x,j){return A5.indexOf(x)>=0?'<span style="color:#00e676;font-weight:bold">'+x+'</span>':(j<NB?'<span style="color:#ff8a80;font-weight:bold">'+x+'</span>':x);}).join('-')
+      +(M[i]>=0?' <span style="font-size:10.5px;font-weight:bold;color:'+COLB[M[i]]+'">('+M[i]+')</span>':'')+'</div>';}).join('');
   R.innerHTML=(NB?'<b style="color:#ff8a80">'+(NB>1?NB+' bases':'1 base')+' : '+BS.join('-')+'</b> + '+(L.length-NB)+' numéros · ':'')+'<b style="color:#ffd54f">'+L.length+' numéros</b> → <b style="color:#ffd54f">'+C.length.toLocaleString('fr-FR')+' combinaisons</b> en désordre'+({5:[['Multi en 5',20],['Quinté en 5',12]],4:[['Multi en 4',20],['Quarté+',10],['Quarté',6]],3:[['Tiercé',12],['Trio',12]],2:[['Jumelé G/P',12]]}[k]||[]).map(function(m){return ' · '+m[0]+' à '+m[1]+' Dh : <b style="color:#ffd54f">'+(C.length*m[1]).toLocaleString('fr-FR')+' Dh</b>';}).join('')+(full?(w>=0?' · arrivée trouvée : ligne <b style="color:#ffd54f">'+(w+1)+'</b>':' · arrivée <b style="color:#ff8a80">non couverte</b>'):'');}
 function redCopier(){if(!RED_TXT||!REDEL)return;var ok=function(){REDEL.querySelector('.xred-o').textContent='✓ '+RED_TXT.split('\n').length.toLocaleString('fr-FR')+' combinaisons copiées';};
   var vieux=function(){var t=document.createElement('textarea');t.value=RED_TXT;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);};
@@ -1823,12 +1835,12 @@ function redMonter(){var ph=document.getElementById('REDPH');if(!ph)return;
       +'<button class="xred-x" type="button" style="background:#37474f;color:#fff;font-weight:bold;border:0;border-radius:8px;padding:4px 10px;margin:0 0 6px;cursor:pointer;font-size:12.5px">🗑️ Tout effacer</button>'
       +'<div class="xred-r" style="font-size:12.5px;color:#b0bec5"></div>'
       +'<button class="xred-c" type="button" style="display:none;margin:6px 0 0;background:#ffb300;color:#000;font-weight:bold;border:0;border-radius:8px;padding:5px 12px;cursor:pointer">📋 Copier les combinaisons</button> <span class="xred-o" style="color:#00e676;font-size:12.5px"></span>'
-      +'<div style="margin-top:6px;font-size:12.5px">Vérifier une arrivée : <input class="xred-a" inputmode="numeric" autocomplete="off" placeholder="ex. 12-16-9-5-14" style="width:150px;background:#0b0e13;border:1px solid #00e676;color:#00e676;font-size:14px;font-weight:bold;padding:3px 8px;border-radius:8px"></div>'
+      +'<div style="margin-top:6px;font-size:12.5px">Vérifier une arrivée : <input class="xred-a" inputmode="numeric" autocomplete="off" placeholder="ex. 12-16-9-5-14" style="width:150px;background:#0b0e13;border:1px solid #00e676;color:#00e676;font-size:14px;font-weight:bold;padding:3px 8px;border-radius:8px"></div><div class="xred-t"></div>'
       +'<div class="xred-g" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 10px;margin-top:6px;font-family:Consolas,monospace;font-size:12.5px;white-space:nowrap;max-height:420px;overflow:auto"></div>'
       +'<div style="font-size:10.5px;color:#78909c;margin-top:6px">Calcul fait dans ton navigateur : rien n\'est envoyé ni enregistré.</div></details>';
     REDEL.querySelector('.xred-a').addEventListener('input',redCalc);REDEL.querySelector('.xred-j').addEventListener('change',redCalc);
     REDEL.querySelector('.xred-k').addEventListener('change',redCases);REDEL.querySelector('.xred-m').addEventListener('change',redRemplir);REDEL.querySelector('.xred-s').addEventListener('change',redCases);REDEL.querySelector('.xred-j').addEventListener('change',redCases);REDEL.querySelector('.xred-c').addEventListener('click',redCopier);
-    REDEL.querySelector('.xred-x').addEventListener('click',function(){REDEL.querySelector('.xred-m').value='man';var a=REDEL.querySelectorAll('.xred-b input');[].forEach.call(a,function(x){clearTimeout(x._t);x.value='';});REDEL.querySelector('.xred-a').value='';redCalc();if(a[0])a[0].focus();});redCases();}
+    REDEL.querySelector('.xred-x').addEventListener('click',function(){REDEL.querySelector('.xred-m').value='man';var a=REDEL.querySelectorAll('.xred-b input');[].forEach.call(a,function(x){clearTimeout(x._t);x.value='';});REDEL.querySelector('.xred-a').value='';RED_F=null;redCalc();if(a[0])a[0].focus();});redCases();}
   if(REDEL.parentNode!==ph){var f=document.activeElement,de=REDEL.contains(f)?f:null,ss=de&&de.selectionStart,se=de&&de.selectionEnd;
     ph.appendChild(REDEL);if(de){try{de.focus();de.setSelectionRange(ss,se);}catch(e){}}}}
 function dfHtml(P,E){/* 24/12 : DOUBLE FILTRE (rideau au-dessus du Prono CMT). Reprend les colonnes du Tableau complet (vt/COLS_T),
