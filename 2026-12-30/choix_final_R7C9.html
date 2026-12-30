@@ -1556,10 +1556,11 @@ var GA_RF={},GA_OK=0;/* 29/12 : retour aux fers hors top (y compris ceux deja ro
 function gaTip(v,n){var t=v===3?GA_TIP3:(v===2?GA_TIP2:GA_TIP);if(v!==3&&n!=null&&GA_RF[String(n)])t+=' + '+GA_TIP3;return t;}
 var GA={},GA_TIP='Rouge écartable : cote 100 et + ou hausse +100 et + (en plat : cote 50 et +) — 3 à 5 % dans les 4 premiers. Grisé seulement : à toi de l\'écarter ou non.';
 function gaCalc(){var G={};GA_OK=1;try{var Lz=lignes(),pl=/PLAT/i.test(String((D.infos||{}).discipline||''));
-  Lz.P.forEach(function(o){if(o.cp==null||o.np)return;var up=(o.tev!=null&&o.tev>=23)||(o.ez!=null&&o.ez>2);
-    if(up&&(o.cp>=100||(o.tev!=null&&o.tev>=100)||(pl&&o.cp>=50)))G[String(o.num)]=1;
-    /* 25/12 : regle "tres sur" mesuree (457 courses 12+) : cote PMU et ZEturf >= 50 ET cote en hausse sur les 3 marches -> 1,1 cheval/course, course abimee 9,8 % */
-    else if(o.cp>=50&&o.cz!=null&&o.cz>=50&&o.ep!=null&&o.ep>0&&o.es!=null&&o.es>0&&o.ez!=null&&o.ez>0)G[String(o.num)]=2;});
+  /* 30/12 : mesure 742 courses France : regle 1 -> 8,0 % dans les 5 (prevu 12,5 %) : gardee, sauf en trot monte (14,7 %) ;
+     regle 2 (50+ en hausse sur 3 marches) -> 19,8 % dans les 5, plus que les autres 50+ (16,7 %) : supprimee */
+  var mo=/MONT/i.test(String((D.infos||{}).discipline||''));
+  Lz.P.forEach(function(o){if(o.cp==null||o.np||mo)return;var up=(o.tev!=null&&o.tev>=23)||(o.ez!=null&&o.ez>2);
+    if(up&&(o.cp>=100||(o.tev!=null&&o.tev>=100)||(pl&&o.cp>=50)))G[String(o.num)]=1;});
   /* 29/12 : attele - "retour aux fers" hors du top K du combine (K = 8 / 10 / 12 selon les partants) -> barre (3). Mesure 365 courses : 2,7 % dans les 5 */
   GA_RF={};GA_OK=1;try{var RF=((D.pmu||{}).rf||[]).map(Number);if(RF.length&&/ATTEL/i.test(String((D.infos||{}).discipline||''))){var cc=combCalc(Lz.P);
     if(cc.ok){var top=cc.comb.slice(0,cc.K);RF.forEach(function(n){if(top.indexOf(n)<0&&cc.comb.indexOf(n)>=0){GA_RF[String(n)]=1;if(!G[String(n)])G[String(n)]=3;}});}}}catch(e){}
