@@ -553,10 +553,10 @@ function avzHtml(ALL){try{/* 26/12 : ligne des partants : drapeau (course intern
  var MF=function(){try{if(!FE)return '';
   var L=ALL.filter(function(o){return !o.np;}).slice().sort(function(a,b){var x=a.cp>0?a.cp:(a.cote||999),y=b.cp>0?b.cp:(b.cote||999);return x-y;});
   var AR=(D.arrivee||[]).slice(0,5).map(Number),G=[
-   ['🔴 Bases D4','D4 · déferré des 4','#e53935','#ff6b6b',function(o){return o.fer==='D4';}],
-   ['🟠 Compléments protégés','PA DP · PA','#fb8c00','#ffb74d',function(o){return o.fer==='D+P'||o.fer==='P';}],
-   ['🟡 Compléments DA / DP','déferré d\'un seul côté','#fdd835','#fff176',function(o){return o.fer==='DA'||o.fer==='DP';}],
-   ['⚫ Délaissés','ferré'+(DX.length?' · ✖✖ double négatif':''),'#546e7a','#90a4ae',function(o){return o.fer==='F';}]];
+   ['🔴 D4','déferré des 4','#e53935','#ff6b6b',function(o){return o.fer==='D4';}],
+   ['🟠 PA DP · PA','protégé','#fb8c00','#ffb74d',function(o){return o.fer==='D+P'||o.fer==='P';}],
+   ['🟡 DA · DP','déferré d\'un seul côté','#fdd835','#fff176',function(o){return o.fer==='DA'||o.fer==='DP';}],
+   ['⚫ Ferré'+(DX.length?' · ✖✖':''),(DX.length?'ferré · double négatif':'ferré'),'#546e7a','#90a4ae',function(o){return o.fer==='F';}]];
   var vu={},rows=G.map(function(g,gi){var N=L.filter(function(o){if(vu[o.num])return false;var dx=EV[o.num]&&EV[o.num].dx;var ok=gi===3?(g[4](o)||dx||!o.fer):(!dx&&g[4](o));if(ok)vu[o.num]=1;return ok;});
     if(!N.length)return '';
     return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span style="min-width:190px;font-size:12px;font-weight:bold;color:'+g[3]+'">'+g[0]+' <span style="font-weight:normal;color:#78909c;font-size:10.5px">('+g[1]+')</span></span>'+
@@ -564,7 +564,7 @@ function avzHtml(ALL){try{/* 26/12 : ligne des partants : drapeau (course intern
   if(!rows)return '';
   return '<div style="margin-top:8px;padding:7px 10px;border:1px dashed #546e7a;border-radius:8px;background:#0d1117">'+
    '<div style="font-weight:bold;color:#ffca28;font-size:13.5px">🔧 Méthode ferrure <span style="font-weight:normal;color:#90a4ae;font-size:11px">(groupes de ferrure, chacun classé par la cote PMU en direct'+(AR.length?' · en vert : à l\'arrivée':'')+')</span></div>'+rows+
-   '<div style="font-size:10.5px;color:#78909c;margin-top:4px">📏 Information : sur 4 ans de trot attelé en France, classer d\'abord par la ferrure donne 2 bases dans les 5 36 % du temps contre 41 % avec la cote seule (top 12 : 67 % contre 75 %). La ferrure départage surtout deux chevaux de cote proche.</div></div>';
+   '<div style="font-size:10.5px;color:#78909c;margin-top:4px">📏 Information : sur 4 ans de trot attelé en France, classer d\'abord par la ferrure met les 2 premiers chevaux dans les 5 36 % du temps contre 41 % avec la cote seule (12 premiers : 67 % contre 75 %). La ferrure départage surtout deux chevaux de cote proche.</div></div>';
  }catch(e){return '';}};
  window._MFH=MF();
  if(!A&&!Q&&!E&&!FE)return '';
