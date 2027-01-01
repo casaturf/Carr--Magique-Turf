@@ -564,7 +564,7 @@ function avzHtml(ALL){try{/* 26/12 : ligne des partants : drapeau (course intern
   if(!rows)return '';
   return '<div style="margin-top:8px;padding:7px 10px;border:1px dashed #546e7a;border-radius:8px;background:#0d1117">'+
    '<div style="font-weight:bold;color:#ffca28;font-size:13.5px">🔧 Méthode ferrure <span style="font-weight:normal;color:#90a4ae;font-size:11px">(groupes de ferrure, chacun classé par la cote PMU en direct'+(AR.length?' · en vert : à l\'arrivée':'')+')</span></div>'+rows+
-   '<div style="font-size:10.5px;color:#78909c;margin-top:4px">📏 Information : sur 4 ans de trot attelé en France, classer d\'abord par la ferrure met les 2 premiers chevaux dans les 5 36 % du temps contre 41 % avec la cote seule (12 premiers : 67 % contre 75 %). La ferrure départage surtout deux chevaux de cote proche.</div></div>';
+   '<div style="font-size:10.5px;color:#78909c;margin-top:4px">📏 Information : '+(D.zone==='FRA'?'sur 4 ans de trot attelé en France, classer d\'abord par la ferrure met les 2 premiers chevaux dans les 5 36 % du temps contre 41 % avec la cote seule (12 premiers : 67 % contre 75 %). La ferrure départage surtout deux chevaux de cote proche.':'sur 4 ans de trot attelé à l\'étranger (2 444 courses), les 2 premières cotes du groupe de ferrure le plus nombreux sont dans les 5 50 % du temps, contre 56 % pour les 2 premières cotes de la course. À l\'étranger, la ferrure change peu les chances.')+'</div></div>';
  }catch(e){return '';}};
  window._MFH=MF();
  if(!A&&!Q&&!E&&!FE)return '';
